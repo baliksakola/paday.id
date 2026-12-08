@@ -6,3 +6,13 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
 .pw-feed h3{font-size:16px;letter-spacing:-.03em;margin:8px 0 5px}.pw-feed-item{display:block;padding:10px 0;border-bottom:1px dashed var(--line)}.pw-feed-item span,.pw-feed-item small{display:block}.pw-feed-item span{font-size:11px;font-weight:800;line-height:1.45}.pw-feed-item small{font-size:9px;color:var(--muted);margin-top:3px;line-height:1.5}.pw-feed-all{display:inline-block;margin-top:12px;font-size:10px;font-weight:850;color:#a75d30}.pw-feed-empty{font-size:11px;color:var(--muted);margin:12px 0}
+
+/* Pixel World responsive and accessibility refinements */
+.pw-room-nav button:focus-visible,.pw-mobile-controls button:focus-visible,.pw-top a:focus-visible,.pw-directory a:focus-visible,.pw-links a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.pw-room-nav button{transition:transform .15s ease,box-shadow .15s ease}.pw-room-nav button:hover{transform:translateY(-2px);box-shadow:0 4px 0 #d7cdb4}.pw-room-nav button.active:hover{box-shadow:3px 5px 0 var(--orange)}
+.pw-stage{isolation:isolate}.pw-stage canvas{max-width:100%;aspect-ratio:8/5;object-fit:contain}
+.pw-mobile-controls{z-index:3}.pw-pad button:active,.pw-interact:active{transform:translateY(2px);box-shadow:none}
+.pw-modal-box:focus{outline:none}
+@media(max-width:650px){.pw-layout{padding-top:16px}.pw-stage-label{font-size:clamp(5px,1.5vw,7px)}.pw-room-nav button{min-height:58px}.pw-mobile-controls{bottom:16px}.pw-toast{bottom:8px;max-width:78%;left:55%;font-size:6px}.pw-hint{line-height:1.8}.pw-info{gap:10px}}
+@media(min-width:651px) and (max-width:1050px){.pw-info{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-card{min-width:0}.pw-room-nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.pw-room-nav button{transition:none}.pw-room-nav button:hover{transform:none}}
