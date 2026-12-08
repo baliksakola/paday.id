@@ -22,7 +22,6 @@ try {
     $s = $s ?? [];
 }
 
-$products = $rows('SELECT * FROM products WHERE visible=1 ORDER BY featured DESC, sort, id DESC LIMIT 4');
 $pages = $rows('SELECT slug,title FROM pages ORDER BY sort,slug');
 $wa = preg_replace('/\D/', '', (string) ($s['whatsapp'] ?? ''));
 $wa = preg_replace('/^0/', '62', $wa);
