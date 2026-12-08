@@ -164,33 +164,21 @@ function blk_smart_products($d){extract($d);
 
 function blk_hero($d){extract($d);?>
 <section class="creative-hero" id="beranda">
-  <div class="creative-hero-decor decor-orbit" aria-hidden="true"></div>
-  <div class="creative-hero-decor decor-star" aria-hidden="true">✳</div>
-  <div class="creative-hero-decor decor-cross" aria-hidden="true">+</div>
   <div class="wrap creative-hero-layout">
     <div class="creative-hero-copy">
-      <p class="creative-eyebrow"><span></span><?=e(home_text($s,'home_hero_kicker'))?></p>
-      <h1><?=e(home_text($s,'home_hero_title'))?> <em><?=e(home_text($s,'home_hero_accent'))?></em></h1>
-      <p class="creative-hero-lead"><?=nl2br(e(home_text($s,'home_hero_lead')))?></p>
-      <p class="creative-hero-support"><?=nl2br(e(home_text($s,'home_hero_support')))?></p>
+      <p class="creative-eyebrow"><span></span>WEBSITE PERSONAL & PRODUK DIGITAL</p>
+      <h1>Ruang karya, <em>teknologi, dan solusi digital.</em></h1>
+      <p class="creative-hero-lead">PADAY.ID adalah website personal yang mengumpulkan karya, catatan, dan produk digital seputar pendidikan, teknologi, serta produktivitas.</p>
       <div class="creative-hero-actions">
-        <a class="creative-btn creative-btn-primary" href="<?=e($s['home_hero_cta_primary_url']??'#layanan')?>"><?=e(home_text($s,'home_hero_cta_primary'))?> <span>↗</span></a>
-        <a class="creative-btn creative-btn-secondary" href="<?=e($s['home_hero_cta_secondary_url']??'portfolio.php')?>"><?=e(home_text($s,'home_hero_cta_secondary'))?> <span>↘</span></a>
+        <a class="creative-btn creative-btn-primary" href="katalog.php">Jelajahi produk <span>↗</span></a>
+        <a class="creative-btn creative-btn-secondary" href="#profil">Kenali PADAY.ID <span>↓</span></a>
       </div>
-      <div class="creative-hero-meta"><span><?=e(home_text($s,'home_hero_meta_left'))?></span><span><?=e(home_text($s,'home_hero_meta_right'))?></span></div>
     </div>
     <div class="creative-portrait-stage" aria-label="Foto profil <?=e($owner)?>">
-      <div class="creative-portrait-backdrop"></div>
       <div class="creative-portrait-frame">
         <?php if(!empty($heroPhotoUrl)||$hasPhoto):$heroSrc=!empty($heroPhotoUrl)?$heroPhotoUrl:$photoUrl;$heroFilePath=!empty($heroPhoto)?__DIR__.'/../'.$heroPhoto:($photo!==''?__DIR__.'/../'.$photo:'');?><img src="<?=e($heroSrc)?><?=str_contains($heroSrc,'?')?'&':'?'?>v=<?=e((string)($heroFilePath!==''&&is_file($heroFilePath)?@filemtime($heroFilePath):time()))?>" alt="Foto profil <?=e($owner)?>" class="creative-portrait" fetchpriority="high" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="creative-portrait-fallback" hidden><strong><?=e(mb_strtoupper(mb_substr($owner,0,1)))?></strong></div>
         <?php else:?><div class="creative-portrait-placeholder"><strong><?=e(mb_strtoupper(mb_substr($owner,0,1)))?></strong><span>FOTO PROFIL</span></div><?php endif;?>
-        <span class="creative-portrait-caption"><?=e(home_text($s,'home_showcase_caption'))?></span>
       </div>
-      <div class="creative-sticker sticker-top"><?=e(home_text($s,'home_hero_float_label1'))?></div>
-      <div class="creative-sticker sticker-bottom"><span class="sticker-icon">✳</span><span><?=e(home_text($s,'home_hero_float_label2'))?></span></div>
-      <div class="creative-portrait-index">DF / 001</div>
     </div>
   </div>
-  <div class="creative-hero-bottom"><div class="wrap"><span>GURU MATEMATIKA</span><i>✳</i><span>PEMBACA</span><i>✳</i><span>TECH ENTHUSIAST</span><i>✳</i><span>CYCLING ENTHUSIAST</span></div></div>
 </section>
-<?php }
