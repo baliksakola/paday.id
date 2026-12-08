@@ -1,15 +1,17 @@
--- PADAY.ID DEMO SEED — run only after schema.sql on a DEMO database or after a full backup.
--- Adds sample content for CMS, products, blog, coupons, analytics and order-management screens.
--- Re-running this file is safe for rows marked DEMO. It does not delete real orders or products.
+-- PADAY.ID DEMO SEED — ADDITIVE ONLY.
+-- Import into the EXISTING PADAY.ID database after confirming the application tables exist.
+-- This file does not create/replace the database, does not import schema.sql, and does not delete rows.
+-- Existing settings, categories, products, posts, orders, counters and admin accounts are preserved.
+-- Re-running is designed to avoid duplicate demo records.
 -- Admin: aday. Password hash corresponds to the temporary password provided by the site owner.
--- IMPORTANT: change this password immediately after first login.
+-- IMPORTANT: the temporary admin password is weak; change it immediately after first login. Existing 'aday' accounts are never modified.
 
 INSERT INTO admins(username,password_hash,role)
 SELECT 'aday','$2y$12$oMxzTZhpSqAA4FXZ5FrPFeWzc.d8rWFaJISMJBVGiVS1bhCy9RZ7a','admin'
 WHERE NOT EXISTS(SELECT 1 FROM admins WHERE username='aday');
 
-UPDATE settings SET v='PADAY.ID' WHERE k='site_name';
-INSERT INTO settings(k,v) VALUES
+-- Existing settings are preserved; only missing keys are added.
+INSERT IGNORE INTO settings(k,v) VALUES
 ('site_name','PADAY.ID'),
 ('owner','Dayang'),
 ('tagline','Ruang personal untuk pendidikan, teknologi, ide, dan perjalanan.'),
@@ -27,15 +29,15 @@ INSERT INTO settings(k,v) VALUES
 ('home_hero_cta_secondary','Baca tulisan'),
 ('home_hero_meta_left','TEACH • READ • BUILD • RIDE'),
 ('home_hero_meta_right','PERSONAL SPACE / INDONESIA')
-ON DUPLICATE KEY UPDATE v=VALUES(v);
+; -- Existing setting values are intentionally not modified.
 
-INSERT INTO categories(name,slug,description,icon,sort) VALUES
+INSERT IGNORE INTO categories(name,slug,description,icon,sort) VALUES
 ('Web & Produk Digital','web-produk-digital','Website, aplikasi, template, dan eksperimen digital.','web',1),
 ('Pendidikan & Guru','pendidikan-guru','Perangkat ajar, alat bantu pembelajaran, dan administrasi sekolah.','book',2),
 ('Template & Produktivitas','template-produktivitas','Template siap pakai untuk kerja, belajar, dan organisasi.','grid',3)
-ON DUPLICATE KEY UPDATE description=VALUES(description),sort=VALUES(sort);
+; -- Existing category values are intentionally not modified.
 
-DELETE FROM products WHERE name LIKE 'DEMO:%';
+-- Existing demo and real products are preserved.
 INSERT INTO products(category_id,name,description,price,sort,demo_url,preview_file,long_desc,file_format,features,visible,featured,badge,old_price,ask_brief,meta_title,meta_description)
 SELECT c.id,p.name,p.description,p.price,p.sort,'','',p.long_desc,p.file_format,p.features,1,p.featured,p.badge,p.old_price,p.ask_brief,p.meta_title,p.meta_description
 FROM categories c
@@ -70,8 +72,8 @@ FROM products p
 WHERE p.name LIKE 'DEMO:%'
 AND NOT EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id);
 
-DELETE FROM posts WHERE slug LIKE 'demo-%';
-INSERT INTO posts(slug,title,excerpt,body,image,published,created_at,meta_title,meta_description) VALUES
+-- Existing demo and real posts are preserved.
+INSERT IGNORE INTO posts(slug,title,excerpt,body,image,published,created_at,meta_title,meta_description) VALUES
 ('demo-matematika-melatih-cara-berpikir','Matematika Bukan Sekadar Menghitung','Matematika membantu kita membaca pola, menyusun alasan, dan mengambil keputusan dengan lebih terstruktur.','<p>Matematika sering dipersempit menjadi kegiatan menghitung angka dan menghafal rumus. Padahal, inti pembelajaran matematika adalah membangun cara berpikir.</p><h2>Mencari pola</h2><p>Ketika siswa mengamati urutan bilangan, membandingkan data, atau menyelesaikan masalah sehari-hari, mereka sedang belajar mengenali pola. Kemampuan ini berguna jauh di luar ruang kelas.</p><h2>Menyusun alasan</h2><p>Jawaban yang benar penting, tetapi alasan di balik jawaban juga penting. Siswa perlu menjelaskan mengapa sebuah strategi dipilih dan bagaimana kesimpulan diperoleh.</p><h2>Menghubungkan dengan kehidupan</h2><p>Persentase dapat digunakan untuk membaca diskon, statistika membantu memahami informasi, dan peluang melatih kita berpikir tentang ketidakpastian.</p><p>Matematika menjadi lebih bermakna ketika siswa melihat hubungan antara konsep dan kehidupan nyata.</p>','',1,UNIX_TIMESTAMP(DATE_SUB(NOW(),INTERVAL 8 DAY)),'Matematika dan cara berpikir','Matematika melatih pola pikir, logika, dan pemecahan masalah.'),
 ('demo-membangun-proyek-digital-kecil','Mulai dari Masalah Kecil, Bangun Produk Digital','Produk digital yang berguna biasanya berawal dari masalah sederhana yang sering ditemui.','<p>Membangun aplikasi tidak selalu harus dimulai dari ide besar. Sering kali, proyek yang paling berguna justru lahir dari pekerjaan berulang yang terasa merepotkan.</p><h2>Amati proses</h2><p>Catat pekerjaan yang sering dilakukan, data yang harus diulang, dan bagian yang rawan terlupakan. Dari sana kita dapat menemukan kebutuhan yang nyata.</p><h2>Buat versi sederhana</h2><p>Mulai dari satu alur utama. Pastikan pengguna dapat menyelesaikan pekerjaan inti sebelum menambahkan fitur tambahan.</p><h2>Uji dan perbaiki</h2><p>Minta orang lain mencoba. Perhatikan bagian yang membingungkan, bukan hanya bagian yang terlihat menarik.</p><p>Teknologi yang baik bukan yang paling rumit, melainkan yang membantu pekerjaan menjadi lebih jelas dan efisien.</p>','',1,UNIX_TIMESTAMP(DATE_SUB(NOW(),INTERVAL 6 DAY)),'Membangun produk digital','Langkah praktis membangun produk digital dari masalah sehari-hari.'),
 ('demo-membaca-dengan-catatan','Membaca Lebih Aktif dengan Catatan','Catatan singkat membantu mengubah kegiatan membaca menjadi proses berpikir dan mengingat.','<p>Membaca bukan hanya menyelesaikan halaman. Kita juga perlu memberi ruang untuk berhenti, menghubungkan gagasan, dan mempertanyakan isi bacaan.</p><h2>Catat ide, bukan semua kalimat</h2><p>Tulis inti gagasan dengan bahasa sendiri. Cara ini membantu menguji apakah kita benar-benar memahami bacaan.</p><h2>Simpan pertanyaan</h2><p>Pertanyaan yang muncul saat membaca sering menjadi pintu untuk belajar lebih jauh. Simpan pertanyaan tersebut bersama ringkasan.</p><h2>Hubungkan dengan pengalaman</h2><p>Tuliskan satu hal yang dapat diterapkan atau dibandingkan dengan pengalaman sehari-hari.</p>','',1,UNIX_TIMESTAMP(DATE_SUB(NOW(),INTERVAL 4 DAY)),'Membaca aktif dan membuat catatan','Cara membuat catatan membaca yang ringkas dan bermanfaat.'),
@@ -80,42 +82,48 @@ INSERT INTO posts(slug,title,excerpt,body,image,published,created_at,meta_title,
 ('demo-merancang-website-personal','Merancang Website Personal yang Punya Arah','Website personal yang baik menunjukkan identitas, karya, dan cara berpikir pemiliknya.','<p>Website personal bukan sekadar kumpulan tautan. Ia dapat menjadi ruang untuk memperlihatkan minat, proses belajar, dan hasil karya.</p><h2>Jelaskan siapa Anda</h2><p>Gunakan perkenalan singkat yang konkret. Hindari daftar klaim yang terlalu umum.</p><h2>Pilih karya yang relevan</h2><p>Tampilkan proyek yang menunjukkan kemampuan dan proses. Jelaskan masalah, pendekatan, dan hasilnya.</p><h2>Rawat secara berkala</h2><p>Artikel, catatan, dan proyek baru membuat website berkembang seiring perjalanan pemiliknya.</p>','',1,UNIX_TIMESTAMP(NOW()),'Merancang website personal','Cara membangun website personal yang menampilkan identitas dan karya.'),
 ('demo-mengelola-ide','Sistem Sederhana untuk Menyimpan Ide','Ide yang baik perlu dicatat, disusun, dan ditinjau kembali agar dapat berkembang menjadi pekerjaan nyata.','<p>Ide sering muncul saat kita sedang mengerjakan hal lain. Tanpa tempat penyimpanan yang sederhana, banyak ide akan hilang sebelum sempat diuji.</p><h2>Tangkap dengan cepat</h2><p>Catat satu atau dua kalimat. Jangan memaksa diri menyusun semuanya saat ide baru muncul.</p><h2>Kelompokkan</h2><p>Pisahkan ide pendidikan, teknologi, bacaan, dan proyek pribadi agar mudah ditinjau.</p><h2>Pilih langkah berikutnya</h2><p>Setiap ide yang dipilih harus memiliki tindakan kecil yang dapat dilakukan.</p>','',1,UNIX_TIMESTAMP(NOW()),'Mengelola ide dan proyek','Sistem sederhana untuk menangkap, mengelompokkan, dan menjalankan ide.'),
 ('demo-belajar-dari-proses','Belajar dari Proses, Bukan Hanya Hasil','Evaluasi proses membantu kita memahami apa yang berhasil dan apa yang perlu diperbaiki.','<p>Hasil akhir memang mudah dilihat, tetapi proses memberi informasi yang lebih kaya. Ketika sesuatu tidak berjalan sesuai rencana, catatan proses membantu menemukan penyebabnya.</p><h2>Dokumentasikan keputusan</h2><p>Tulis alasan memilih pendekatan tertentu. Ini berguna ketika proyek perlu dilanjutkan setelah beberapa waktu.</p><h2>Evaluasi dengan bukti</h2><p>Gunakan data, umpan balik, dan hasil pengujian. Hindari menilai hanya berdasarkan perasaan sesaat.</p><h2>Perbaiki satu hal</h2><p>Perubahan kecil yang konsisten sering menghasilkan kualitas yang lebih baik daripada perubahan besar tanpa arah.</p>','',1,UNIX_TIMESTAMP(NOW()),'Belajar dari proses','Pentingnya dokumentasi dan evaluasi dalam proses belajar dan berkarya.')
-ON DUPLICATE KEY UPDATE title=VALUES(title),excerpt=VALUES(excerpt),body=VALUES(body),published=1,deleted_at=NULL;
+; -- Existing posts are intentionally not modified.
 
-DELETE FROM faqs WHERE q LIKE 'DEMO:%';
-INSERT INTO faqs(q,ans,sort) VALUES
-('DEMO: Apa itu PADAY.ID?','PADAY.ID adalah ruang personal untuk karya, catatan, eksperimen teknologi, dan layanan digital.',1),
-('DEMO: Apakah produk dapat dicoba?','Setiap produk dapat memiliki tautan demo atau preview. Hubungi admin jika membutuhkan penjelasan tambahan.',2),
-('DEMO: Bagaimana cara memesan?','Pilih produk, isi data pemesanan, lalu ikuti instruksi pembayaran yang tersedia.',3),
-('DEMO: Apakah menerima proyek khusus?','Ya. Kebutuhan khusus dapat dibahas melalui halaman kontak sebelum pekerjaan dimulai.',4),
-('DEMO: Bagaimana dukungan setelah pembelian?','Dukungan diberikan sesuai ruang lingkup produk atau layanan yang disepakati.',5);
+-- Existing FAQs are preserved.
+INSERT INTO faqs(q,ans,sort)
+SELECT x.q,x.ans,x.sort FROM (
+ SELECT 'DEMO: Apa itu PADAY.ID?' q,'PADAY.ID adalah ruang personal untuk karya, catatan, eksperimen teknologi, dan layanan digital.' ans,1 sort
+ UNION ALL SELECT 'DEMO: Apakah produk dapat dicoba?','Setiap produk dapat memiliki tautan demo atau preview. Hubungi admin jika membutuhkan penjelasan tambahan.',2
+ UNION ALL SELECT 'DEMO: Bagaimana cara memesan?','Pilih produk, isi data pemesanan, lalu ikuti instruksi pembayaran yang tersedia.',3
+ UNION ALL SELECT 'DEMO: Apakah menerima proyek khusus?','Ya. Kebutuhan khusus dapat dibahas melalui halaman kontak sebelum pekerjaan dimulai.',4
+ UNION ALL SELECT 'DEMO: Bagaimana dukungan setelah pembelian?','Dukungan diberikan sesuai ruang lingkup produk atau layanan yang disepakati.',5
+) x WHERE NOT EXISTS(SELECT 1 FROM faqs f WHERE f.q=x.q);
 
-DELETE FROM testimonials WHERE name LIKE 'DEMO:%';
-INSERT INTO testimonials(name,role,body,sort) VALUES
-('DEMO: Rina P.','Guru Matematika','Format administrasinya membantu pekerjaan lebih terstruktur dan mudah diperbarui.',1),
-('DEMO: Fajar S.','Pengelola Sekolah','Informasi layanan disajikan jelas dan proses konsultasi mudah dipahami.',2),
-('DEMO: Nabila A.','Pengguna Produk Digital','Template mudah disesuaikan dengan kebutuhan kerja sehari-hari.',3);
+-- Existing testimonials are preserved.
+INSERT INTO testimonials(name,role,body,sort)
+SELECT x.name,x.role,x.body,x.sort FROM (
+ SELECT 'DEMO: Rina P.' name,'Guru Matematika' role,'Format administrasinya membantu pekerjaan lebih terstruktur dan mudah diperbarui.' body,1 sort
+ UNION ALL SELECT 'DEMO: Fajar S.','Pengelola Sekolah','Informasi layanan disajikan jelas dan proses konsultasi mudah dipahami.',2
+ UNION ALL SELECT 'DEMO: Nabila A.','Pengguna Produk Digital','Template mudah disesuaikan dengan kebutuhan kerja sehari-hari.',3
+) x WHERE NOT EXISTS(SELECT 1 FROM testimonials t WHERE t.name=x.name);
 
-DELETE FROM links WHERE title LIKE 'DEMO:%';
-INSERT INTO links(title,url,sort) VALUES
-('DEMO: Portal Ujian PaDay','https://example.com/portal-ujian',1),
-('DEMO: FinTrack Paday','https://example.com/fintrack',2),
-('DEMO: PaDayFlow','https://example.com/padayflow',3),
-('DEMO: Jurnal Harian Guru','https://example.com/jurnal-guru',4);
+-- Existing portfolio links are preserved.
+INSERT INTO links(title,url,sort)
+SELECT x.title,x.url,x.sort FROM (
+ SELECT 'DEMO: Portal Ujian PaDay' title,'https://example.com/portal-ujian' url,1 sort
+ UNION ALL SELECT 'DEMO: FinTrack Paday','https://example.com/fintrack',2
+ UNION ALL SELECT 'DEMO: PaDayFlow','https://example.com/padayflow',3
+ UNION ALL SELECT 'DEMO: Jurnal Harian Guru','https://example.com/jurnal-guru',4
+) x WHERE NOT EXISTS(SELECT 1 FROM links l WHERE l.title=x.title);
 
-INSERT INTO coupons(code,type,value,min_total,max_uses,used,expires_at,product_id,active,note)
+INSERT IGNORE INTO coupons(code,type,value,min_total,max_uses,used,expires_at,product_id,active,note)
 VALUES('PADAYDEMO','percent',15,0,100,0,UNIX_TIMESTAMP(DATE_ADD(NOW(),INTERVAL 90 DAY)),0,1,'Kupon simulasi; nonaktifkan sebelum transaksi nyata.')
-ON DUPLICATE KEY UPDATE active=1,value=15,note=VALUES(note);
+; -- Existing coupon configuration and usage counters are preserved.
 
-INSERT INTO visits(day,path,hits) VALUES
+INSERT IGNORE INTO visits(day,path,hits) VALUES
 (CURDATE(),'/','86'),(CURDATE(),'/katalog.php','42'),(CURDATE(),'/blog.php','31'),
 (DATE_SUB(CURDATE(),INTERVAL 1 DAY),'/','74'),(DATE_SUB(CURDATE(),INTERVAL 1 DAY),'/katalog.php','38'),
 (DATE_SUB(CURDATE(),INTERVAL 2 DAY),'/','63'),(DATE_SUB(CURDATE(),INTERVAL 2 DAY),'/produk.php','29')
-ON DUPLICATE KEY UPDATE hits=VALUES(hits);
-INSERT INTO clicks(day,label,hits) VALUES
+; -- Existing analytics counters are preserved.
+INSERT IGNORE INTO clicks(day,label,hits) VALUES
 (CURDATE(),'Hero CTA / Jelajahi karya',24),(CURDATE(),'Navigasi / Blog',17),(CURDATE(),'Produk / Pratinjau cepat',13),
 (DATE_SUB(CURDATE(),INTERVAL 1 DAY),'Hero CTA / Jelajahi karya',19)
-ON DUPLICATE KEY UPDATE hits=VALUES(hits);
+; -- Existing click counters are preserved.
 
 -- Demo orders use zero value and DEMO codes so they never inflate sales revenue.
 INSERT INTO orders(code,view_key,product_id,product_name,price,buyer_name,buyer_wa,buyer_email,note,status,admin_note,downloads,max_downloads,expires_at,paid_at,created_at,ip,institution,brief,coupon_code,discount,pay_method,mt_status,mt_url,mt_at,mt_try)
@@ -151,17 +159,19 @@ CREATE TABLE IF NOT EXISTS home_events(
  section_key VARCHAR(40) NOT NULL DEFAULT '',created_at INT UNSIGNED NOT NULL,
  KEY(event_day),KEY(event_key,event_day),KEY(target_id,event_key,event_day),KEY(section_key,event_day)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-INSERT INTO analytics_daily(day,path,source,device,hits) VALUES
+INSERT IGNORE INTO analytics_daily(day,path,source,device,hits) VALUES
 (CURDATE(),'/','direct','desktop',34),(CURDATE(),'/','google','mobile',29),
 (CURDATE(),'/katalog.php','direct','mobile',21),(CURDATE(),'/blog.php','google','desktop',15),
 (DATE_SUB(CURDATE(),INTERVAL 1 DAY),'/','direct','desktop',27),
 (DATE_SUB(CURDATE(),INTERVAL 1 DAY),'/produk.php','google','mobile',12)
-ON DUPLICATE KEY UPDATE hits=VALUES(hits);
-INSERT INTO home_events(event_day,event_key,target_id,target_label,section_key,created_at) VALUES
-(CURDATE(),'hero_cta_click',0,'Jelajahi karya','hero',UNIX_TIMESTAMP()),
-(CURDATE(),'product_impression',1,'DEMO: Portal Ujian PaDay','etalase',UNIX_TIMESTAMP()),
-(CURDATE(),'product_quick_view',1,'DEMO: Portal Ujian PaDay','etalase',UNIX_TIMESTAMP()),
-(CURDATE(),'blog_open',0,'Matematika Bukan Sekadar Menghitung','blog',UNIX_TIMESTAMP()),
-(CURDATE(),'contact_click',0,'Kontak','kontak',UNIX_TIMESTAMP());
+; -- Existing analytics counters are preserved.
+INSERT INTO home_events(event_day,event_key,target_id,target_label,section_key,created_at)
+SELECT x.event_day,x.event_key,x.target_id,x.target_label,x.section_key,x.created_at FROM (
+ SELECT CURDATE() event_day,'hero_cta_click' event_key,0 target_id,'Jelajahi karya' target_label,'hero' section_key,UNIX_TIMESTAMP() created_at
+ UNION ALL SELECT CURDATE(),'product_impression',1,'DEMO: Portal Ujian PaDay','etalase',UNIX_TIMESTAMP()
+ UNION ALL SELECT CURDATE(),'product_quick_view',1,'DEMO: Portal Ujian PaDay','etalase',UNIX_TIMESTAMP()
+ UNION ALL SELECT CURDATE(),'blog_open',0,'Matematika Bukan Sekadar Menghitung','blog',UNIX_TIMESTAMP()
+ UNION ALL SELECT CURDATE(),'contact_click',0,'Kontak','kontak',UNIX_TIMESTAMP()
+) x WHERE NOT EXISTS(SELECT 1 FROM home_events h WHERE h.event_day=x.event_day AND h.event_key=x.event_key AND h.target_label=x.target_label);
 
 -- End of demo seed.
