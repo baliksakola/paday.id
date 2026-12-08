@@ -1,110 +1,46 @@
 <?php
-// Tampilan beranda "kamar piksel". Variabel disiapkan oleh index.php.
+// Beranda personal PADAY.ID — tanpa katalog atau elemen penjualan.
 $css = 'assets/pixel/home.css';
 $js = 'assets/pixel/home.js';
-$title = 'PADAY.ID — Guru Matematika, hip-hop, sepeda, buku, dan pixel art';
-$desc = 'Ruang pribadi PADAY: guru Matematika yang menyukai hip-hop, bersepeda, membaca, dan pixel art.';
+$title = 'PADAY.ID — Ruang Personal';
+$desc = 'Ruang personal seorang guru Matematika yang menyukai membaca, teknologi, dan bersepeda.';
 $hobbies = [
-    ['matematika', 'π', 'Guru Matematika', 'Sehari-hari bergaul dengan angka. Menurut saya, soal yang rumit lebih ramah kalau dipecah pelan-pelan.', '#7ee787'],
-    ['hiphop', '♪', 'Hip-hop', 'Beat yang pas jadi teman bekerja. Soal rima, pola, dan hitungan ketukan, ternyata dekat juga dengan Matematika.', '#ff7aa2'],
-    ['sepeda', '⚙', 'Bersepeda', 'Mengayuh sendirian adalah cara saya mengisi ulang tenaga dan merapikan isi kepala.', '#8be9fd'],
-    ['membaca', '▤', 'Membaca', 'Obrolan paling tenang yang saya kenal: satu buku, satu sudut, tanpa terburu-buru.', '#ffd866'],
+ ['math','∑','Matematika','Mengajar, membongkar pola, dan menemukan cara sederhana untuk menjelaskan hal yang rumit.','math'],
+ ['read','▤','Membaca','Mengumpulkan sudut pandang baru dari buku, catatan, dan percakapan.','read'],
+ ['tech','⌘','Teknologi','Mengeksplorasi web, perangkat lunak, dan ide yang bisa diwujudkan menjadi sesuatu.','tech'],
+ ['ride','↗','Bersepeda','Menjaga ritme, menikmati jalan, dan memberi ruang untuk berpikir.','ride'],
 ];
 ?><!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($title) ?></title>
-<meta name="description" content="<?= e($desc) ?>">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?= e($title) ?></title><meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e(site_base()) ?>/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="<?= e($title) ?>">
-<meta property="og:description" content="<?= e($desc) ?>">
-<meta name="theme-color" content="#1a1636">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="<?= e($title) ?>"><meta property="og:description" content="<?= e($desc) ?>">
+<meta name="theme-color" content="#11131b"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="<?= $css ?>?v=<?= @filemtime(__DIR__ . '/../' . $css) ?>">
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="/">PADAY.ID</a>
-  <nav aria-label="Utama">
-    <a href="#saya">Saya</a>
-    <a href="portfolio.php">Karya</a>
-    <a href="katalog.php">Toko</a>
-    <a href="blog.php">Catatan</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
-</header>
+<header class="px-top"><a class="px-brand" href="/" aria-label="PADAY.ID beranda"><span class="px-mark">P.</span><span>PADAY<span class="px-dot">/</span>ID</span></a>
+<nav aria-label="Navigasi utama"><a href="#profil">Profil</a><a href="#minat">Minat</a><a href="portfolio.php">Karya</a><a href="blog.php">Catatan</a><a class="px-nav-contact" href="#kontak">Sapa saya <span>↗</span></a></nav></header>
 <main>
-<section class="hero">
-  <p class="bubble">halo... pelan-pelan saja</p>
-  <h1>Guru Matematika<br>yang hidup di <em>dunia piksel</em></h1>
-  <p class="lead">Introvert. Suka hip-hop, bersepeda, dan membaca. Ini kamar kecil saya di internet.</p>
-  <div class="stage"><?php readfile(__DIR__ . '/pixel_room.svg'); ?></div>
-  <p class="tip">Ketuk papan tulis, rak buku, boombox, atau sepeda.</p>
+<section class="px-hero" id="top">
+ <div class="px-hero-copy"><p class="px-eyebrow"><i></i> PERSONAL SPACE / EST. 2024</p>
+ <h1>Berpikir.<br><em>Mencipta.</em><br>Terus bergerak.</h1>
+ <p class="px-intro">Saya seorang guru Matematika yang tertarik pada ide, teknologi, cerita, dan perjalanan sederhana di atas sepeda.</p>
+ <div class="px-hero-actions"><a class="px-button" href="#profil">Kenali saya <span>↓</span></a><a class="px-text-link" href="portfolio.php">Jelajahi karya ↗</a></div>
+ <div class="px-index"><span>01 — 04</span><span>TEACHER · READER · MAKER · RIDER</span></div></div>
+ <div class="px-scene-wrap"><div class="px-scene-label">FIG. 01 / MY LITTLE UNIVERSE</div><div class="px-scene"><?php readfile(__DIR__ . '/pixel_room.svg'); ?><span class="px-scene-orbit orbit-a"></span><span class="px-scene-orbit orbit-b"></span><span class="px-scene-caption">a room for curious minds<span>✳</span></span></div><div class="px-scene-foot"><span>PIXEL ROOM / 001</span><span>MADE OF SMALL THINGS</span></div></div>
 </section>
-
-<section id="saya">
-  <h2>Tentang pemilik kamar</h2>
-  <div class="cards">
-<?php foreach ($hobbies as [$id, $icon, $name, $text, $color]): ?>
-    <article class="card" id="<?= $id ?>" style="--c:<?= $color ?>">
-      <span class="icon" aria-hidden="true"><?= $icon ?></span>
-      <h3><?= $name ?></h3>
-      <p><?= $text ?></p>
-<?php if ($id === 'hiphop'): ?>
-      <button type="button" class="btn" id="beat" aria-pressed="false" hidden>▶ Putar beat</button>
-      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<?php endif; ?>
-    </article>
-<?php endforeach; ?>
-  </div>
-  <div class="quiet">
-    <h3>Mode introvert: aktif</h3>
-    <p>Tidak banyak bicara, lebih senang berkarya. Kalau ingin menyapa, pesan tertulis selalu diterima dengan senang hati.</p>
-  </div>
-</section>
-
-<div class="road" aria-hidden="true">
-  <svg class="rider" viewBox="0 0 24 20" shape-rendering="crispEdges">
-    <path fill="#f2c09a" d="M12 2h4v4h-4z"/><path fill="#ff7aa2" d="M11 0h6v2h-6z"/><path fill="#397cff" d="M9 6h6v5H9zM15 8h4v2h-4z"/><path fill="#25316b" d="M9 11h3v5H9z"/>
-    <g fill="none" stroke="#8be9fd" stroke-width="1.5"><circle cx="5" cy="15" r="4"/><circle cx="19" cy="15" r="4"/><path d="M5 15l4-5h9l1 5M5 15h7l-3-5"/></g>
-  </svg>
-</div>
-
-<?php if ($products): ?>
-<section>
-  <h2>Dari meja kerja</h2>
-  <div class="cards">
-<?php foreach ($products as $p): ?>
-    <a class="card" href="produk.php?id=<?= (int) $p['id'] ?>" style="--c:#b49cff">
-      <h3><?= e($p['name']) ?></h3>
-      <p><?= e(mb_strimwidth(trim(strip_tags((string) ($p['description'] ?? ''))), 0, 90, '…')) ?></p>
-      <b class="price"><?= (int) $p['price'] > 0 ? e(rp($p['price'])) : 'Gratis' ?></b>
-    </a>
-<?php endforeach; ?>
-  </div>
-  <a class="btn" href="katalog.php">Lihat semua</a>
-</section>
-<?php endif; ?>
-
-<section id="kontak" class="contact">
-  <h2>Kirim pesan</h2>
-  <p>Mau bertanya soal Matematika, karya, atau sekadar tukar judul buku dan lagu?</p>
-<?php if ($wa !== ''): ?><a class="btn main" href="https://wa.me/<?= e($wa) ?>" target="_blank" rel="noopener">WhatsApp</a><?php endif; ?>
-<?php foreach (['email' => 'Email', 'instagram' => 'Instagram', 'youtube' => 'YouTube'] as $key => $label):
-    $value = trim((string) ($s[$key] ?? ''));
-    $href = $key === 'email' ? 'mailto:' . $value : $value;
-    if ($value === '' || !preg_match('~^(https?://|mailto:)~i', $href)) continue; ?>
-  <a class="btn" href="<?= e($href) ?>" rel="noopener"><?= $label ?></a>
-<?php endforeach; ?>
-</section>
-</main>
-<footer>
-<?php foreach ($pages as $page): ?><a href="halaman.php?s=<?= e($page['slug']) ?>"><?= e($page['title']) ?></a> <?php endforeach; ?>
-  <p>© <?= date('Y') ?> PADAY.ID</p>
-</footer>
-<script src="<?= $js ?>?v=<?= @filemtime(__DIR__ . '/../' . $js) ?>" defer></script>
-</body>
-</html>
+<section class="px-manifesto" id="profil"><div class="px-section-tag">01 / SEDIKIT TENTANG SAYA</div><div class="px-manifesto-body"><h2>Rasa ingin tahu adalah <em>mesin penggerak.</em></h2><p>Saya menikmati proses belajar dan membuat sesuatu. Di ruang kelas, saya bertemu logika. Di luar kelas, saya menemukan inspirasi dari buku, teknologi, dan perjalanan. PADAY.ID adalah tempat semua hal itu bertemu.</p></div><div class="px-side-note">LESS NOISE.<br>MORE MEANING.</div></section>
+<section class="px-interests" id="minat"><div class="px-section-head"><div><div class="px-section-tag">02 / HAL YANG SAYA SUKAI</div><h2>Empat sisi, <em>satu perjalanan.</em></h2></div><span class="px-count">[ 04 ITEMS ]</span></div><div class="px-interest-grid">
+<?php foreach($hobbies as $i=>$h): ?><article class="px-interest px-<?=e($h[4])?>"><div class="px-interest-top"><span>0<?= $i+1 ?> / INTEREST</span><span class="px-interest-symbol"><?=e($h[1])?></span></div><h3><?=e($h[2])?></h3><p><?=e($h[3])?></p><span class="px-interest-line"></span></article><?php endforeach; ?>
+</div></section>
+<section class="px-note"><span class="px-note-symbol">“</span><p>Tidak harus selalu cepat. Yang penting tetap <em>bergerak dan bertumbuh.</em></p><span class="px-note-credit">A PERSONAL REMINDER / EVERYDAY</span></section>
+<section class="px-links"><div class="px-section-tag">03 / JELAJAHI LEBIH JAUH</div><a href="portfolio.php"><span class="px-link-no">01</span><span><b>Karya & eksperimen</b><small>Proyek, ide, dan hal yang sedang dibangun.</small></span><i>↗</i></a><a href="blog.php"><span class="px-link-no">02</span><span><b>Catatan & bacaan</b><small>Pikiran, pembelajaran, dan cerita.</small></span><i>↗</i></a></section>
+<section class="px-contact" id="kontak"><div class="px-contact-copy"><div class="px-section-tag">04 / OPEN TO GOOD CONVERSATIONS</div><h2>Punya cerita atau ide?<br><em>Mari terhubung.</em></h2><p>Untuk obrolan tentang pendidikan, matematika, teknologi, buku, atau rute bersepeda.</p></div><div class="px-contact-links">
+<?php if($wa!==''): ?><a href="https://wa.me/<?=e($wa)?>" target="_blank" rel="noopener">WhatsApp <span>↗</span></a><?php endif; ?>
+<?php foreach(['email'=>'Email','instagram'=>'Instagram','youtube'=>'YouTube'] as $key=>$label): $value=trim((string)($s[$key]??''));$href=$key==='email'?'mailto:'.$value:$value;if($value===''||!preg_match('~^(https?://|mailto:)~i',$href))continue; ?><a href="<?=e($href)?>" target="_blank" rel="noopener"><?=$label?> <span>↗</span></a><?php endforeach; ?>
+</div></section>
+</main><footer class="px-footer"><a class="px-brand" href="/"><span class="px-mark">P.</span><span>PADAY<span class="px-dot">/</span>ID</span></a><span>BUILT WITH CURIOSITY · © <?=date('Y')?> PADAY.ID</span><a href="#top">Kembali ke atas ↑</a></footer>
+<script src="<?= $js ?>?v=<?= @filemtime(__DIR__ . '/../' . $js) ?>" defer></script></body></html>
