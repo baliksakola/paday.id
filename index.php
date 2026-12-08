@@ -62,15 +62,13 @@ $tagline=trim((string)($s['tagline']??'Website, sistem digital, dan produk prakt
 $ld=['@context'=>'https://schema.org','@type'=>'Person','name'=>$owner,'url'=>site_base().'/','description'=>$tagline];
 if($hasPhoto)$ld['image']=$photoUrl;
 if($wa)$ld['contactPoint']=['@type'=>'ContactPoint','contactType'=>'business inquiries','telephone'=>'+'.$wa];
-$known=['hero','promo','discover','smart','conversion','services','portal','about','kontak'];
-$rawOrder=trim((string)($s['home_order']??''));
-$order=$rawOrder!==''?array_values(array_unique(array_filter(array_map('trim',explode(',',$rawOrder)),fn($x)=>in_array($x,$known,true)))):[];
-if(!$order||!array_intersect($order,['hero','promo','discover','smart','conversion']))$order=$known;
-foreach($known as $key)if(!in_array($key,$order,true))$order[]=$key;
-$order=array_values(array_filter($order,fn($key)=>$key!=='kontak'));$order[]='kontak';
+// Homepage publik dibuat ringkas: pengenalan, profil, karya, produk, lalu kontak.
+// Blok promosi/etalase tambahan tetap tersimpan di CMS, tetapi tidak ditampilkan di beranda.
+$known=['hero','about','portal','discover','kontak'];
+$order=$known;
 $hide=array_map('trim',explode(',',(string)($s['home_hide']??'')));
 $aboutEnabled=!in_array('about',$hide,true)&&trim((string)($s['about']??''))!=='';
-$homeProductLimit=max(4,min(16,(int)($s['home_products_count']??8)));
+$homeProductLimit=4; // Tampilkan pilihan produk secukupnya di beranda.
 $homeShelfLimit=max(2,min(8,(int)($s['home_shelf_count']??4)));
 // Data katalog ringkas untuk pencarian langsung di beranda.
 $homeProducts=$pdo->query("SELECT p.*,c.name AS category_name FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.visible=1 ORDER BY p.featured DESC,p.sort,p.id LIMIT ".$homeProductLimit)->fetchAll();
