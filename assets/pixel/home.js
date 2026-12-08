@@ -9,9 +9,11 @@
   let W, H, scale, pos = 0, shown = 0, travelled = 0, lastY = scrollY;
 
   const resize = () => {
-    scale = Math.max(2, Math.floor(Math.min(innerWidth / 130, innerHeight / 170)));
-    W = canvas.width = Math.ceil(innerWidth / scale);
-    H = canvas.height = Math.ceil(innerHeight / scale);
+    // Ukuran mengikuti kotak kanvas: layar penuh di laptop, bagian atas di HP.
+    const cw = canvas.clientWidth, ch = canvas.clientHeight;
+    scale = Math.max(2, Math.floor(Math.min(cw / 130, ch / (innerWidth <= 700 ? 85 : 170))));
+    W = canvas.width = Math.ceil(cw / scale);
+    H = canvas.height = Math.ceil(ch / scale);
   };
   const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
   const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)) + ')';
