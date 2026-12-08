@@ -90,7 +90,7 @@ window.addEventListener('blur',()=>{keys={};draw()});
 document.querySelectorAll('[data-dir]').forEach(b=>{const k={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);keys[k]=true;wake()});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
 $('pw-interact').addEventListener('click',interact);
 document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>setRoom(b.dataset.room)));
-document.querySelectorAll('[data-room-link]').forEach(a=>a.addEventListener('click',e=>{const id=a.dataset.roomLink;if(!rooms.some(r=>r.id===id))return;e.preventDefault();setRoom(id);$('pw-stage').scrollIntoView({behavior:'smooth',block:'center'})}));
+document.querySelectorAll('[data-room-link]').forEach(a=>a.addEventListener('click',e=>{const id=a.dataset.roomLink;if(!rooms.some(r=>r.id===id))return;e.preventDefault();setRoom(id);const target=a.getAttribute('href');const dest=target&&target.startsWith('#')?document.querySelector(target):null;(dest||$('pw-stage')).scrollIntoView({behavior:'smooth',block:'center'})}));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{$('pw-modal').hidden=true;draw()}));
 canvas.addEventListener('click',e=>{const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height,o=rooms[room].items.find(o=>{const q=furnitureRect(o);return x>=q.x&&x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h});if(o)show(o)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};if(raf)cancelAnimationFrame(raf);raf=0}else draw()});
