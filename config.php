@@ -18,6 +18,16 @@ $dbHost=getenv('DB_HOST') ?: 'localhost';
 $dbName=getenv('DB_NAME') ?: 'u657323524_paday';
 $dbUser=getenv('DB_USER') ?: 'u657323524_paday';
 $dbPass=getenv('DB_PASS') ?: 'B@l1k$4k0l4';
+// File khusus di hosting (tidak ikut Git) mengalahkan nilai di atas.
+if(is_file(__DIR__.'/config.local.php')){
+  $local=require __DIR__.'/config.local.php';
+  if(is_array($local)){
+    $dbHost=$local['host']??$dbHost;
+    $dbName=$local['name']??$dbName;
+    $dbUser=$local['user']??$dbUser;
+    $dbPass=$local['pass']??$dbPass;
+  }
+}
 if($dbName==='' || $dbUser==='' || $dbPass===''){
   http_response_code(503);
   exit('Konfigurasi database belum lengkap. Isi DB_HOST, DB_NAME, DB_USER, dan DB_PASS pada environment hosting.');
