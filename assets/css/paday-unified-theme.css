@@ -7,16 +7,16 @@
 body:not(.adm){background:var(--background)!important;color:var(--text)!important;font-family:var(--fb)!important}
 body:not(.adm) .site-header{background:color-mix(in srgb,var(--background) 92%,transparent)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:blur(16px)}
 body:not(.adm) .site-header .bar{min-height:76px!important}
-body:not(.adm) .site-header .brand{font:700 15px var(--fb)!important;letter-spacing:-.04em;color:var(--text)!important}
+body:not(.adm) .site-header .brand{font:800 15px var(--fb)!important;letter-spacing:-.04em;color:var(--text)!important}
 .px-brand-slash{color:var(--accent)}
 body:not(.adm) .site-header .mark{color:var(--accent)!important}
-body:not(.adm) .nav a{border:1px solid transparent!important;border-radius:3px!important;color:var(--text2)!important;font:10px var(--mono,monospace)!important;letter-spacing:.05em;text-transform:uppercase}
+body:not(.adm) .nav a{border:1px solid transparent!important;border-radius:3px!important;color:var(--text2)!important;font:600 11px var(--fb)!important;letter-spacing:.05em;text-transform:uppercase}
 body:not(.adm) .nav a:hover,body:not(.adm) .nav a.is-active{background:var(--soft)!important;border-color:color-mix(in srgb,var(--accent) 35%,transparent)!important;color:var(--accent)!important}
 body:not(.adm) .theme-btn{border:1px solid var(--line)!important;border-radius:3px!important;background:var(--surface)!important;color:var(--text)!important}
 body:not(.adm) .sec{padding:clamp(42px,7vw,90px) 0!important;background:transparent!important}
 body:not(.adm) .sec .wrap{max-width:1160px!important}
 body:not(.adm) .display,body:not(.adm) h1,body:not(.adm) h2,body:not(.adm) h3{letter-spacing:-.045em}
-body:not(.adm) .kw,body:not(.adm) .sec-head .kw{font:10px Pixel,var(--mono,monospace)!important;letter-spacing:.14em!important;color:var(--accent)!important}
+body:not(.adm) .kw,body:not(.adm) .sec-head .kw{font:700 10px var(--fb)!important;letter-spacing:.14em!important;color:var(--accent)!important}
 body:not(.adm) .lead{color:var(--text2)!important}
 body:not(.adm) .card,body:not(.adm) .prob,body:not(.adm) .pj,body:not(.adm) .box{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:4px!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important}
 body:not(.adm) .btn,body:not(.adm) button.btn{border-radius:3px!important;background:var(--accent)!important;color:#151922!important;font-weight:800!important;box-shadow:3px 3px 0 rgba(131,220,229,.45)!important}
@@ -32,7 +32,7 @@ body:not(.adm) .pj .shot{height:220px!important;display:grid!important;place-ite
 body:not(.adm) .pj .shot svg{width:58px!important;height:58px!important;stroke:currentColor!important;stroke-width:1.5!important}
 body:not(.adm) .pj .shot img{width:100%!important;height:100%!important;object-fit:cover!important;image-rendering:auto}
 body:not(.adm) .pj .meta{display:grid!important;gap:4px!important;padding:20px!important;background:var(--surface)!important;color:var(--text)!important}
-body:not(.adm) .pj .meta b{font:20px Soft,var(--fb)!important;letter-spacing:-.02em!important}
+body:not(.adm) .pj .meta b{font:700 20px var(--fb)!important;letter-spacing:-.02em!important}
 body:not(.adm) .pj .meta .muted{color:var(--muted)!important;font:11px var(--mono,monospace)!important}
 body:not(.adm) .tabbar{background:color-mix(in srgb,var(--elev) 94%,transparent)!important;border:1px solid var(--line)!important;box-shadow:0 10px 35px rgba(0,0,0,.18)!important;border-radius:4px!important;backdrop-filter:blur(18px)}
 body:not(.adm) .tabbar a{color:var(--muted)!important;border-radius:3px!important}
@@ -43,7 +43,7 @@ body.adm{--background:#10131c;--surface:#191e2b;--elev:#1d2432;--text:#f1f0e9;--
 .adm .shell{grid-template-columns:260px minmax(0,1fr)!important}
 .adm .side{background:#151a25!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
 .adm .side .brand{font-family:var(--fb)!important;color:var(--text)!important}
-.adm .side a:not(.brand){border:1px solid transparent!important;border-radius:3px!important;color:var(--text2)!important;font:11px var(--mono,monospace)!important;text-transform:uppercase;letter-spacing:.04em}
+.adm .side a:not(.brand){border:1px solid transparent!important;border-radius:3px!important;color:var(--text2)!important;font:600 11px var(--fb)!important;text-transform:uppercase;letter-spacing:.04em}
 .adm .side a.on{background:var(--soft)!important;color:var(--accent)!important;box-shadow:inset 3px 0 var(--accent)!important}
 .adm .content{max-width:1200px!important}
 .adm .ph{border-bottom:1px solid var(--line)!important}
@@ -54,3 +54,13 @@ body.adm{--background:#10131c;--surface:#191e2b;--elev:#1d2432;--text:#f1f0e9;--
 .adm .auth form.card{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:4px!important}
 @media(max-width:700px){body:not(.adm) .jgrid{grid-template-columns:1fr!important;gap:18px!important}body:not(.adm) .pj .shot{height:210px!important}.adm .shell{grid-template-columns:1fr!important}.adm .side{position:relative!important;height:auto!important;display:block!important}.adm .side nav{display:flex!important;flex-direction:row!important;overflow-x:auto!important}.adm .side a:not(.brand){white-space:nowrap!important;flex:none!important}.adm .g2,.adm .g3{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Restrained pixel details; clean editorial interface everywhere except the homepage illustration */
+body:not(.adm) .card,body:not(.adm) .prob,body:not(.adm) .pj,body:not(.adm) .box{border-radius:14px!important;box-shadow:0 8px 28px rgba(20,26,40,.07)!important}
+body:not(.adm) .btn,body:not(.adm) button.btn{border-radius:9px!important;box-shadow:none!important}
+body:not(.adm) input,body:not(.adm) select,body:not(.adm) textarea{border-radius:9px!important}
+body:not(.adm) .bar2 i{border-radius:50%!important}
+body:not(.adm) .pj .shot{background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)!important;background-size:24px 24px!important}
+.adm .side a:not(.brand){font:600 12px var(--fb)!important;text-transform:none!important;letter-spacing:0!important;border-radius:9px!important}
+.adm .card{border-radius:14px!important;box-shadow:0 8px 28px rgba(20,26,40,.07)!important}
+.adm .btn{border-radius:9px!important}
