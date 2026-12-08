@@ -5,7 +5,7 @@ const W=canvas.width,H=canvas.height,T=40;
 const rooms=[
 {id:'room',name:'PIXEL ROOM',floor:'#d7c58f',wall:'#675344',accent:'#c77b43',items:[{x:5,y:4,w:5,h:2,c:'#6b4d3a',label:'DESK',title:'Ruang Personal',copy:'Selamat datang di ruang utama PADAY. Jelajahi objek untuk mengenal profil dan aktivitas saya.',href:'#profile'},{x:16,y:3,w:3,h:4,c:'#54704a',label:'BOOKS',title:'Rak Buku',copy:'Koleksi bacaan dan catatan ada di Pixel Library.',href:'blog.php'},{x:17,y:9,w:4,h:2,c:'#465d79',label:'COMPUTER',title:'Komputer',copy:'Temukan eksperimen dan proyek digital di Pixel Laboratory.',href:'portfolio.php'}]},
 {id:'library',name:'PIXEL LIBRARY',floor:'#c8b88f',wall:'#69513f',accent:'#9c7048',items:[{x:4,y:3,w:5,h:2,c:'#805b3f',label:'SHELF',title:'Rak Bacaan',copy:'Ruang untuk tulisan, catatan, dan hal-hal yang sedang dipelajari.',href:'blog.php'},{x:15,y:5,w:4,h:3,c:'#b77d46',label:'READ',title:'Meja Baca',copy:'Buka kumpulan artikel dan tulisan PADAY.',href:'blog.php'}]},
-{id:'classroom',name:'PIXEL CLASSROOM',floor:'#b9c38b',wall:'#566e50',accent:'#e0ad61',items:[{x:7,y:3,w:7,h:2,c:'#365a4a',label:'BOARD',title:'Papan Matematika',copy:'Ruang untuk matematika, pembelajaran, dan aktivitas pendidikan.',href:'#pw-room-nav'},{x:16,y:9,w:4,h:2,c:'#b37b4c',label:'DESK',title:'Meja Guru',copy:'Catatan dan media pembelajaran.',href:'#pw-room-nav'}]},
+{id:'classroom',name:'PIXEL CLASSROOM',floor:'#b9c38b',wall:'#566e50',accent:'#e0ad61',items:[{x:7,y:3,w:7,h:2,c:'#365a4a',label:'BOARD',title:'Papan Matematika',copy:'Ruang untuk matematika, pembelajaran, dan aktivitas pendidikan.',href:'classroom.php'},{x:16,y:9,w:4,h:2,c:'#b37b4c',label:'DESK',title:'Meja Guru',copy:'Catatan dan media pembelajaran.',href:'garage.php'}]},
 {id:'lab',name:'PIXEL LABORATORY',floor:'#aab6c2',wall:'#4c536e',accent:'#d78b55',items:[{x:5,y:4,w:5,h:3,c:'#475a78',label:'CODE',title:'Workstation',copy:'Eksperimen teknologi, coding, dan pengembangan aplikasi.',href:'portfolio.php'},{x:15,y:8,w:5,h:2,c:'#557d80',label:'IDEAS',title:'Project Board',copy:'Lihat proyek digital yang sedang dikembangkan.',href:'portfolio.php'}]},
 {id:'garage',name:'PIXEL GARAGE',floor:'#c9b18c',wall:'#74583f',accent:'#d28a4b',items:[{x:6,y:5,w:5,h:2,c:'#526d6d',label:'BIKE',title:'Sepeda',copy:'Ruang untuk hobi bersepeda, perjalanan, dan eksplorasi komponen.',href:'#pw-room-nav'},{x:16,y:8,w:4,h:2,c:'#a16b43',label:'TOOLS',title:'Peralatan',copy:'Catatan kecil seputar perawatan dan upgrade sepeda.',href:'#pw-room-nav'}]}
 ];
@@ -18,6 +18,25 @@ function furnitureRect(o){return{x:82+o.x*T,y:67+o.y*T,w:o.w*T,h:o.h*T}}
 function overlaps(x,y){const pr={x:x-8,y:y-8,w:16,h:16};return rooms[room].items.some(o=>{const q=furnitureRect(o);return pr.x<q.x+q.w&&pr.x+pr.w>q.x&&pr.y<q.y+q.h&&pr.y+pr.h>q.y})}
 function drawRoomDetails(r){
  // Room-specific pixel props, drawn behind the interactive furniture.
+ // Windows, wall frames and floor rugs give each room a distinct silhouette.
+ if(r.id==='room'){
+  rect(330,88,112,60,'#3e526c');rect(336,94,100,48,'#a7c6c0');rect(383,94,5,48,'#3e526c');rect(336,116,100,5,'#3e526c');
+  rect(570,82,94,70,'#8a6747');rect(578,90,78,54,'#d5bd86');rect(585,97,64,40,'#6d927d');
+  rect(300,475,360,24,'#b18a59');for(let i=0;i<8;i++)rect(308+i*42,480,24,14,'#d7b779');
+ }else if(r.id==='library'){
+  rect(360,88,170,62,'#493d36');rect(368,96,154,46,'#e7d8b9');rect(440,96,5,46,'#493d36');
+  rect(330,475,300,24,'#a47a4f');for(let i=0;i<6;i++)rect(338+i*48,480,28,14,'#c7a16c');
+ }else if(r.id==='classroom'){
+  rect(110,90,120,60,'#365a4a');rect(116,96,108,48,'#d7e2c3');text('MATH',145,124,'#365a4a',13);
+  rect(720,90,110,60,'#365a4a');rect(726,96,98,48,'#d7e2c3');text('IDEAS',744,124,'#365a4a',11);
+  rect(300,480,360,20,'#8a6242');
+ }else if(r.id==='lab'){
+  rect(390,85,170,64,'#283b58');rect(398,93,154,48,'#8db7c0');rect(420,100,110,3,'#456b7b');rect(420,110,78,3,'#456b7b');rect(420,120,95,3,'#456b7b');
+  rect(320,478,320,18,'#617d91');
+ }else if(r.id==='garage'){
+  rect(360,86,160,64,'#594c3c');rect(368,94,144,48,'#c9d6d1');rect(437,94,5,48,'#594c3c');rect(368,116,144,5,'#594c3c');
+  rect(320,477,320,22,'#a87c4f');for(let i=0;i<8;i++)rect(328+i*38,482,20,12,'#d5a96e');
+ }
  if(r.id==='library'){
   for(let i=0;i<3;i++){rect(112+i*34,91,25,72,'#76513a');for(let j=0;j<5;j++)rect(116+i*34,98+j*12,17,7,['#d78b55','#7c9a75','#6c83a6','#d5bd79'][((i+j)%4)]);}
   rect(700,115,92,8,'#f0d69b');rect(708,123,76,5,'#8e6d4d');
@@ -90,7 +109,7 @@ window.addEventListener('blur',()=>{keys={};draw()});
 document.querySelectorAll('[data-dir]').forEach(b=>{const k={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);keys[k]=true;wake()});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
 $('pw-interact').addEventListener('click',interact);
 document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>setRoom(b.dataset.room)));
-document.querySelectorAll('[data-room-link]').forEach(a=>a.addEventListener('click',e=>{const id=a.dataset.roomLink;if(!rooms.some(r=>r.id===id))return;e.preventDefault();setRoom(id);const target=a.getAttribute('href');const dest=target&&target.startsWith('#')?document.querySelector(target):null;(dest||$('pw-stage')).scrollIntoView({behavior:'smooth',block:'center'})}));
+document.querySelectorAll('[data-room-link]').forEach(a=>a.addEventListener('click',e=>{const id=a.dataset.roomLink;if(!rooms.some(r=>r.id===id))return;const target=a.getAttribute('href');if(!target||!target.startsWith('#'))return;e.preventDefault();setRoom(id);const dest=document.querySelector(target);(dest||$('pw-stage')).scrollIntoView({behavior:'smooth',block:'center'})}));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{$('pw-modal').hidden=true;draw()}));
 canvas.addEventListener('click',e=>{const box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height,o=rooms[room].items.find(o=>{const q=furnitureRect(o);return x>=q.x&&x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h});if(o)show(o)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};if(raf)cancelAnimationFrame(raf);raf=0}else draw()});
