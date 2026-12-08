@@ -75,3 +75,11 @@ html:not(.on) .js{display:none}
   h2{font-size:18px}
   .pads button{height:48px}
 }
+.who{display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:84px;height:84px;object-fit:cover;border:3px solid var(--c);image-rendering:pixelated}
+img.avatar{image-rendering:auto}
+.hero h1{font-size:clamp(15px,4.4vw,21px);overflow-wrap:anywhere}
+.role{font:600 18px Soft,sans-serif;color:var(--c)}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font:500 14px Soft,sans-serif;padding:3px 9px;background:#2b2455}
+@media (max-width:700px) and (max-height:700px){.avatar{width:60px;height:60px}.hero h1{font-size:13px}.tags li{font-size:12px;padding:2px 7px}}

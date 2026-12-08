@@ -10,7 +10,7 @@ function pd_tabbar(string $active = 'beranda'): void {
     ];
     echo '<nav class="pd-tab" aria-label="Menu bawah">';
     foreach ($items as $id => [$label, $href, $icon]) {
-        echo '<a href="' . $href . '"' . ($id === $active ? ' class="on" aria-current="page"' : '') . '>'
+        echo '<a href="/' . ltrim($href, '/') . '"' . ($id === $active ? ' class="on" aria-current="page"' : '') . '>'
            . '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' . $icon . '</svg>'
            . '<span>' . $label . '</span></a>';
     }

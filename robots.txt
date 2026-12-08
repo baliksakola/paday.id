@@ -1,17 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.php
-Disallow: /adm/
-Disallow: /pesan.php
-Disallow: /bayar.php
-Disallow: /midtrans.php
-Disallow: /status.php
-Disallow: /nota.php
-Disallow: /unduh.php
-Disallow: /kupon.php
-Disallow: /klik.php
-Disallow: /config.php
 Disallow: /inc/
-Disallow: /files/
 
 Sitemap: https://paday.id/sitemap.xml

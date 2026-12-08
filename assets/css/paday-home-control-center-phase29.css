@@ -1,9 +1,0 @@
-/* Phase 29 — Homepage Control Center */
-.homepage-control-center .homepage-builder-list{display:grid;gap:.65rem}
-.homepage-control-center .builder-row{display:flex;align-items:center;gap:.8rem;padding:.8rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.homepage-control-center .builder-row.dragging{opacity:.55;border-style:dashed}
-.homepage-control-center .drag-grip{font-size:1.25rem;color:var(--muted);cursor:grab;user-select:none}
-.homepage-control-center .builder-row[draggable="false"] .drag-grip{cursor:default}
-.homepage-control-center .editor-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
-.homepage-control-center .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-@media(max-width:680px){.homepage-control-center .g2{grid-template-columns:1fr}.homepage-control-center .builder-row{gap:.5rem}.homepage-control-center .builder-row input[type=number]{width:58px!important}}

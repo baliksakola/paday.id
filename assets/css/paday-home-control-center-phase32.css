@@ -1,9 +1,0 @@
-.phase32-draft-status{display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--line)}
-.phase32-draft-status p{margin:.35rem 0 0}
-.phase32-draft-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.phase32-draft-actions form{margin:0}
-.phase32-savebar{display:flex;justify-content:flex-end;gap:.65rem;flex-wrap:wrap}
-.phase32-preview-bar{position:relative;z-index:9999;display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:12px 18px;background:#182033;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center}
-.phase32-preview-bar strong{color:#ffd36a}
-.phase32-preview-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:650px){.phase32-draft-status{align-items:flex-start;flex-direction:column}.phase32-savebar>*{flex:1 1 100%}}

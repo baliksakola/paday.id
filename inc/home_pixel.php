@@ -2,8 +2,12 @@
 // Beranda "perjalanan bersepeda". Variabel disiapkan oleh index.php. Tanpa penjualan.
 $css = 'assets/pixel/home.css';
 $js = 'assets/pixel/home.js';
-$title = 'PADAY.ID — Guru Matematika, hip-hop, sepeda, buku, dan pixel art';
-$desc = 'Ruang pribadi PADAY: guru Matematika yang menyukai hip-hop, bersepeda, membaca, dan pixel art.';
+$name = owner_name($s);
+$title = $name . ' — ' . $c['role'] . ' | PADAY.ID';
+$desc = $name . ', ' . $c['role'] . '. ' . $c['tags'] . '.';
+$tags = array_filter(array_map('trim', explode(',', $c['tags'])));
+$photo = (string) ($s['photo'] ?? '');
+$photo = str_starts_with($photo, 'uploads/') && !str_contains($photo, '..') && is_file(__DIR__ . '/../' . $photo) ? $photo : '';
 $books = array_values(array_filter(array_map('trim', preg_split('/\R/', $c['books']))));
 $stops = ['mulai' => 'Mulai', 'angka' => 'Angka', 'beat' => 'Beat', 'kayuh' => 'Kayuh', 'buku' => 'Buku', 'rumah' => 'Rumah'];
 ?><!doctype html>
@@ -26,7 +30,7 @@ $stops = ['mulai' => 'Mulai', 'angka' => 'Angka', 'beat' => 'Beat', 'kayuh' => '
 <canvas id="world" aria-hidden="true"></canvas>
 <header class="top">
   <a class="logo" href="/">PADAY.ID</a>
-  <nav aria-label="Utama"><a href="portfolio.php">Karya</a><a href="classroom.php">Kelas</a><a href="garage.php">Garasi</a><a href="blog.php">Catatan</a><a href="#rumah">Sapa</a></nav>
+  <nav aria-label="Utama"><a href="portfolio.php">Karya</a><a href="blog.php">Catatan</a><a href="classroom.php">Kelas</a><a href="garage.php">Garasi</a></nav>
 </header>
 <nav class="route" aria-label="Pos perjalanan">
 <?php foreach ($stops as $id => $label): ?><a href="#<?= $id ?>"><span><?= $label ?></span></a><?php endforeach; ?>
@@ -34,12 +38,17 @@ $stops = ['mulai' => 'Mulai', 'angka' => 'Angka', 'beat' => 'Beat', 'kayuh' => '
 <main>
 <section class="stop" id="mulai">
   <div class="panel hero">
-    <p class="kicker"><?= e($c['greet']) ?></p>
-    <h1><?= e($c['title']) ?></h1>
+    <div class="who">
+<?php if ($photo !== ''): ?>      <img class="avatar" src="<?= e($photo) ?>" alt="Foto <?= e($name) ?>">
+<?php else: ?>      <svg class="avatar" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Avatar piksel memakai headphone"><path fill="#ffd866" d="M0 0h16v16H0z"/><path fill="#397cff" d="M3 12h10v4H3z"/><path fill="#f2c09a" d="M4 4h8v7H4zM6 11h4v1H6z"/><path fill="#14102b" d="M4 3h8v2H4zM5 2h6v1H5zM6 7h1v1H6zM9 7h1v1H9zM7 9h2v1H7z"/><path fill="#ff7aa2" d="M2 6h2v4H2zM12 6h2v4h-2zM3 3h1v3H3zM12 3h1v3h-1zM4 1h8v1H4z"/></svg>
+<?php endif; ?>
+      <div><p class="kicker"><?= e($c['greet']) ?></p><h1><?= e($name) ?></h1><p class="role"><?= e($c['role']) ?></p></div>
+    </div>
+    <ul class="tags"><?php foreach ($tags as $tag): ?><li><?= e($tag) ?></li><?php endforeach; ?></ul>
     <p><?= e($c['intro']) ?></p>
 <?php if ($c['now'] !== ''): ?>    <p class="now"><b>Sekarang:</b> <?= e($c['now']) ?></p>
 <?php endif; ?>
-    <a class="btn main" href="#angka">Mulai mengayuh ↓</a>
+    <a class="btn main" href="#angka">Kenalan sambil mengayuh ↓</a>
   </div>
 </section>
 
@@ -100,17 +109,11 @@ $stops = ['mulai' => 'Mulai', 'angka' => 'Angka', 'beat' => 'Beat', 'kayuh' => '
     <h2 id="kontak">Rumah</h2>
     <p><?= e($c['quiet_text']) ?></p>
     <p class="links">
-<?php if ($wa !== ''): ?>      <a class="btn main" href="https://wa.me/<?= e($wa) ?>" target="_blank" rel="noopener">WhatsApp</a>
-<?php endif; ?>
-<?php foreach (['email' => 'Email', 'instagram' => 'Instagram', 'youtube' => 'YouTube'] as $key => $label):
-    $value = trim((string) ($s[$key] ?? ''));
-    $href = $key === 'email' ? 'mailto:' . $value : $value;
-    if ($value === '' || !preg_match('~^(https?://|mailto:)~i', $href)) continue; ?>
-      <a class="btn" href="<?= e($href) ?>" rel="noopener"><?= $label ?></a>
+<?php foreach (contact_links($s) as $label => $href): ?>      <a class="btn" href="<?= e($href) ?>" target="_blank" rel="noopener"><?= $label ?></a>
 <?php endforeach; ?>
-      <a class="btn" href="#mulai">↑ Ulangi</a>
+      <a class="btn main" href="#mulai">↑ Ulangi</a>
     </p>
-    <footer><?php foreach ($pages as $page): ?><a href="halaman.php?s=<?= e($page['slug']) ?>"><?= e($page['title']) ?></a> <?php endforeach; ?><span>© <?= date('Y') ?> PADAY.ID</span></footer>
+    <footer><span>© <?= date('Y') ?> <?= e($name) ?></span></footer>
   </div>
 </section>
 </main>

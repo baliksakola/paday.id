@@ -52,7 +52,9 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # Canonical homepage URL: never expose /index.php in the browser address bar.
-RewriteCond %{THE_REQUEST} \s/+index\.php(?:\?[^ ]*)?\s [NC]
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:\?\S*)?\s [NC]
 RewriteRule ^index\.php$ / [R=301,L]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+# Halaman toko lama diarahkan ke beranda (sementara).
+RewriteRule ^(katalog|kategori|produk|layanan|pesan|bayar|status|nota|unduh|kupon|klik|faq|testimoni|halaman|midtrans)\.php$ / [R=302,L,QSD]
 </IfModule>
