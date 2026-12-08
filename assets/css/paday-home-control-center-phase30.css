@@ -1,0 +1,16 @@
+.phase30-visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.phase30-preview{margin-top:1.2rem;padding:1rem;border:1px solid var(--line);border-radius:18px;background:var(--card);--pv-accent:#2878d0;--pv-radius:20px}
+.phase30-preview[data-accent="violet"]{--pv-accent:#8157d8}.phase30-preview[data-accent="green"]{--pv-accent:#21865b}.phase30-preview[data-accent="orange"]{--pv-accent:#d87524}.phase30-preview[data-accent="rose"]{--pv-accent:#cf557d}
+.phase30-preview[data-surface="contrast"]{background:var(--bg)}.phase30-preview[data-surface="plain"]{background:transparent}
+.phase30-preview[data-cards="soft"]{--pv-radius:10px}.phase30-preview[data-cards="rounded"]{--pv-radius:26px}.phase30-preview[data-cards="sharp"]{--pv-radius:4px}
+.phase30-preview-top{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-size:.7rem;letter-spacing:.08em;color:var(--muted)}
+.phase30-preview-dot{width:8px;height:8px;border-radius:50%;background:var(--pv-accent)}.phase30-preview-top b{margin-left:auto;letter-spacing:0;font-size:.75rem}
+.phase30-preview-content{display:grid;grid-template-columns:1.3fr .7fr;gap:1rem;align-items:center;padding:1.4rem;margin-top:.8rem;border-radius:var(--pv-radius);background:linear-gradient(135deg,color-mix(in srgb,var(--pv-accent) 12%,var(--card)),var(--card))}
+.phase30-preview[data-density="compact"] .phase30-preview-content{padding:.8rem}.phase30-preview[data-density="airy"] .phase30-preview-content{padding:2rem}
+.phase30-preview[data-hero="center"] .phase30-preview-copy{text-align:center}.phase30-preview-copy small,.phase30-preview-card>span{font-size:.65rem;letter-spacing:.1em;color:var(--muted)}
+.phase30-preview-copy h3{font-size:clamp(1.3rem,3vw,2rem);line-height:1.1;margin:.5rem 0}.phase30-preview-copy h3 em{color:var(--pv-accent);font-style:normal}
+.phase30-preview-copy p,.phase30-preview-card i{font-size:.85rem;color:var(--muted)}
+.phase30-preview-button{display:inline-block;padding:.65rem .9rem;margin-top:.4rem;border-radius:999px;background:var(--pv-accent);color:#fff;font-size:.78rem}
+.phase30-preview-card{display:grid;gap:.65rem;padding:1rem;border:1px solid var(--line);border-radius:var(--pv-radius);background:var(--card)}
+.phase30-preview-card b{font-size:1.1rem}.phase30-preview-card i{font-style:normal}
+@media(max-width:680px){.phase30-visual-grid,.phase30-preview-content{grid-template-columns:1fr}.phase30-preview-top b{width:100%;margin-left:0}}

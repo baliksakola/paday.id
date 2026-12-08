@@ -1,0 +1,11 @@
+.phase31-section-editor .phase31-editor-group{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-top:.8rem;background:var(--card)}
+.phase31-editor-group>summary{font-weight:750;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.phase31-editor-group>summary::-webkit-details-marker{display:none}
+.phase31-editor-group>summary:after{content:"＋";font-size:1.1rem;color:var(--muted)}
+.phase31-editor-group[open]>summary:after{content:"−"}
+.phase31-editor-group[open]>summary{margin-bottom:1rem}
+.phase31-subeditor{padding:1rem;margin:.8rem 0;border:1px dashed var(--line);border-radius:12px}
+.phase31-subeditor h4{margin:0 0 .8rem;font-size:.92rem}
+.phase31-current-image{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.75rem;border:1px solid var(--line);border-radius:12px}
+.phase31-current-image img{width:116px;height:82px;object-fit:cover;border-radius:9px}
+@media(max-width:680px){.phase31-current-image{align-items:flex-start;flex-direction:column}}
