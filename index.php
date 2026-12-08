@@ -196,7 +196,7 @@ $homePopularProducts = $homeFetchAll(
      ) s ON s.product_id=p.id
      WHERE p.visible=1 AND COALESCE(s.sold_count,0)>0
      ORDER BY sold_count DESC,p.featured DESC,p.sort,p.id DESC
-     LIMIT ' . $homeShelfLimit
+     LIMIT " . $homeShelfLimit
 );
 
 $homeOfferProducts = $homeFetchAll(

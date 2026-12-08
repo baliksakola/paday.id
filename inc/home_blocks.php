@@ -182,3 +182,4 @@ function blk_hero($d){extract($d);?>
     </div>
   </div>
 </section>
+<?php }
