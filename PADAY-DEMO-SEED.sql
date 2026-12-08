@@ -37,7 +37,7 @@ ON DUPLICATE KEY UPDATE description=VALUES(description),sort=VALUES(sort);
 
 DELETE FROM products WHERE name LIKE 'DEMO:%';
 INSERT INTO products(category_id,name,description,price,sort,demo_url,preview_file,long_desc,file_format,features,visible,featured,badge,old_price,ask_brief,meta_title,meta_description)
-SELECT c.id,p.name,p.description,p.price,p.sort,'',p.preview_file,p.long_desc,p.file_format,p.features,1,p.featured,p.badge,p.old_price,p.ask_brief,p.meta_title,p.meta_description
+SELECT c.id,p.name,p.description,p.price,p.sort,'','',p.long_desc,p.file_format,p.features,1,p.featured,p.badge,p.old_price,p.ask_brief,p.meta_title,p.meta_description
 FROM categories c
 JOIN (
  SELECT 'web-produk-digital' slug,'DEMO: Portal Ujian PaDay' name,'Portal ujian numerik, logika, dan Kraepelin dengan pengelolaan sesi serta laporan hasil.' description,250000 price,1 sort,'assets/img/demo-cover-portal.svg' preview_file,'Contoh produk digital untuk simulasi katalog. Portal ini menggambarkan alur peserta, modul tes, penilaian, dan rekap hasil.' long_desc,'Web application' file_format,'Login peserta sederhana|Pengaturan modul ujian|Rekap hasil|Ekspor laporan' features,1 featured,'DEMO' badge,0 old_price,1 ask_brief,'Portal Ujian PaDay','Contoh portal ujian digital'
@@ -51,6 +51,24 @@ JOIN (
  UNION ALL SELECT 'template-produktivitas','DEMO: Reading Notes','Template catatan membaca untuk merangkum ide, kutipan, dan refleksi.',18000,3,'assets/img/demo-cover-reading.svg','Contoh sistem catatan membaca yang membantu menyimpan ide penting dari buku.','PDF / DOCX','Identitas buku|Ringkasan bab|Kutipan penting|Refleksi pribadi',1,'DEMO',0,0,'Reading Notes','Contoh template catatan membaca'
 ) p ON p.slug=c.slug
 WHERE NOT EXISTS(SELECT 1 FROM products x WHERE x.name=p.name);
+
+
+INSERT INTO product_images(product_id,file,sort)
+SELECT p.id,
+ CASE p.name
+  WHEN 'DEMO: Portal Ujian PaDay' THEN 'assets/img/demo-cover-portal.svg'
+  WHEN 'DEMO: FinTrack Paday' THEN 'assets/img/demo-cover-fintrack.svg'
+  WHEN 'DEMO: Website Profil Sekolah' THEN 'assets/img/demo-cover-school.svg'
+  WHEN 'DEMO: Jurnal Harian Guru' THEN 'assets/img/demo-cover-jurnal.svg'
+  WHEN 'DEMO: Bank Soal Numerik & Logika' THEN 'assets/img/demo-cover-soal.svg'
+  WHEN 'DEMO: Perangkat Ajar Matematika' THEN 'assets/img/demo-cover-math.svg'
+  WHEN 'DEMO: Project Tracker' THEN 'assets/img/demo-cover-tracker.svg'
+  WHEN 'DEMO: Template Administrasi Sekolah' THEN 'assets/img/demo-cover-admin.svg'
+  ELSE 'assets/img/demo-cover-reading.svg'
+ END,1
+FROM products p
+WHERE p.name LIKE 'DEMO:%'
+AND NOT EXISTS(SELECT 1 FROM product_images i WHERE i.product_id=p.id);
 
 DELETE FROM posts WHERE slug LIKE 'demo-%';
 INSERT INTO posts(slug,title,excerpt,body,image,published,created_at,meta_title,meta_description) VALUES
