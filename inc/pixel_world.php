@@ -24,14 +24,15 @@ $rooms = [
 <title><?=e($title)?></title><meta name="description" content="<?=e($desc)?>">
 <link rel="canonical" href="<?=e(site_base())?>/"><meta property="og:type" content="website"><meta property="og:title" content="<?=e($title)?>"><meta property="og:description" content="<?=e($desc)?>">
 <meta name="theme-color" content="#202b45"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/pixel/world.css?v=7">
+<link rel="stylesheet" href="assets/pixel/world.css?v=8">
 </head><body class="pw-body">
 <header class="pw-top"><a class="pw-brand" href="/" aria-label="PADAY.ID">P<span>.</span> PADAY.ID</a><div class="pw-location"><span class="pw-live"></span> PERSONAL DIGITAL WORLD <b>/</b> <span id="pw-current-room">PIXEL ROOM</span></div><div class="pw-top-actions"><a href="blog.php">CATATAN</a><a href="portfolio.php">PORTOFOLIO</a><a href="#contact">KONTAK</a></div></header>
 <main class="pw-layout">
 <section class="pw-game-wrap" aria-label="Dunia interaktif PADAY">
  <div class="pw-game-head"><div><span class="pw-eyebrow">WELCOME TO MY WORLD</span><h1>Explore <em>PADAY.</em></h1></div><div class="pw-controls-hint"><span>W A S D</span> / <span>↑ ↓ ← →</span> MOVE <i>·</i> <span>E</span> INTERACT</div></div>
- <div class="pw-stage" id="pw-stage"><canvas id="pw-world" width="960" height="600" aria-label="Dunia pixel PADAY. Gunakan tombol panah atau WASD untuk bergerak."></canvas>
+ <div class="pw-stage" id="pw-stage"><canvas id="pw-world" width="960" height="600" aria-label="Dunia pixel PADAY. Gunakan tombol panah atau WASD untuk bergerak.">Dunia interaktif PADAY. Gunakan direktori ruangan di bawah untuk membuka konten.</canvas>
   <div class="pw-stage-label"><span>AREA 01</span><b id="pw-stage-name">PIXEL ROOM</b><span id="pw-coordinate">X: 08 / Y: 08</span></div>
+  <noscript><p class="pw-noscript">JavaScript tidak aktif. Gunakan direktori ruangan di bawah atau tautan menu untuk membuka konten PADAY.</p></noscript>
   <div class="pw-toast" id="pw-toast" aria-live="polite">Jelajahi ruangan. Dekati pintu di bagian bawah untuk berpindah.</div>
   <div class="pw-mobile-controls" aria-label="Kontrol karakter"><div class="pw-pad"><button data-dir="up" aria-label="Atas">▲</button><div><button data-dir="left" aria-label="Kiri">◀</button><button data-dir="down" aria-label="Bawah">▼</button><button data-dir="right" aria-label="Kanan">▶</button></div></div><button class="pw-interact" id="pw-interact">INTERACT</button></div>
  </div>
@@ -56,5 +57,5 @@ $rooms = [
 </main>
 <footer class="pw-footer"><span>PADAY.ID · PERSONAL DIGITAL HUB</span><span>© <?=date('Y')?> · BUILT TO EXPLORE</span></footer>
 <div class="pw-modal" id="pw-modal" hidden><div class="pw-modal-backdrop" data-close></div><section class="pw-modal-box" role="dialog" aria-modal="true" aria-labelledby="pw-modal-title"><button class="pw-modal-close" id="pw-modal-close" data-close aria-label="Tutup">×</button><span class="pw-eyebrow" id="pw-modal-kicker">INTERACTION</span><h2 id="pw-modal-title">Objek</h2><p id="pw-modal-copy"></p><a id="pw-modal-link" href="#">Buka konten ↗</a></section></div>
-<script src="assets/pixel/world.js?v=7" defer></script>
+<script src="assets/pixel/world.js?v=8" defer></script>
 </body></html>
