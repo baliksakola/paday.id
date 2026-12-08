@@ -1,0 +1,33 @@
+/* PADAY.ID — Fresh compact visual refinement. Presentation only; preserves routes and features. */
+:root{--fresh-ink:#182235;--fresh-muted:#697586;--fresh-paper:#f6f7f4;--fresh-line:rgba(24,34,53,.11)}
+:root[data-theme="light"]{--background:#f6f7f4;--surface:#fff;--elev:#fff;--text:#182235;--text2:#465266;--muted:#697586;--border:rgba(24,34,53,.12);--accent:#3158d5;--soft:#eaf0ff;--r:18px}
+html{font-size:15px!important;scroll-padding-top:78px}
+body{font-size:15px!important;line-height:1.62!important;letter-spacing:0!important}
+p,li,label,input,select,textarea,button{font-size:inherit}
+p{line-height:1.68}
+h1,h2,h3,h4{letter-spacing:-.035em}
+h1{font-size:clamp(1.9rem,3.2vw,2.8rem)!important;line-height:1.12!important}
+h2{font-size:clamp(1.5rem,2.5vw,2.15rem)!important;line-height:1.18!important}
+h3{font-size:1.12rem!important;line-height:1.32!important}
+small,.muted,.hint,.eyebrow{font-size:.82rem}
+.wrap{max-width:1160px}
+.site-header{border-bottom:1px solid var(--fresh-line)!important}
+.site-header .bar{min-height:68px!important}
+.brand{font-size:1.08rem!important}
+.nav a{font-size:.88rem!important;font-weight:650!important}
+.btn,.creative-btn,.home-header-cta{font-size:.9rem!important;font-weight:700!important;min-height:42px}
+:root[data-theme="light"] body[data-page="home"]{background:var(--fresh-paper)!important;color:var(--fresh-ink)}
+:root[data-theme="light"] body[data-page="home"] .creative-hero{padding-top:clamp(52px,7vw,92px)!important;background:var(--fresh-paper)!important}
+:root[data-theme="light"] body[data-page="home"] .creative-hero h1{font-size:clamp(2.55rem,5.1vw,4.25rem)!important;line-height:1.02!important;letter-spacing:-.065em!important;max-width:11ch!important}
+:root[data-theme="light"] body[data-page="home"] .creative-hero-lead{font-size:1.05rem!important;line-height:1.65!important;max-width:48ch}
+:root[data-theme="light"] body[data-page="home"] .creative-hero-support{font-size:.92rem!important;line-height:1.7!important}
+:root[data-theme="light"] body[data-page="home"] .creative-section{padding:clamp(48px,6vw,76px) 0!important}
+:root[data-theme="light"] body[data-page="home"] .creative-section-heading h2,:root[data-theme="light"] body[data-page="home"] .creative-about-intro h2{font-size:clamp(1.7rem,3.2vw,2.65rem)!important;line-height:1.12!important}
+:root[data-theme="light"] body[data-page="home"] .creative-service h3,:root[data-theme="light"] body[data-page="home"] .prob h3{font-size:1.02rem!important}
+:root[data-theme="light"] body[data-page="home"] .prob p{font-size:.88rem!important;line-height:1.55!important}
+:root[data-theme="light"] body[data-page="home"] .fresh-contact-panel .statement{font-size:clamp(1.8rem,3.5vw,3rem)!important;line-height:1.1!important}
+:root[data-theme="light"] body[data-page="home"] .site-header{background:rgba(246,247,244,.92)!important}
+:root[data-theme="light"] body[data-page="home"] .home-header-cta{background:var(--fresh-ink)!important;color:#fff!important}
+:root[data-theme="light"] body[data-page="sub"] main{background:var(--fresh-paper)}
+:root[data-theme="light"] body[data-page="sub"] .card,:root[data-theme="light"] body[data-page="sub"] .prob,:root[data-theme="light"] body[data-page="sub"] .panel,:root[data-theme="light"] body[data-page="sub"] .box{border-color:var(--fresh-line);box-shadow:0 8px 28px rgba(24,34,53,.045)}
+@media(max-width:700px){html{font-size:14.5px!important}body{font-size:14.5px!important}.site-header .bar{min-height:60px!important}.brand{font-size:1rem!important}:root[data-theme="light"] body[data-page="home"] .creative-hero{padding-top:42px!important}:root[data-theme="light"] body[data-page="home"] .creative-hero h1{font-size:clamp(2.35rem,10vw,3.35rem)!important;max-width:10ch!important}:root[data-theme="light"] body[data-page="home"] .creative-section{padding:44px 0!important}:root[data-theme="light"] body[data-page="home"] .creative-hero-lead{font-size:1rem!important}}
