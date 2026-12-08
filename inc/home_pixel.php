@@ -1,41 +1,65 @@
 <?php
-// PADAY.ID — personal homepage, no sales or product promotion.
-$css = 'assets/pixel/home.css';
-$title = 'PADAY.ID — Personal Space';
-$desc = 'Ruang personal tentang pendidikan, membaca, teknologi, dan bersepeda.';
-$interests = [
- ['01','Matematika','Mengajar dan menemukan cara sederhana untuk menjelaskan hal yang rumit.','∑','math'],
- ['02','Membaca','Mencari sudut pandang baru melalui buku, catatan, dan cerita.','▤','read'],
- ['03','Teknologi','Mengeksplorasi web, perangkat lunak, dan ide yang bisa diwujudkan.','⌘','tech'],
- ['04','Bersepeda','Menikmati perjalanan, menjaga ritme, dan memberi ruang untuk berpikir.','↗','ride'],
+// PADAY.ID — hybrid personal workspace + portfolio homepage. No sales content.
+$css='assets/pixel/home.css';
+$title='PADAY.ID — Ruang Karya, Belajar, dan Berkembang';
+$desc='Ruang personal Dani Yayang Abdullah: guru Matematika, pembaca, penggemar teknologi, dan pesepeda.';
+$interests=[
+ ['math','∑','Matematika','Mengajar, merancang pembelajaran, dan mengeksplorasi ide-ide matematis.'],
+ ['read','▤','Membaca','Menjelajahi buku, memperluas wawasan, dan menemukan sudut pandang baru.'],
+ ['tech','⌘','Teknologi','Mengeksplorasi web, membangun aplikasi, dan mencoba hal digital.'],
+ ['ride','↗','Bersepeda','Menjaga kesehatan, menikmati perjalanan, dan melihat dunia lebih luas.'],
+];
+$projects=[
+ ['portal','Portal Ujian PaDay','Platform ujian online untuk kebutuhan asesmen pendidikan.','portfolio.php'],
+ ['finance','FinTrack Paday','Aplikasi pencatatan keuangan pribadi yang sederhana dan praktis.','portfolio.php'],
+ ['flow','PaDayFlow','Manajemen tugas, kebiasaan, dan aktivitas harian.','portfolio.php'],
 ];
 ?><!doctype html>
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=e($title)?></title><meta name="description" content="<?=e($desc)?>">
 <link rel="canonical" href="<?=e(site_base())?>/"><meta property="og:type" content="website"><meta property="og:title" content="<?=e($title)?>"><meta property="og:description" content="<?=e($desc)?>">
-<meta name="theme-color" content="#f6f7f3"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f5ef"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="<?=$css?>?v=<?=@filemtime(__DIR__.'/../'.$css)?>">
-</head><body>
-<header class="px-header"><a class="px-brand" href="/" aria-label="PADAY.ID"><span class="px-brand-mark">P</span><span>PADAY<span class="px-slash">.</span>ID</span></a>
-<nav aria-label="Navigasi utama"><a href="#about">Tentang</a><a href="#interests">Minat</a><a href="portfolio.php">Karya</a><a href="blog.php">Catatan</a><a class="px-nav-cta" href="#contact">Hubungi saya <span>↗</span></a></nav></header>
-<main class="px-main" id="top">
+</head><body class="px-home">
+<aside class="px-sidebar">
+ <a class="px-side-brand" href="/" aria-label="PADAY.ID beranda"><span class="px-avatar">P<span>.</span></span><b>PADAY.ID</b><small>Ruang Karya & Catatan</small></a>
+ <nav aria-label="Navigasi utama"><a class="active" href="#top"><span>⌂</span>Beranda</a><a href="#about"><span>◉</span>Tentang Saya</a><a href="#projects"><span>▦</span>Karya / Proyek</a><a href="blog.php"><span>▤</span>Catatan</a><a href="#interests"><span>↗</span>Minat & Aktivitas</a><a href="#contact"><span>✉</span>Kontak</a></nav>
+ <div class="px-side-bottom"><span>PERSONAL SPACE</span><div class="px-social-mini">
+ <?php foreach(['instagram'=>'IG','youtube'=>'YT'] as $key=>$label):$value=trim((string)($s[$key]??''));if($value!==''&&preg_match('~^https?://~i',$value)):?><a href="<?=e($value)?>" target="_blank" rel="noopener"><?=$label?></a><?php endif;endforeach;?>
+ </div><small>© <?=date('Y')?> PADAY.ID</small></div>
+ <div class="px-side-landscape" aria-hidden="true"><span></span><i></i><b></b></div>
+</aside>
+<div class="px-shell">
+<header class="px-topbar"><a class="px-mobile-brand" href="/">P<span>.</span> PADAY.ID</a><span class="px-breadcrumb">PERSONAL WORKSPACE <i>/</i> BERANDA</span><a class="px-top-contact" href="#contact">Mari terhubung <span>↗</span></a></header>
+<main id="top" class="px-main">
 <section class="px-hero">
- <div class="px-hero-copy"><p class="px-kicker"><span></span> GURU · PEMBACA · TECH ENTHUSIAST · RIDER</p>
- <h1>Ruang untuk<br><em>belajar,</em> berkarya<br>dan bertumbuh.</h1>
- <p class="px-intro">Saya guru Matematika yang senang membaca, mengeksplorasi teknologi, dan sesekali mencari perspektif baru lewat perjalanan bersepeda.</p>
- <div class="px-actions"><a class="px-button" href="#about">Kenali saya <span>↓</span></a><a class="px-secondary" href="portfolio.php">Lihat karya <span>↗</span></a></div>
- <div class="px-hero-meta"><span><i></i> BASED IN INDONESIA</span><span>PERSONAL WEBSITE / 2026</span></div></div>
- <div class="px-visual"><div class="px-visual-top"><span>MY LITTLE CORNER</span><span>NO. 001</span></div><div class="px-room"><?php readfile(__DIR__.'/pixel_room.svg'); ?><span class="px-room-sticker">STAY<br>CURIOUS<span>✳</span></span></div><div class="px-visual-bottom"><span>IDEAS LIVE HERE</span><span>✳ &nbsp; READ · MAKE · RIDE</span></div></div>
+ <div class="px-hero-copy"><div class="px-overline"><span></span> SELAMAT DATANG DI PADAY.ID</div>
+ <p class="px-hero-brand">PADAY<span>.</span>ID</p>
+ <h1>Ruang karya,<br>belajar, dan<br><em>berkembang bersama.</em></h1>
+ <p class="px-intro">Tempat saya mencatat ide, membangun proyek digital, berbagi pembelajaran Matematika, dan merekam perjalanan sederhana dalam hidup.</p>
+ <div class="px-actions"><a class="px-button" href="portfolio.php">↗ &nbsp; Jelajahi karya</a><a class="px-secondary" href="blog.php">▤ &nbsp; Baca catatan</a></div>
+ <div class="px-hero-tags"><span>GURU MATEMATIKA</span><span>PEMBELAJAR</span><span>TECH ENTHUSIAST</span></div>
+ </div>
+ <div class="px-hero-art"><div class="px-art-label"><span>MY CREATIVE CORNER</span><span>01 — 04</span></div><div class="px-art-scene"><?php readfile(__DIR__.'/pixel_room.svg'); ?><div class="px-art-note">MAKE<br>THINGS<br>MATTER<span>✳</span></div></div><div class="px-art-caption"><span>IDEAS · LEARNING · EVERYDAY LIFE</span><span>✳</span></div></div>
+ <aside class="px-profile-card"><div class="px-profile-avatar">P<span>.</span></div><b>Dani Yayang Abdullah</b><span class="px-role">Guru Matematika</span><div class="px-profile-rule"></div><small>PERSONAL INTERESTS</small><p>Matematika · Literasi<br>Teknologi · Bersepeda</p><a href="#about">Tentang saya ↗</a></aside>
 </section>
-<section class="px-about" id="about"><div class="px-label"><span>01</span> / TENTANG SAYA</div><div class="px-about-copy"><h2>Selalu ada hal baru<br>untuk <em>dipelajari.</em></h2><p>Saya menikmati proses memahami sesuatu, membagikan pengetahuan, dan mencoba hal baru. Di sekolah, saya bertemu banyak pertanyaan. Di luar kelas, saya menemukannya lewat buku, teknologi, dan jalan yang saya lalui.</p></div><div class="px-about-mark">P<span>.</span></div></section>
-<section class="px-interests" id="interests"><div class="px-section-head"><div><div class="px-label"><span>02</span> / DI LUAR RUTINITAS</div><h2>Hal yang membuat<br><em>saya terus penasaran.</em></h2></div><p>Empat hal yang sering mengisi waktu dan pikiran.</p></div><div class="px-interest-grid">
-<?php foreach($interests as $item):?><article class="px-interest px-<?=e($item[4])?>"><div class="px-interest-head"><span><?=$item[0]?> / INTEREST</span><b><?=e($item[3])?></b></div><h3><?=e($item[1])?></h3><p><?=e($item[2])?></p><span class="px-interest-arrow">↗</span></article><?php endforeach;?>
-</div></section>
-<section class="px-quote"><span class="px-quote-symbol">“</span><p>Pelan bukan berarti berhenti. <em>Terus bergerak, tetap ingin tahu.</em></p><span class="px-quote-caption">A NOTE TO MYSELF</span></section>
-<section class="px-explore"><div class="px-label"><span>03</span> / JELAJAHI</div><a href="portfolio.php"><span class="px-explore-no">01</span><span><b>Karya & eksperimen</b><small>Proyek digital, ide, dan hal yang sedang saya bangun.</small></span><i>↗</i></a><a href="blog.php"><span class="px-explore-no">02</span><span><b>Catatan & bacaan</b><small>Pikiran, pembelajaran, dan cerita yang ingin dibagikan.</small></span><i>↗</i></a></section>
-<section class="px-contact" id="contact"><div><div class="px-label"><span>04</span> / TERHUBUNG</div><h2>Obrolan baik<br>selalu <em>dimulai.</em></h2><p>Terbuka untuk berbagi ide tentang pendidikan, matematika, teknologi, buku, atau sepeda.</p></div><div class="px-contact-links">
+<section class="px-interest-strip" id="interests"><div class="px-strip-title"><span>01 /</span><b>Minat & aktivitas</b></div>
+<?php foreach($interests as $item):?><article class="px-strip-item px-<?=$item[0]?>"><span class="px-strip-icon"><?=e($item[1])?></span><div><b><?=e($item[2])?></b><small><?=e($item[3])?></small></div></article><?php endforeach;?>
+</section>
+<section class="px-work-area">
+ <div class="px-about-panel" id="about"><div class="px-section-label">02 / PROFIL SINGKAT</div><h2>Belajar hal baru,<br><em>membagikan manfaat.</em></h2><p>Saya seorang guru Matematika yang menikmati proses belajar, membaca, dan membuat sesuatu. Melalui PADAY.ID, saya mengumpulkan catatan, karya digital, serta hal-hal yang saya pelajari dan kerjakan.</p><a class="px-outline-link" href="about.php">Kenali lebih dekat <span>→</span></a><div class="px-about-stamp">CURIOUS<br>BY NATURE</div></div>
+ <div class="px-project-panel" id="projects"><div class="px-project-heading"><div><div class="px-section-label">03 / SELECTED WORKS</div><h2>Karya & proyek</h2></div><a href="portfolio.php">Lihat semua <span>↗</span></a></div>
+ <div class="px-project-grid"><?php foreach($projects as $project):?><a class="px-project-card px-project-<?=e($project[0])?>" href="<?=e($project[3])?>"><div class="px-project-art"><span class="px-window-dots"><i></i><i></i><i></i></span><span class="px-project-symbol"><?= $project[0]==='portal'?'▣':($project[0]==='finance'?'▥':'▦') ?></span><span class="px-project-art-label"><?= $project[0]==='portal'?'ASSESSMENT':($project[0]==='finance'?'PERSONAL FINANCE':'DAILY PRODUCTIVITY') ?></span></div><div class="px-project-info"><b><?=e($project[1])?></b><p><?=e($project[2])?></p><span>Jelajahi proyek ↗</span></div></a><?php endforeach;?></div>
+ </div>
+</section>
+<section class="px-quote"><div class="px-quote-art"><?php readfile(__DIR__.'/pixel_room.svg'); ?></div><div><span class="px-section-label">A PERSONAL REMINDER</span><p>Belajar, berkarya,<br>berbagi, dan <em>terus bertumbuh.</em></p></div></section>
+<section class="px-contact" id="contact"><div><div class="px-section-label">04 / LET'S CONNECT</div><h2>Punya ide atau<br>ingin <em>berdiskusi?</em></h2><p>Terbuka untuk berbagi cerita seputar pendidikan, Matematika, teknologi, buku, dan perjalanan.</p></div><div class="px-contact-links">
 <?php if($wa!==''):?><a href="https://wa.me/<?=e($wa)?>" target="_blank" rel="noopener">WhatsApp <span>↗</span></a><?php endif;?>
 <?php foreach(['email'=>'Email','instagram'=>'Instagram','youtube'=>'YouTube'] as $key=>$label):$value=trim((string)($s[$key]??''));$href=$key==='email'?'mailto:'.$value:$value;if($value===''||!preg_match('~^(https?://|mailto:)~i',$href))continue;?><a href="<?=e($href)?>" target="_blank" rel="noopener"><?=$label?> <span>↗</span></a><?php endforeach;?>
-</div></section></main>
-<footer class="px-footer"><a class="px-brand" href="/"><span class="px-brand-mark">P</span><span>PADAY<span class="px-slash">.</span>ID</span></a><span>PERSONAL SPACE · © <?=date('Y')?> PADAY.ID</span><a href="#top">Kembali ke atas ↑</a></footer></body></html>
+</div></section>
+</main>
+<footer class="px-footer"><a href="/" class="px-mobile-brand">P<span>.</span> PADAY.ID</a><span>RUANG KARYA & CATATAN · © <?=date('Y')?> PADAY.ID</span><a href="#top">Kembali ke atas ↑</a></footer>
+</div>
+<nav class="px-mobile-nav" aria-label="Navigasi cepat"><a class="active" href="#top"><span>⌂</span>Beranda</a><a href="#about"><span>◉</span>Profil</a><a href="#projects"><span>▦</span>Karya</a><a href="blog.php"><span>▤</span>Catatan</a><a href="#contact"><span>✉</span>Kontak</a></nav>
+</body></html>
