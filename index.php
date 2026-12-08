@@ -64,7 +64,7 @@ if($hasPhoto)$ld['image']=$photoUrl;
 if($wa)$ld['contactPoint']=['@type'=>'ContactPoint','contactType'=>'business inquiries','telephone'=>'+'.$wa];
 // Homepage publik dibuat ringkas: pengenalan, profil, karya, produk, lalu kontak.
 // Blok promosi/etalase tambahan tetap tersimpan di CMS, tetapi tidak ditampilkan di beranda.
-$known=['hero','about','portal','discover','kontak'];
+$known=['hero','about','discover','kontak'];
 $order=$known;
 $hide=array_map('trim',explode(',',(string)($s['home_hide']??'')));
 $aboutEnabled=!in_array('about',$hide,true)&&trim((string)($s['about']??''))!=='';
