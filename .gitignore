@@ -1,0 +1,25 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+*.cache
+.DS_Store
+Thumbs.db
+
+# User-generated content; keep directory protection files
+uploads/*
+!uploads/.htaccess
+files/*
+!files/.htaccess
+
+# Local development and dependencies
+.git/
+.vscode/
+.idea/
+node_modules/
+vendor/
