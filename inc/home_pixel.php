@@ -20,6 +20,7 @@ $stops = ['mulai' => 'Mulai', 'angka' => 'Angka', 'beat' => 'Beat', 'kayuh' => '
 <meta name="theme-color" content="#14102b">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="<?= $css ?>?v=<?= @filemtime(__DIR__ . '/../' . $css) ?>">
+<link rel="stylesheet" href="assets/css/pd-tabbar.css?v=<?= @filemtime(__DIR__ . '/../assets/css/pd-tabbar.css') ?>">
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
@@ -113,6 +114,7 @@ $stops = ['mulai' => 'Mulai', 'angka' => 'Angka', 'beat' => 'Beat', 'kayuh' => '
   </div>
 </section>
 </main>
+<?php require_once __DIR__ . '/tabbar.php'; pd_tabbar('beranda'); ?>
 <script src="<?= $js ?>?v=<?= @filemtime(__DIR__ . '/../' . $js) ?>" defer></script>
 </body>
 </html>

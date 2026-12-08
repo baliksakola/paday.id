@@ -13,7 +13,7 @@ page_head($s,$seoTitle,$seoDesc,false,'blog',['image'=>$im,'jsonld'=>$ld,'type'=
 ?>
 <section class="sec"><div class="wrap doc"><a class="back" href="blog.php">← Semua tulisan</a><p class="kw">Tulisan</p>
 <h1 class="display" style="font-size:clamp(2rem,3.4vw + 1rem,3.2rem);line-height:1.1"><?=e($p['title'])?></h1>
-<p class="muted" style="margin-top:.8rem"><?=date('j F Y',(int)$p['created_at'])?> · <?=e($s['owner']??'')?></p>
+<p class="muted" style="margin-top:.8rem"><?=date('j',(int)$p['created_at']).' '.[1=>'Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][(int)date('n',(int)$p['created_at'])].date(' Y',(int)$p['created_at'])?> · <?=e($s['owner']??'')?></p>
 <?php if($im):?><img src="<?=e($im)?>" alt="" style="margin-top:1.4rem;border-radius:var(--tr);width:100%;max-height:420px;object-fit:cover" decoding="async"><?php endif;?>
 <div class="prose"><?=render_text($p['body'],$s)?></div>
 <?php if($more):?><div style="margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line)"><p class="kw">Tulisan lain</p><div class="legal" style="flex-direction:column;gap:.5rem"><?php foreach($more as $m):?><a href="tulisan.php?s=<?=e($m['slug'])?>" style="color:var(--accent);font-weight:600"><?=e($m['title'])?></a><?php endforeach;?></div></div><?php endif;?>

@@ -66,3 +66,29 @@ body:not(.adm) .kw::before,body:not(.adm) .kw::after,.adm .auth .kw::before{disp
 .adm .auth .kw{background:none!important}
 body:not(.adm) .site-header,body:not(.adm) .site-header .bar{border-radius:0!important}
 body:not(.adm) .answer,body:not(.adm) .answer b{background:transparent!important;color:var(--accent)!important}
+
+/* Kenyamanan di HP */
+.pd-shop{display:none}
+body:not(.adm) .tabbar{display:none!important}
+@media(max-width:700px){
+  body:not(.adm){padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+  body:not(.adm) .site-header{margin:0!important;padding:0!important;top:0!important}
+  body:not(.adm) .site-header .bar{min-height:58px!important;margin:0!important;padding:0 16px!important;background:transparent!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+  body:not(.adm) .pd-shop{display:inline-block;margin-left:auto;padding:9px 14px;border:2px solid var(--border);font:500 15px Soft,sans-serif;color:var(--text);text-decoration:none}
+  body:not(.adm) .kw,body:not(.adm) .pw-room-kicker{letter-spacing:.03em!important}
+  body:not(.adm) .pw-room-page{padding:16px 14px 32px!important}
+  body:not(.adm) .pw-room-hero{padding:18px 16px!important;box-shadow:5px 5px 0 #0007!important}
+  body:not(.adm) .pw-room-hero::after{display:none!important}
+  body:not(.adm) .pw-room-hero h1{font-size:24px!important;margin:10px 0!important}
+  body:not(.adm) .pw-room-hero p{font-size:15px;line-height:1.55}
+  body:not(.adm) .pw-room-actions{display:grid!important;gap:8px!important;margin-top:16px!important}
+  body:not(.adm) .pw-room-actions a{justify-content:center;min-height:46px;align-items:center;font-size:14px!important;text-decoration:none!important}
+  body:not(.adm) .pw-room-section{margin-top:28px!important}
+  body:not(.adm) .pw-room-post{display:block!important}
+  body:not(.adm) .pw-room-post img{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}
+  body:not(.adm) .pw-room-post-body{padding:14px!important}
+  body:not(.adm) .pw-room-post h3{font-size:18px!important}
+  body:not(.adm) .pw-room-post p{font-size:14px!important}
+}
+html body:not(.adm) .kw{background:none!important;padding-left:0!important;transform:none!important;box-shadow:none!important}
+@media(max-width:700px){body:not(.adm) .site-header .bar{justify-content:flex-start!important;gap:0!important}body:not(.adm) .site-header .tools{width:0!important;margin:0!important;overflow:hidden}}
