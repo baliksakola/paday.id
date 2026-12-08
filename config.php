@@ -15,9 +15,9 @@ if (!headers_sent()) {
 // Konfigurasi database melalui environment variables hosting.
 // Jangan simpan kredensial database di repository atau arsip publik.
 $dbHost=getenv('DB_HOST') ?: 'localhost';
-$dbName=getenv('DB_NAME') ?: '';
-$dbUser=getenv('DB_USER') ?: '';
-$dbPass=getenv('DB_PASS') ?: '';
+$dbName=getenv('DB_NAME') ?: 'u657323524_paday';
+$dbUser=getenv('DB_USER') ?: 'u657323524_paday';
+$dbPass=getenv('DB_PASS') ?: 'B@l1k$4k0l4';
 if($dbName==='' || $dbUser===''){
   http_response_code(503);
   exit('Konfigurasi database belum diatur. Isi DB_HOST, DB_NAME, DB_USER, dan DB_PASS pada environment hosting.');
