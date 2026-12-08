@@ -125,4 +125,43 @@ INSERT INTO orders(code,view_key,product_id,product_name,price,buyer_name,buyer_
 SELECT 'DEMO-PADAY-002',MD5('DEMO-PADAY-002'),NULL,'DEMO: Template Administrasi',0,'DEMO: Pengguna','0000000000','demo2@example.invalid','Data simulasi; bukan pesanan nyata.','batal','DEMO DATA',0,0,NULL,NULL,UNIX_TIMESTAMP(DATE_SUB(NOW(),INTERVAL 2 DAY)),'127.0.0.1','DEMO','Mencoba alur pemesanan','PADAYDEMO',0,'manual','','',0,0
 WHERE NOT EXISTS(SELECT 1 FROM orders WHERE code='DEMO-PADAY-002');
 
+
+-- Version history and audit examples for the admin workspace.
+INSERT INTO post_revisions(post_id,admin_id,title,slug,excerpt,body,image,published,created_at)
+SELECT p.id,(SELECT id FROM admins WHERE username='aday' LIMIT 1),p.title,p.slug,p.excerpt,p.body,p.image,p.published,p.created_at
+FROM posts p
+WHERE p.slug LIKE 'demo-%'
+AND NOT EXISTS(SELECT 1 FROM post_revisions v WHERE v.post_id=p.id);
+
+INSERT INTO admin_logs(admin_id,username,action,detail,ip,created_at)
+SELECT a.id,'aday','demo_seed','Data contoh dashboard dimuat', '127.0.0.1',UNIX_TIMESTAMP(DATE_SUB(NOW(),INTERVAL 2 DAY))
+FROM admins a WHERE a.username='aday'
+AND NOT EXISTS(SELECT 1 FROM admin_logs l WHERE l.username='aday' AND l.action='demo_seed');
+
+-- Analytics tables are also created by the application migration; create here
+-- so the sample dashboard is populated immediately after importing the seed.
+CREATE TABLE IF NOT EXISTS analytics_daily(
+ day DATE NOT NULL,path VARCHAR(160) NOT NULL,source VARCHAR(100) NOT NULL DEFAULT 'direct',
+ device VARCHAR(20) NOT NULL DEFAULT 'desktop',hits INT UNSIGNED NOT NULL DEFAULT 0,
+ PRIMARY KEY(day,path,source,device),KEY(day),KEY(source,day),KEY(device,day)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS home_events(
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,event_day DATE NOT NULL,event_key VARCHAR(40) NOT NULL,
+ target_id INT UNSIGNED NOT NULL DEFAULT 0,target_label VARCHAR(160) NOT NULL DEFAULT '',
+ section_key VARCHAR(40) NOT NULL DEFAULT '',created_at INT UNSIGNED NOT NULL,
+ KEY(event_day),KEY(event_key,event_day),KEY(target_id,event_key,event_day),KEY(section_key,event_day)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT INTO analytics_daily(day,path,source,device,hits) VALUES
+(CURDATE(),'/','direct','desktop',34),(CURDATE(),'/','google','mobile',29),
+(CURDATE(),'/katalog.php','direct','mobile',21),(CURDATE(),'/blog.php','google','desktop',15),
+(DATE_SUB(CURDATE(),INTERVAL 1 DAY),'/','direct','desktop',27),
+(DATE_SUB(CURDATE(),INTERVAL 1 DAY),'/produk.php','google','mobile',12)
+ON DUPLICATE KEY UPDATE hits=VALUES(hits);
+INSERT INTO home_events(event_day,event_key,target_id,target_label,section_key,created_at) VALUES
+(CURDATE(),'hero_cta_click',0,'Jelajahi karya','hero',UNIX_TIMESTAMP()),
+(CURDATE(),'product_impression',1,'DEMO: Portal Ujian PaDay','etalase',UNIX_TIMESTAMP()),
+(CURDATE(),'product_quick_view',1,'DEMO: Portal Ujian PaDay','etalase',UNIX_TIMESTAMP()),
+(CURDATE(),'blog_open',0,'Matematika Bukan Sekadar Menghitung','blog',UNIX_TIMESTAMP()),
+(CURDATE(),'contact_click',0,'Kontak','kontak',UNIX_TIMESTAMP());
+
 -- End of demo seed.
