@@ -39,7 +39,7 @@ INSERT IGNORE INTO categories(name,slug,description,sort) VALUES
 
 -- Existing demo and real products are preserved.
 INSERT INTO products(category_id,name,description,price,sort,demo_url,preview_file,long_desc,file_format,features,visible,featured,badge,old_price,ask_brief,meta_title,meta_description)
-SELECT c.id,p.name,p.description,p.price,p.sort,'','',p.long_desc,p.file_format,p.features,1,p.featured,p.badge,p.old_price,p.ask_brief,p.meta_title,p.meta_description
+SELECT c.id,p.name,p.description,p.price,p.sort,'','',p.long_desc,p.file_format,p.features,1,p.featured,p.badge,p.old_price,p.ask_brief,'',''
 FROM categories c
 JOIN (
  SELECT 'web-produk-digital' slug,'DEMO: Portal Ujian PaDay' name,'Portal ujian numerik, logika, dan Kraepelin dengan pengelolaan sesi serta laporan hasil.' description,250000 price,1 sort,'assets/img/demo-cover-portal.svg' preview_file,'Contoh produk digital untuk simulasi katalog. Portal ini menggambarkan alur peserta, modul tes, penilaian, dan rekap hasil.' long_desc,'Web application' file_format,'Login peserta sederhana|Pengaturan modul ujian|Rekap hasil|Ekspor laporan' features,1 featured,'DEMO' badge,0 old_price,1 ask_brief,'Portal Ujian PaDay' meta_title,'Contoh portal ujian digital' meta_description
