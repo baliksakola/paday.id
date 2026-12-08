@@ -14,9 +14,9 @@ try {
 $rooms = [
  ['id'=>'room','name'=>'Pixel Room','sub'=>'Personal Space','x'=>0,'y'=>0,'href'=>'#profile','detail'=>'Ruang utama untuk mengenal PADAY.'],
  ['id'=>'library','name'=>'Pixel Library','sub'=>'Reading Space','x'=>1,'y'=>0,'href'=>'#pw-library-content','detail'=>'Tulisan, catatan, dan bacaan.'],
- ['id'=>'classroom','name'=>'Pixel Classroom','sub'=>'Education Space','x'=>2,'y'=>0,'href'=>'#classroom','detail'=>'Matematika dan dunia pendidikan.'],
+ ['id'=>'classroom','name'=>'Pixel Classroom','sub'=>'Education Space','x'=>2,'y'=>0,'href'=>'classroom.php','detail'=>'Matematika dan dunia pendidikan.'],
  ['id'=>'lab','name'=>'Pixel Laboratory','sub'=>'Technology Space','x'=>3,'y'=>0,'href'=>'#pw-lab-content','detail'=>'Eksperimen teknologi dan proyek digital.'],
- ['id'=>'garage','name'=>'Pixel Garage','sub'=>'Cycling Space','x'=>4,'y'=>0,'href'=>'#garage','detail'=>'Sepeda, perjalanan, dan hobi.' ],
+ ['id'=>'garage','name'=>'Pixel Garage','sub'=>'Cycling Space','x'=>4,'y'=>0,'href'=>'garage.php','detail'=>'Sepeda, perjalanan, dan hobi.' ],
 ];
 ?><!doctype html>
 <html lang="id"><head>
@@ -24,7 +24,7 @@ $rooms = [
 <title><?=e($title)?></title><meta name="description" content="<?=e($desc)?>">
 <link rel="canonical" href="<?=e(site_base())?>/"><meta property="og:type" content="website"><meta property="og:title" content="<?=e($title)?>"><meta property="og:description" content="<?=e($desc)?>">
 <meta name="theme-color" content="#202b45"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/pixel/world.css?v=6">
+<link rel="stylesheet" href="assets/pixel/world.css?v=7">
 </head><body class="pw-body">
 <header class="pw-top"><a class="pw-brand" href="/" aria-label="PADAY.ID">P<span>.</span> PADAY.ID</a><div class="pw-location"><span class="pw-live"></span> PERSONAL DIGITAL WORLD <b>/</b> <span id="pw-current-room">PIXEL ROOM</span></div><div class="pw-top-actions"><a href="blog.php">CATATAN</a><a href="portfolio.php">PORTOFOLIO</a><a href="#contact">KONTAK</a></div></header>
 <main class="pw-layout">
@@ -56,5 +56,5 @@ $rooms = [
 </main>
 <footer class="pw-footer"><span>PADAY.ID · PERSONAL DIGITAL HUB</span><span>© <?=date('Y')?> · BUILT TO EXPLORE</span></footer>
 <div class="pw-modal" id="pw-modal" hidden><div class="pw-modal-backdrop" data-close></div><section class="pw-modal-box" role="dialog" aria-modal="true" aria-labelledby="pw-modal-title"><button class="pw-modal-close" id="pw-modal-close" data-close aria-label="Tutup">×</button><span class="pw-eyebrow" id="pw-modal-kicker">INTERACTION</span><h2 id="pw-modal-title">Objek</h2><p id="pw-modal-copy"></p><a id="pw-modal-link" href="#">Buka konten ↗</a></section></div>
-<script src="assets/pixel/world.js?v=6" defer></script>
+<script src="assets/pixel/world.js?v=7" defer></script>
 </body></html>
