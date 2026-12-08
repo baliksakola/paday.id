@@ -17,7 +17,7 @@ if (!headers_sent()) {
 $dbHost=getenv('DB_HOST') ?: 'localhost';
 $dbName=getenv('DB_NAME') ?: 'u657323524_paday';
 $dbUser=getenv('DB_USER') ?: 'u657323524_paday';
-$dbPass=getenv('DB_PASS') ?: '';
+$dbPass=getenv('DB_PASS') ?: 'B@l1k$4k0l4';
 if($dbName==='' || $dbUser==='' || $dbPass===''){
   http_response_code(503);
   exit('Konfigurasi database belum lengkap. Isi DB_HOST, DB_NAME, DB_USER, dan DB_PASS pada environment hosting.');
