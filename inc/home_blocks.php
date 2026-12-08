@@ -191,6 +191,6 @@ function blk_hero($d){extract($d);?>
       <div class="creative-portrait-index">DF / 001</div>
     </div>
   </div>
-  <div class="creative-hero-bottom"><div class="wrap"><span>WEB DEVELOPER</span><i>✳</i><span>MATHEMATICS TEACHER</span><i>✳</i><span>CYCLING ENTHUSIAST</span><i>✳</i><span>MUSIC LOVER</span></div></div>
+  <div class="creative-hero-bottom"><div class="wrap"><span>GURU MATEMATIKA</span><i>✳</i><span>PEMBACA</span><i>✳</i><span>TECH ENTHUSIAST</span><i>✳</i><span>CYCLING ENTHUSIAST</span></div></div>
 </section>
 <?php }
