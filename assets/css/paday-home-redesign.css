@@ -22,7 +22,7 @@ body[data-page="home"] .creative-hero{
  background:#172238!important;color:#fff!important;
 }
 body[data-page="home"] .creative-hero:before{
- content:"PADAY.ID  /  PERSONAL DIGITAL STUDIO";position:absolute;top:30px;left:max(28px,calc((100vw - var(--pd-wrap))/2);
+ content:"PADAY.ID  /  PERSONAL DIGITAL STUDIO";position:absolute;top:30px;left:max(28px,calc((100vw - var(--pd-wrap))/2));
  color:rgba(255,255,255,.46);font:700 10px/1.2 ui-monospace,monospace;letter-spacing:.17em;
 }
 body[data-page="home"] .creative-hero:after{
