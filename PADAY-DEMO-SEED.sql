@@ -31,10 +31,10 @@ INSERT IGNORE INTO settings(k,v) VALUES
 ('home_hero_meta_right','PERSONAL SPACE / INDONESIA')
 ; -- Existing setting values are intentionally not modified.
 
-INSERT IGNORE INTO categories(name,slug,description,icon,sort) VALUES
-('Web & Produk Digital','web-produk-digital','Website, aplikasi, template, dan eksperimen digital.','web',1),
-('Pendidikan & Guru','pendidikan-guru','Perangkat ajar, alat bantu pembelajaran, dan administrasi sekolah.','book',2),
-('Template & Produktivitas','template-produktivitas','Template siap pakai untuk kerja, belajar, dan organisasi.','grid',3)
+INSERT IGNORE INTO categories(name,slug,description,sort) VALUES
+('Web & Produk Digital','web-produk-digital','Website, aplikasi, template, dan eksperimen digital.',1),
+('Pendidikan & Guru','pendidikan-guru','Perangkat ajar, alat bantu pembelajaran, dan administrasi sekolah.',2),
+('Template & Produktivitas','template-produktivitas','Template siap pakai untuk kerja, belajar, dan organisasi.',3)
 ; -- Existing category values are intentionally not modified.
 
 -- Existing demo and real products are preserved.
