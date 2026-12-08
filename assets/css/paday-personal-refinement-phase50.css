@@ -1,0 +1,34 @@
+/* PADAY.ID Phase 50 — restrained type scale and personal editorial system */
+:root{--p50-ink:#182235;--p50-muted:#687386;--p50-blue:#365bd8;--p50-green:#c9e86a;--p50-paper:#f5f6f2;--p50-line:rgba(24,34,53,.12)}
+:root[data-theme="light"] body{font-size:16px!important;line-height:1.65}
+:root[data-theme="light"] body h1{font-size:clamp(1.85rem,3.4vw,3.1rem)!important;line-height:1.08!important;letter-spacing:-.055em!important}
+:root[data-theme="light"] body h2{font-size:clamp(1.45rem,2.7vw,2.35rem)!important;line-height:1.14!important;letter-spacing:-.045em!important}
+:root[data-theme="light"] body h3{font-size:clamp(1.05rem,1.45vw,1.28rem)!important;line-height:1.3!important;letter-spacing:-.025em!important}
+:root[data-theme="light"] body p{font-size:1rem}
+:root[data-theme="light"] body .wrap{max-width:1160px}
+:root[data-theme="light"] body[data-page="home"]{background:var(--p50-paper)!important;color:var(--p50-ink)}
+:root[data-theme="light"] body[data-page="home"] .creative-hero h1{font-size:clamp(2.8rem,5.8vw,5.5rem)!important;max-width:12ch!important;line-height:1.01!important;letter-spacing:-.075em!important}
+:root[data-theme="light"] body[data-page="home"] .creative-hero-lead{font-size:clamp(1rem,1.3vw,1.15rem)!important;line-height:1.7!important}
+:root[data-theme="light"] body[data-page="home"] .creative-section-heading h2,
+:root[data-theme="light"] body[data-page="home"] .creative-about-intro h2{font-size:clamp(1.9rem,3.8vw,3.4rem)!important}
+:root[data-theme="light"] body[data-page="home"] .creative-service h3{font-size:1.18rem!important}
+:root[data-theme="light"] body[data-page="home"] .fresh-contact-panel .statement{font-size:clamp(2rem,4vw,3.7rem)!important;line-height:1.08!important}
+:root[data-theme="light"] body[data-page="home"] .creative-hero-layout{gap:clamp(34px,5vw,76px)!important}
+:root[data-theme="light"] body[data-page="home"] .creative-section{padding:clamp(58px,7vw,92px) 0!important}
+:root[data-theme="light"] body[data-page="home"] .creative-service{padding:clamp(20px,2.5vw,30px)!important}
+:root[data-theme="light"] body[data-page="home"] .prob h3{font-size:1.05rem!important}
+:root[data-theme="light"] body[data-page="home"] .prob p{font-size:.92rem!important;line-height:1.55!important}
+:root[data-theme="light"] body[data-page="home"] .creative-hero-bottom .wrap{font-size:.66rem!important}
+:root[data-theme="light"] body:not([data-page="home"]) .wrap{width:min(1160px,calc(100% - 40px))}
+:root[data-theme="light"] body:not([data-page="home"]) .ph h1{font-size:clamp(1.5rem,2.5vw,2.1rem)!important}
+:root[data-theme="light"] body:not([data-page="home"]) .prob h3{font-size:1.05rem!important}
+:root[data-theme="light"] body:not([data-page="home"]) .prob p{font-size:.92rem!important}
+@media(max-width:700px){
+ :root[data-theme="light"] body{font-size:15px!important}
+ :root[data-theme="light"] body h1{font-size:clamp(1.7rem,8vw,2.5rem)!important}
+ :root[data-theme="light"] body h2{font-size:clamp(1.4rem,6vw,2rem)!important}
+ :root[data-theme="light"] body[data-page="home"] .creative-hero h1{font-size:clamp(2.65rem,12vw,4rem)!important;max-width:11ch!important}
+ :root[data-theme="light"] body[data-page="home"] .creative-hero-layout{width:min(100% - 32px,1160px)!important}
+ :root[data-theme="light"] body[data-page="home"] .creative-section{padding:54px 0!important}
+ :root[data-theme="light"] body:not([data-page="home"]) .wrap{width:calc(100% - 30px)}
+}
