@@ -1434,3 +1434,16 @@ function pg_homeanalytics($pdo,$S){
   <p class="hint" style="margin-top:1rem">Catatan: data mulai terkumpul setelah Phase 28 aktif. Pesanan dibayar dan omzet ditampilkan sebagai konteks bisnis keseluruhan; sistem tidak menghubungkan pengunjung anonim dengan pesanan tertentu.</p>
   <?php
 }
+
+function pg_pixel($pdo,$S){
+  require_once __DIR__.'/../inc/home_content.php';$c=px_content($S);
+  pg_head('Beranda','Ubah teks halaman depan.','<a class="btn ghost sm" href="/" target="_blank" rel="noopener">Lihat beranda</a>');
+  echo '<form method="post" class="card stack">'.t().'<input type="hidden" name="a" value="pixelsave">';
+  foreach(px_fields() as $k=>[$label,,$max]){
+    echo '<div class="f"><label for="px_'.$k.'">'.e($label).'</label>';
+    if($max>120)echo '<textarea id="px_'.$k.'" name="'.$k.'" rows="3" maxlength="'.$max.'">'.e($c[$k]).'</textarea>';
+    else echo '<input id="px_'.$k.'" name="'.$k.'" maxlength="'.$max.'" value="'.e($c[$k]).'">';
+    echo '</div>';
+  }
+  echo '<div class="savebar"><button class="btn">Simpan beranda</button></div></form>';
+}

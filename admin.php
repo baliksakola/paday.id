@@ -196,6 +196,11 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
           else $pdo->prepare('INSERT INTO coupons(code,type,value,min_total,max_uses,expires_at,product_id,active,note) VALUES(?,?,?,?,?,?,?,?,?)')->execute($d);
           $msg='Kode diskon disimpan.';}catch(PDOException $x){$err='Kode itu sudah dipakai.';}}
     }elseif($a==='cpdel'){$pdo->prepare('DELETE FROM coupons WHERE id=?')->execute([(int)$_POST['id']]);$msg='Kode diskon dihapus.';
+    }elseif($a==='pixelsave'){
+      require_once __DIR__.'/inc/home_content.php';
+      $data=[];foreach(px_fields() as $k=>[,,$max])$data[$k]=mb_substr(trim((string)($_POST[$k]??'')),0,$max);
+      if($data['title']==='')$err='Judul besar tidak boleh kosong.';
+      else{$pdo->prepare('INSERT INTO settings(k,v) VALUES(?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)')->execute(['px_home',json_encode($data,JSON_UNESCAPED_UNICODE)]);$msg='Beranda disimpan.';}
     }elseif($a==='homesave'){
       $known=['hero','promo','discover','smart','conversion','services','portal','about','kontak'];
       $ord=[];foreach($known as $k)$ord[$k]=max(1,min(99,(int)($_POST['ord_'.$k]??99)));
@@ -513,8 +518,8 @@ if($p==='home'&&$in){
 }
 $tk=$S['theme']??'retro';
 $nb=$in?(int)val($pdo,"SELECT COUNT(*) FROM orders WHERE status='baru'"):0;
-$NAV=[['dashboard','Ringkasan','home'],['sales','Laporan Penjualan','chart'],['reconcile','Rekonsiliasi','check'],['customers','Pelanggan / CRM','user'],['promotions','Analitik Promosi','chart'],['homeanalytics','Analitik Beranda','chart'],['followups','Follow-up','message'],['notifications','Pusat Notifikasi','bell'],['security','Keamanan','shield'],['users','Pengguna','user'],['trash','Sampah','doc'],['activity','Aktivitas','chart'],['orders','Pesanan','bag'],['products','Produk','box'],['media','Media Library','media'],['categories','Kategori','grid'],['coupons','Diskon','tag'],['links','Portal','link'],['content','Konten','doc'],['blog','Blog','pen'],['home','Beranda','layout'],['stats','Statistik','chart'],['settings','Pengaturan','gear'],['account','Akun','user'],['backup','Cadangan','db']];
-$valid=['dashboard','sales','reconcile','customers','promotions','followups','notifications','security','users','trash','activity','revisions','homeanalytics','orders','products','media','product','categories','coupons','links','content','blog','post','home','stats','settings','account','backup'];
+$NAV=[['dashboard','Ringkasan','home'],['pixel','Beranda','layout'],['blog','Blog','pen'],['content','Konten','doc'],['media','Media Library','media'],['links','Portal','link'],['products','Produk','box'],['categories','Kategori','grid'],['orders','Pesanan','bag'],['coupons','Diskon','tag'],['sales','Laporan Penjualan','chart'],['reconcile','Rekonsiliasi','check'],['customers','Pelanggan / CRM','user'],['promotions','Analitik Promosi','chart'],['followups','Follow-up','message'],['notifications','Pusat Notifikasi','bell'],['stats','Statistik','chart'],['settings','Pengaturan','gear'],['account','Akun','user'],['users','Pengguna','user'],['security','Keamanan','shield'],['activity','Aktivitas','chart'],['trash','Sampah','doc'],['backup','Cadangan','db']];
+$valid=['pixel','dashboard','sales','reconcile','customers','promotions','followups','notifications','security','users','trash','activity','revisions','homeanalytics','orders','products','media','product','categories','coupons','links','content','blog','post','home','stats','settings','account','backup'];
 if(!in_array($p,$valid,true))$p='dashboard';
 if($role!=='admin'){$NAV=array_values(array_filter($NAV,fn($x)=>!in_array($x[0],['users','backup','settings','account','activity','security','homeanalytics'],true)));if(in_array($p,['users','backup','settings','account','activity','security','homeanalytics'],true))$p='dashboard';}
 $cur=$p==='product'?'products':($p==='post'?'blog':$p);

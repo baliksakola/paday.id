@@ -26,4 +26,6 @@ $pages = $rows('SELECT slug,title FROM pages ORDER BY sort,slug');
 $wa = preg_replace('/\D/', '', (string) ($s['whatsapp'] ?? ''));
 $wa = preg_replace('/^0/', '62', $wa);
 
-require __DIR__ . '/inc/pixel_world.php';
+require __DIR__ . '/inc/home_content.php';
+$c = px_content($s);
+require __DIR__ . '/inc/home_pixel.php';

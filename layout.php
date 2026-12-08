@@ -15,11 +15,13 @@ function product_card($p,$img,$wa,$catalog=false,$homeDiscovery=false){$d='produ
 function nav_items($home,$portal,$blog=false,$faq=false,$testimonials=false){
   $i=[
     ['beranda','Beranda','/','<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',''],
-    ['katalog','Produk digital','katalog.php','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',''],
-    ['layanan','Jasa & layanan','layanan.php','<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>','']
+    ['portfolio','Karya','portfolio.php','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/>',''],
+    ['kelas','Kelas','classroom.php','<path d="M3 5h18v11H3zM8 20h8M12 16v4"/>',''],
+    ['garasi','Garasi','garage.php','<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h6l2 7M10 9l3 7H6"/>','']
   ];
-  if($portal)$i[]=['portfolio','Portfolio','portfolio.php','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/>',''];
-  if($blog)$i[]=['blog','Blog','blog.php','<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',''];
+  if($blog)$i[]=['blog','Catatan','blog.php','<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',''];
+  $i[]=['katalog','Toko','katalog.php','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',''];
+  $i[]=['layanan','Layanan','layanan.php','<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>',''];
   if($faq)$i[]=['faq','FAQ','faq.php','<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1.2 1-1.8 1.4-1.8 3M12 17.5v.1"/>',''];
   if($testimonials)$i[]=['testimoni','Testimoni','testimoni.php','<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/>',''];
   $i[]=['kontak','Kontak','/#kontak','<path d="M4 5h16v11H9l-5 4V5Z"/>',''];
@@ -27,6 +29,7 @@ function nav_items($home,$portal,$blog=false,$faq=false,$testimonials=false){
 }
 function page_head(array $s,string $title,string $desc='',bool $home=false,string $active='',array $og=[]){
   global $pdo;
+  $s+=['home_visual_density'=>'normal','home_visual_surface'=>'soft','home_visual_hero'=>'left','home_visual_cards'=>'rounded','home_visual_accent'=>'theme'];
   $portal=(int)$pdo->query('SELECT COUNT(*) FROM links')->fetchColumn()>0;
   $hasBlog=(int)$pdo->query('SELECT COUNT(*) FROM posts WHERE published=1 AND deleted_at IS NULL')->fetchColumn()>0;
   $hasTestimonials=(int)$pdo->query('SELECT COUNT(*) FROM testimonials')->fetchColumn()>0;
@@ -48,7 +51,7 @@ function page_head(array $s,string $title,string $desc='',bool $home=false,strin
   }else{
     $hasFaq=(int)$pdo->query('SELECT COUNT(*) FROM faqs')->fetchColumn()>0;
     $items=nav_items($home,$portal,$hasBlog,$hasFaq,$hasTestimonials);
-    $mobileItems=array_values(array_filter($items,fn($x)=>in_array($x[0],['beranda','layanan','katalog','portfolio','kontak'],true)));
+    $mobileItems=array_values(array_filter($items,fn($x)=>in_array($x[0],['beranda','portfolio','kelas','garasi','blog'],true)));
   }
   $GLOBALS['NAV']=['items'=>$items,'mobileItems'=>$mobileItems,'act'=>$act];
   $GLOBALS['IS_HOME']=$home;
