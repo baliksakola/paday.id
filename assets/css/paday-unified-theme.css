@@ -1,3 +1,5 @@
+@font-face{font-family:Pixel;src:url("../pixel/press-start-2p.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Soft;src:url("../pixel/pixelify-sans.woff2") format("woff2");font-display:swap}
 /* PADAY.ID — unified pixel/editorial visual system for every legacy public route + admin */
 :root{--background:#10131c;--surface:#191e2b;--elev:#1d2432;--text:#f1f0e9;--text2:#c3c6cf;--muted:#929aaa;--border:#343d50;--accent:#c4f36b;--soft:rgba(196,243,107,.12);--on:#10131c;--lamp:#83dce5;--p1:#c4f36b;--p2:#83dce5;--p3:#f28db4;--p4:#a996f5;--p5:#f2c66d;--p6:#9ba8ff;--pt:#f1f0e9;--danger:#ff8d9b;--line:rgba(236,240,249,.15);--shadow:0 18px 48px rgba(0,0,0,.28);--fd:Pixel,Soft,ui-monospace,monospace;--fb:Soft,Inter,system-ui,sans-serif;color-scheme:dark}
 :root[data-theme=light]{--background:#f1f0e9;--surface:#fffdf5;--elev:#fff;--text:#171b27;--text2:#41495b;--muted:#687286;--border:#d8d8cf;--line:rgba(23,27,39,.15);--shadow:0 18px 48px rgba(26,31,46,.10);color-scheme:light}
@@ -14,7 +16,7 @@ body:not(.adm) .theme-btn{border:1px solid var(--line)!important;border-radius:3
 body:not(.adm) .sec{padding:clamp(42px,7vw,90px) 0!important;background:transparent!important}
 body:not(.adm) .sec .wrap{max-width:1160px!important}
 body:not(.adm) .display,body:not(.adm) h1,body:not(.adm) h2,body:not(.adm) h3{letter-spacing:-.045em}
-body:not(.adm) .kw,body:not(.adm) .sec-head .kw{font:10px var(--mono,monospace)!important;letter-spacing:.14em!important;color:var(--accent)!important}
+body:not(.adm) .kw,body:not(.adm) .sec-head .kw{font:10px Pixel,var(--mono,monospace)!important;letter-spacing:.14em!important;color:var(--accent)!important}
 body:not(.adm) .lead{color:var(--text2)!important}
 body:not(.adm) .card,body:not(.adm) .prob,body:not(.adm) .pj,body:not(.adm) .box{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:4px!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important}
 body:not(.adm) .btn,body:not(.adm) button.btn{border-radius:3px!important;background:var(--accent)!important;color:#151922!important;font-weight:800!important;box-shadow:3px 3px 0 rgba(131,220,229,.45)!important}
@@ -30,7 +32,7 @@ body:not(.adm) .pj .shot{height:220px!important;display:grid!important;place-ite
 body:not(.adm) .pj .shot svg{width:58px!important;height:58px!important;stroke:currentColor!important;stroke-width:1.5!important}
 body:not(.adm) .pj .shot img{width:100%!important;height:100%!important;object-fit:cover!important;image-rendering:auto}
 body:not(.adm) .pj .meta{display:grid!important;gap:4px!important;padding:20px!important;background:var(--surface)!important;color:var(--text)!important}
-body:not(.adm) .pj .meta b{font-size:clamp(17px,2vw,22px)!important}
+body:not(.adm) .pj .meta b{font:20px Soft,var(--fb)!important;letter-spacing:-.02em!important}
 body:not(.adm) .pj .meta .muted{color:var(--muted)!important;font:11px var(--mono,monospace)!important}
 body:not(.adm) .tabbar{background:color-mix(in srgb,var(--elev) 94%,transparent)!important;border:1px solid var(--line)!important;box-shadow:0 10px 35px rgba(0,0,0,.18)!important;border-radius:4px!important;backdrop-filter:blur(18px)}
 body:not(.adm) .tabbar a{color:var(--muted)!important;border-radius:3px!important}
