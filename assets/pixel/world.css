@@ -16,3 +16,5 @@
 @media(max-width:650px){.pw-layout{padding-top:16px}.pw-stage-label{font-size:clamp(5px,1.5vw,7px)}.pw-room-nav button{min-height:58px}.pw-mobile-controls{bottom:16px}.pw-toast{bottom:8px;max-width:78%;left:55%;font-size:6px}.pw-hint{line-height:1.8}.pw-info{gap:10px}}
 @media(min-width:651px) and (max-width:1050px){.pw-info{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-card{min-width:0}.pw-room-nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.pw-room-nav button{transition:none}.pw-room-nav button:hover{transform:none}}
+
+.pw-noscript{position:relative;z-index:4;margin:10px;padding:12px;background:#fff9e9;color:#24283a;border:2px solid #ef9950;font-size:12px;font-weight:700}
