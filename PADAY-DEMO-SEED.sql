@@ -14,7 +14,7 @@ INSERT INTO settings(k,v) VALUES
 ('owner','Dayang'),
 ('tagline','Ruang personal untuk pendidikan, teknologi, ide, dan perjalanan.'),
 ('about','Guru Matematika yang suka membaca, mengeksplorasi teknologi, membangun produk digital, dan bersepeda. PADAY.ID menjadi ruang untuk menyimpan karya, eksperimen, tulisan, dan layanan digital.'),
-('theme','retro'),('site_mode','light'),('site_font','nunito'),('site_font_size','16'),
+('theme','retro'),('site_mode','light'),('site_mode_rev','2'),('site_font','nunito'),('site_font_size','16'),
 ('site_shape','soft'),('site_content_width','standard'),('site_layout','editorial'),
 ('home_order','services,about,etalase,featured,portal,blog,kontak'),
 ('home_hide','steps,quote,faq'),
