@@ -37,7 +37,8 @@ $books = array_values(array_filter(array_map('trim', preg_split('/\R/', $c['book
   <ul class="tags"><?php foreach ($tags as $tag): ?><li><?= e($tag) ?></li><?php endforeach; ?></ul>
 </div>
 <div class="room">
-<?php require_once __DIR__ . '/room.php'; echo room_svg(); ?>
+<div class="pan"><?php require_once __DIR__ . '/room.php'; echo room_svg(); ?></div>
+  <button type="button" class="zoom" hidden>Lihat seluruh kamar</button>
   <p class="hint">Ketuk benda untuk kenalan. Ketuk lampu untuk mode hening.</p>
 </div>
 

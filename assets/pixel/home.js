@@ -11,16 +11,28 @@
     event.preventDefault();
     g.dispatchEvent(new MouseEvent('click'));
   }));
+  // HP: mulai dari tengah kamar; tombol untuk melihat seluruhnya sekaligus.
+  const room = document.querySelector('.room'), pan = room.querySelector('.pan'), zoom = room.querySelector('.zoom');
+  const center = () => { pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; };
+  zoom.hidden = false;
+  zoom.addEventListener('click', () => {
+    const whole = room.classList.toggle('whole');
+    zoom.textContent = whole ? 'Perbesar kamar' : 'Lihat seluruh kamar';
+    center();
+  });
+  center();
+  addEventListener('resize', center);
   const lamp = document.getElementById('lamp');
   lamp.addEventListener('click', () => {
     const off = document.documentElement.classList.toggle('hush');
     document.body.classList.toggle('hush', off);
     lamp.setAttribute('aria-pressed', String(off));
-    document.querySelector('.hint').textContent = off ? 'Mode hening. Ketuk lampu untuk menyalakan.' : 'Ketuk benda untuk kenalan. Ketuk lampu untuk mode hening.';
+    document.querySelector('.hint').textContent = off ? 'Mode hening. Ketuk lampu untuk menyalakan.' : 'Geser dan ketuk benda. Ketuk lampu untuk mode hening.';
   });
   dialogs.forEach((d) => d.addEventListener('click', (event) => {
     if (event.target === d || event.target.closest('[data-close]')) d.close();
   }));
+  if (innerWidth <= 700) document.querySelector('.hint').textContent = 'Geser dan ketuk benda. Ketuk lampu untuk mode hening.';
   // Jendela mengikuti siang atau malam di tempat pengunjung.
   const hour = new Date().getHours();
   if (hour >= 6 && hour < 18) document.documentElement.classList.add('day');

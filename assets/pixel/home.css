@@ -18,7 +18,9 @@ h2{font:17px/1.6 Pixel,monospace;color:var(--c)}
 
 /* Diorama isometrik */
 .room{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:1}
-.iso{width:100%;flex:1;min-height:0;max-height:640px;overflow:visible;filter:drop-shadow(0 14px 0 #0006)}
+.pan{flex:1;min-height:0;width:100%;display:flex;justify-content:center}
+.iso{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 0 #0006)}
+.zoom{font:600 14px Soft,sans-serif;background:#2b2455;color:#fff;border:2px solid #b49cff;padding:8px 14px;cursor:pointer}
 .hint{text-align:center;font:14px Soft,sans-serif;color:#c9c1ee}
 .obj,.pin{cursor:pointer;outline:none}
 .obj{transition:transform .15s,filter .15s}
@@ -40,8 +42,8 @@ h2{font:17px/1.6 Pixel,monospace;color:var(--c)}
 @keyframes blink{50%{opacity:0}}
 /* Mode hening: lampu mati, kamar jadi malam. */
 .hush{background:#08060f}
-.hush .iso polygon,.hush .iso g[transform]{filter:brightness(.45)}
-.hush .iso .obj:hover polygon,.hush .iso #d-none{filter:brightness(.8)}
+.hush .iso{filter:brightness(.5) saturate(.8)}
+.hush #lamp{filter:brightness(1.9)}
 .hush .sky{fill:#191452}.hush .orb{fill:#e8e6ff}
 .hush .glow,.hush .fx{display:none}
 .hush .head{animation-duration:6s}
@@ -82,3 +84,14 @@ html.on body{height:100vh;height:100svh;min-height:520px}
 html.on main{min-height:0}
 html.on .room{flex:1 1 0;min-height:0}
 @media (max-width:700px){main{padding-left:4px;padding-right:4px}.hint{padding:0 12px}}
+
+/* HP: kamar diperbesar dan bisa digeser ke kiri-kanan. */
+@media (max-width:700px){
+  main{padding-left:0;padding-right:0}
+  .intro{padding:0 10px}
+  .pan{display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+  .pan::-webkit-scrollbar{display:none}
+  .iso{display:block;width:max(100%,min(165vw,115vh));margin:0;filter:none}
+  .whole .iso{width:100%}
+}
+@media (min-width:701px){.zoom{display:none}}
