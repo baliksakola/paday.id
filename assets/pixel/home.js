@@ -5,6 +5,19 @@
   document.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', () => {
     document.getElementById(button.dataset.open).showModal();
   }));
+  // Benda SVG juga bisa dibuka lewat keyboard.
+  document.querySelectorAll('.iso [tabindex]').forEach((g) => g.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    g.dispatchEvent(new MouseEvent('click'));
+  }));
+  const lamp = document.getElementById('lamp');
+  lamp.addEventListener('click', () => {
+    const off = document.documentElement.classList.toggle('hush');
+    document.body.classList.toggle('hush', off);
+    lamp.setAttribute('aria-pressed', String(off));
+    document.querySelector('.hint').textContent = off ? 'Mode hening. Ketuk lampu untuk menyalakan.' : 'Ketuk benda untuk kenalan. Ketuk lampu untuk mode hening.';
+  });
   dialogs.forEach((d) => d.addEventListener('click', (event) => {
     if (event.target === d || event.target.closest('[data-close]')) d.close();
   }));
@@ -77,12 +90,11 @@
       nextTime += stepLength; step++;
     }
   };
-  const stop = () => { clearInterval(timer); timer = null; loop.textContent = '▶ Putar beat'; loop.setAttribute('aria-pressed', 'false'); };
+  const stop = () => { clearInterval(timer); timer = null; document.body.classList.remove('playing'); loop.textContent = '▶ Putar beat'; loop.setAttribute('aria-pressed', 'false'); };
   loop.addEventListener('click', () => {
     if (timer) return stop();
-    ready(); nextTime = context.currentTime + 0.05; step = 0; timer = setInterval(schedule, 40);
+    ready(); nextTime = context.currentTime + 0.05; step = 0; timer = setInterval(schedule, 40); document.body.classList.add('playing');
     loop.textContent = '■ Hentikan'; loop.setAttribute('aria-pressed', 'true');
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && timer) stop(); });
-  document.getElementById('d-radio').addEventListener('close', () => { if (timer) stop(); });
 })();
