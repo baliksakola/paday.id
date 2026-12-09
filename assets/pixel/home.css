@@ -95,3 +95,10 @@ html.on .room{flex:1 1 0;min-height:0}
   .whole .iso{width:100%}
 }
 @media (min-width:701px){.zoom{display:none}}
+[hidden]{display:none!important}
+.areas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.areas button{font:600 15px Soft,sans-serif;background:#2b2455;color:#fff;border:2px solid #4a4180;padding:7px 16px;cursor:pointer}
+.areas button[aria-pressed=true]{background:#ffd866;border-color:#ffd866;color:#14102b}
+#found{font:600 14px Soft,sans-serif;color:#7ee787;padding-left:6px}
+@media (max-width:700px){#found{flex-basis:100%;text-align:center;padding:0}}
+@media (max-width:700px) and (max-height:700px){.areas button{padding:5px 12px;font-size:13px}#found{font-size:12px}.zoom{padding:5px 10px;font-size:12px}.hint{display:none}}

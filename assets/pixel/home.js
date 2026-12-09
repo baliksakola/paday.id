@@ -17,11 +17,29 @@
   zoom.hidden = false;
   zoom.addEventListener('click', () => {
     const whole = room.classList.toggle('whole');
-    zoom.textContent = whole ? 'Perbesar kamar' : 'Lihat seluruh kamar';
+    zoom.textContent = whole ? 'Perbesar' : 'Lihat semuanya';
     center();
   });
   center();
   addEventListener('resize', center);
+  // Pindah tempat: Kamar, Kelas, Teras.
+  const areas = room.querySelector('.areas'), scenes = [...pan.querySelectorAll('.iso')];
+  areas.hidden = false;
+  areas.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => {
+    scenes.forEach((scene) => scene.toggleAttribute('hidden', scene.dataset.area !== button.dataset.go));
+    areas.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    center();
+  }));
+  // Penghitung kenalan: berapa cerita yang sudah dibuka pengunjung.
+  const total = dialogs.length, counter = document.getElementById('found');
+  let found = new Set();
+  try { found = new Set(JSON.parse(localStorage.getItem('pd-found') || '[]').filter((id) => document.getElementById(id))); } catch (x) {}
+  const showFound = () => { counter.textContent = found.size >= total ? '★ Sudah kenal semua!' : `Kenalan ${found.size}/${total}`; };
+  document.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', () => {
+    found.add(button.dataset.open); showFound();
+    try { localStorage.setItem('pd-found', JSON.stringify([...found])); } catch (x) {}
+  }));
+  showFound();
   const lamp = document.getElementById('lamp');
   lamp.addEventListener('click', () => {
     const off = document.documentElement.classList.toggle('hush');
@@ -38,7 +56,7 @@
   if (hour >= 6 && hour < 18) document.documentElement.classList.add('day');
 
   // Soal hitung singkat.
-  let key;
+  let key, streak = 0;
   const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const ask = () => {
     const a = rand(3, 12), b = rand(3, 12), c = rand(2, 20);
@@ -50,8 +68,9 @@
     event.preventDefault();
     const value = document.getElementById('answer').value.trim(), out = document.getElementById('result');
     if (value === '') return;
-    if (Number(value) === key) { out.textContent = 'Benar! Satu lagi?'; ask(); }
-    else out.textContent = 'Belum tepat. Pelan-pelan, kalikan dulu.';
+    if (Number(value) === key) { out.textContent = 'Benar! Satu lagi?'; streak++; ask(); }
+    else { out.textContent = 'Belum tepat. Pelan-pelan, kalikan dulu.'; streak = 0; }
+    document.getElementById('streak').textContent = streak > 1 ? `Benar beruntun: ${streak}` : '';
   });
   ask();
 

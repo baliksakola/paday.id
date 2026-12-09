@@ -37,8 +37,9 @@ $books = array_values(array_filter(array_map('trim', preg_split('/\R/', $c['book
   <ul class="tags"><?php foreach ($tags as $tag): ?><li><?= e($tag) ?></li><?php endforeach; ?></ul>
 </div>
 <div class="room">
-<div class="pan"><?php require_once __DIR__ . '/room.php'; echo room_svg(); ?></div>
-  <button type="button" class="zoom" hidden>Lihat seluruh kamar</button>
+  <div class="areas" role="group" aria-label="Pilih tempat" hidden><button type="button" data-go="kamar" aria-pressed="true">Kamar</button><button type="button" data-go="kelas" aria-pressed="false">Kelas</button><button type="button" data-go="teras" aria-pressed="false">Teras</button><span id="found" aria-live="polite"></span></div>
+<div class="pan"><?php require_once __DIR__ . '/room.php'; echo room_svg() . class_svg() . porch_svg(); ?></div>
+  <button type="button" class="zoom" hidden>Lihat semuanya</button>
   <p class="hint">Ketuk benda untuk kenalan. Ketuk lampu untuk mode hening.</p>
 </div>
 
@@ -61,8 +62,15 @@ $books = array_values(array_filter(array_map('trim', preg_split('/\R/', $c['book
     <input id="answer" inputmode="numeric" autocomplete="off" size="5">
     <button class="btn">Jawab</button>
     <p id="result" aria-live="polite"></p>
+    <p id="streak"></p>
   </form>
   <a class="btn main" href="classroom.php">Masuk kelas →</a>
+  <button type="button" class="btn" data-close>Tutup</button>
+</dialog>
+<dialog id="d-mengajar" style="--c:#7ee787">
+  <h2>Mengajar</h2>
+  <p><?= e($c['teach_text']) ?></p>
+  <a class="btn main" href="classroom.php">Baca catatan kelas →</a>
   <button type="button" class="btn" data-close>Tutup</button>
 </dialog>
 <dialog id="d-radio" style="--c:#ff7aa2">

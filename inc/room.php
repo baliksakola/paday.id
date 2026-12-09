@@ -23,7 +23,7 @@ function iso_obj(string $id, string $label, string $inner): string {
 }
 
 function room_svg(): string {
-    $o = '<svg class="iso" viewBox="-128 -90 256 244" role="group" aria-label="Kamar piksel 3D. Pilih benda untuk membukanya.">';
+    $o = '<svg class="iso" data-area="kamar" viewBox="-128 -90 256 244" role="group" aria-label="Kamar piksel 3D. Pilih benda untuk membukanya.">';
     // Lantai papan dan dua dinding.
     $o .= iso_box(0, 0, -7, 140, 140, 7, '#9a6a45');
     for ($y = 12; $y < 140; $y += 12) $o .= iso_poly([[0, $y, 0], [140, $y, 0], [140, $y + 0.8, 0], [0, $y + 0.8, 0]], '#7d5236');
@@ -102,3 +102,59 @@ function room_svg(): string {
     }
     return $o . '</svg>';
 }
+
+function iso_pins(array $pins): string {
+    $o = '';
+    foreach ($pins as [$id, $label, $x, $y]) {
+        $w = mb_strlen($label) * 4.6 + 8;
+        $o .= '<g class="pin" data-open="d-' . $id . '" aria-hidden="true"><rect x="' . ($x - $w / 2) . '" y="' . ($y - 7) . '" width="' . $w . '" height="11"/><text x="' . $x . '" y="' . ($y + 1) . '">' . $label . '</text></g>';
+    }
+    return $o;
+}
+function iso_open(string $area, string $label): string { return '<svg class="iso" data-area="' . $area . '" viewBox="-128 -90 256 244" role="group" aria-label="' . $label . '" hidden>'; }
+
+function class_svg(): string {
+    $o = iso_open('kelas', 'Ruang kelas piksel');
+    $o .= iso_box(0, 0, -7, 140, 140, 7, '#b9a27a');
+    for ($i = 20; $i < 140; $i += 20) $o .= iso_poly([[0, $i, 0], [140, $i, 0], [140, $i + 0.7, 0], [0, $i + 0.7, 0]], '#9c8763') . iso_poly([[$i, 0, 0], [$i + 0.7, 0, 0], [$i + 0.7, 140, 0], [$i, 140, 0]], '#9c8763');
+    $o .= iso_box(-4, -4, 0, 144, 4, 80, '#1d4a3a') . iso_box(-4, 0, 0, 4, 140, 80, '#1d4a3a');
+    $o .= iso_poly([[0, 0, 0], [140, 0, 0], [140, 0, 78], [0, 0, 78]], '#3f8a6a') . iso_poly([[0, 0, 0], [0, 140, 0], [0, 140, 78], [0, 0, 78]], '#33745a');
+    foreach ([60, 120] as $y) $o .= iso_plane(0.5, $y, 62, 'y', '<rect width="30" height="28" fill="#6b4a3a"/><rect class="sky" x="2" y="2" width="26" height="24"/><path d="M14 2h2v24h-2z" fill="#6b4a3a"/>');
+    // Papan tulis besar.
+    $o .= iso_obj('papan', 'Soal matematika', iso_plane(24, 0.6, 66, 'x', '<rect width="86" height="40" fill="#8a5a3a"/><rect x="2" y="2" width="82" height="34" fill="#143d2e"/>'
+        . '<g fill="#e8fff0" font-family="monospace" font-size="6"><text x="6" y="12">y = mx + c</text><text x="6" y="23">a²+b²=c²</text><text x="6" y="33">∑ n = n(n+1)/2</text></g><path d="M68 30V8M62 26h19M65 29L80 12" stroke="#ffd866" stroke-width="1" fill="none"/>'));
+    // Meja guru.
+    $desk = iso_box(16, 40, 0, 20, 38, 18, '#8a5a3a') . iso_box(14, 38, 18, 24, 42, 3, '#a8704a') . iso_box(19, 44, 21, 12, 9, 3, '#ff7aa2') . iso_box(20, 45, 24, 11, 8, 3, '#8be9fd') . iso_box(24, 66, 21, 5, 5, 6, '#c0392b');
+    $o .= iso_obj('mengajar', 'Cerita mengajar', $desk);
+    // Bangku murid.
+    foreach ([[60, 44], [100, 44], [60, 84], [100, 84], [60, 122], [100, 122]] as [$x, $y]) {
+        $o .= iso_box($x + 2, $y, 0, 3, 3, 13, '#4a4180') . iso_box($x + 17, $y, 0, 3, 3, 13, '#4a4180') . iso_box($x, $y - 2, 13, 22, 13, 2.5, '#d99a5b') . iso_box($x + 6, $y + 14, 0, 10, 8, 8, '#397cff');
+    }
+    $o .= iso_pins([['papan', 'Soal', 40, -56], ['mengajar', 'Mengajar', -32, 2]]);
+    return $o . '</svg>';
+}
+
+function porch_svg(): string {
+    $o = iso_open('teras', 'Teras dan jalan sepeda piksel');
+    // Pulau rumput dengan jalan.
+    $o .= iso_box(0, 0, -12, 140, 140, 6, '#6b4a3a') . iso_box(0, 0, -6, 140, 140, 6, '#4fbf7a');
+    $o .= iso_poly([[78, 0, 0.2], [112, 0, 0.2], [112, 140, 0.2], [78, 140, 0.2]], '#4a4a63');
+    for ($y = 6; $y < 140; $y += 22) $o .= iso_poly([[94, $y, 0.4], [96, $y, 0.4], [96, $y + 11, 0.4], [94, $y + 11, 0.4]], '#ffd866');
+    $o .= '<rect class="orb" x="52" y="-76" width="16" height="16"/>';
+    // Rumah kecil.
+    $o .= iso_box(6, 6, 0, 44, 40, 34, '#b49cff') . iso_box(2, 2, 34, 52, 48, 5, '#ff7aa2') . iso_box(10, 10, 39, 36, 32, 5, '#ff7aa2') . iso_box(18, 18, 44, 20, 16, 5, '#ff7aa2')
+        . iso_plane(16, 46.2, 24, 'x', '<rect width="11" height="24" fill="#6b4a3a"/><rect x="7" y="12" width="2" height="2" fill="#ffd866"/>') . iso_plane(32, 46.2, 24, 'x', '<rect width="11" height="11" fill="#ffd866"/>');
+    // Pohon.
+    $tree = static fn(float $x, float $y): string => iso_box($x + 4, $y + 4, 0, 5, 5, 14, '#6b4a3a') . iso_box($x - 2, $y - 2, 14, 17, 17, 12, '#2f8f5b') . iso_box($x + 1, $y + 1, 26, 11, 11, 10, '#3aa86b') . iso_box($x + 4, $y + 4, 36, 5, 5, 7, '#4fbf7a');
+    $o .= $tree(122, 12) . $tree(14, 66) . $tree(122, 40);
+    // Bangku baca.
+    $bench = iso_box(34, 92, 0, 3, 3, 9, '#4a4180') . iso_box(34, 118, 0, 3, 3, 9, '#4a4180') . iso_box(30, 90, 9, 14, 34, 3, '#a8704a') . iso_box(28, 90, 12, 3, 34, 13, '#a8704a') . iso_box(33, 102, 12, 8, 10, 3, '#ffd866');
+    $o .= iso_obj('rak', 'Buku', $bench);
+    $bike = '<g fill="none" stroke="#14102b" stroke-width="3"><circle cx="9" cy="23" r="10"/><circle cx="41" cy="23" r="10"/></g><path d="M9 23L18 9H34L41 23M9 23H25L18 9M25 23L34 9V3" fill="none" stroke="#ff7aa2" stroke-width="2.6"/><path d="M13 5h10v3h-10zM33 1h9v3h-9z" fill="#14102b"/>';
+    $o .= iso_obj('sepeda', 'Sepeda', iso_plane(96, 108, 34, 'y', '<rect width="52" height="34" fill="transparent"/>' . $bike));
+    $mail = iso_box(63, 62, 0, 3, 3, 12, '#6b4a3a') . iso_box(58, 59, 12, 13, 9, 10, '#ff8d9b') . iso_plane(59.5, 68.1, 20, 'x', '<rect width="9" height="6" fill="#fff"/><path d="M0 0l4.5 3.5L9 0" fill="none" stroke="#14102b" stroke-width=".8"/>');
+    $o .= iso_obj('pintu', 'Sapa', $mail) . $tree(10, 122);
+    $o .= iso_pins([['sepeda', 'Sepeda', 32, 100], ['rak', 'Buku', -66, 80], ['pintu', 'Sapa', 0, 30]]);
+    return $o . '</svg>';
+}
+

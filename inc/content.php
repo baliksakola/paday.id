@@ -8,6 +8,7 @@ function px_fields(): array {
         'intro'      => ['Perkenalan singkat', 'Selamat datang di kamar saya. Ketuk benda di sekitar untuk kenalan, pelan-pelan saja.', 300],
         'now'        => ['Sedang apa sekarang (boleh kosong)', '', 120],
         'math_text'  => ['Papan tulis (Matematika)', 'Sehari-hari saya bergaul dengan angka. Soal yang rumit biasanya lebih ramah kalau dipecah pelan-pelan. Coba satu?', 400],
+        'teach_text' => ['Meja guru (mengajar)', 'Di kelas saya berusaha membuat Matematika terasa lebih ramah: pelan, bertahap, dan boleh salah dulu.', 400],
         'beat_text'  => ['Radio (Hip-hop)', 'Beat yang pas jadi teman bekerja. Rima dan ketukan itu pola, jadi masih saudara dengan Matematika. Silakan pukul padnya.', 400],
         'bike_text'  => ['Sepeda', 'Mengayuh sendirian adalah cara saya mengisi ulang tenaga dan merapikan isi kepala.', 400],
         'read_text'  => ['Rak buku', 'Obrolan paling tenang yang saya kenal: satu buku, satu sudut, tanpa terburu-buru.', 400],
