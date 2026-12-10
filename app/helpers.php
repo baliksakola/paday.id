@@ -4,7 +4,13 @@ function e(?string $value): string { return htmlspecialchars($value ?? '', ENT_Q
 function url(string $path = ''): string {
     global $config;
     $base = rtrim($config['app']['base_url'] ?? '', '/');
-    return $base . '/' . ltrim($path, '/');
+    $full = $base . '/' . ltrim($path, '/');
+    // Cache-busting: file CSS/JS diberi versi (waktu ubah file) agar browser selalu memuat yang terbaru.
+    if (preg_match('~^assets/[^?]+\.(css|js)$~', ltrim($path, '/'))) {
+        $file = dirname(__DIR__) . '/' . ltrim($path, '/');
+        if (is_file($file)) $full .= '?v=' . filemtime($file);
+    }
+    return $full;
 }
 function redirect(string $path): never { header('Location: ' . url($path)); exit; }
 function csrf_token(): string {
