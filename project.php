@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/app/bootstrap.php';
+track_page_view('/project.php');
 $id=(int)($_GET['id']??0);
 $stmt=db()->prepare("SELECT * FROM projects WHERE id=? AND status='published' LIMIT 1");$stmt->execute([$id]);$project=$stmt->fetch();
 if(!$project){http_response_code(404);?><!doctype html><html lang="id"><meta charset="utf-8"><title>Projek tidak ditemukan — PADAY.ID</title><link rel="stylesheet" href="<?=url('assets/style.css')?>"><body><main class="wrap article"><h1>404 / Projek tidak ditemukan</h1><a class="read" href="<?=url()?>">← KEMBALI KE PADAY.ID</a></main></body></html><?php exit;}

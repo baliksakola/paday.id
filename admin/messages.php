@@ -1,0 +1,15 @@
+<?php
+require __DIR__ . '/_layout.php';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ verify_csrf();$id=(int)($_POST['id']??0);$action=(string)($_POST['action']??'');
+ if($id>0&&$action==='read'){db()->prepare("UPDATE contact_messages SET status='read' WHERE id=?")->execute([$id]);flash('Pesan ditandai sudah dibaca.');}
+ elseif($id>0&&$action==='unread'){db()->prepare("UPDATE contact_messages SET status='unread' WHERE id=?")->execute([$id]);flash('Pesan ditandai belum dibaca.');}
+ elseif($id>0&&$action==='delete'){db()->prepare('DELETE FROM contact_messages WHERE id=?')->execute([$id]);flash('Pesan dihapus.');}
+ redirect('admin/messages.php');
+}
+$filter=(string)($_GET['status']??'all');$where='';$params=[];
+if(in_array($filter,['unread','read'],true)){$where=' WHERE status=?';$params[]=$filter;}
+$q=db()->prepare('SELECT * FROM contact_messages'.$where.' ORDER BY created_at DESC LIMIT 200');$q->execute($params);$rows=$q->fetchAll();
+$unread=(int)db()->query("SELECT COUNT(*) FROM contact_messages WHERE status='unread'")->fetchColumn();
+admin_header('Contact Inbox');
+?><div class="panel"><div class="eyebrow">INCOMING TRANSMISSIONS</div><h2>Pesan pengunjung</h2><p class="muted"><?=$unread?> pesan belum dibaca · Menampilkan maksimal 200 pesan terbaru.</p><div class="actions-inline" style="margin-bottom:18px"><a class="admin-btn" href="?status=all">SEMUA</a><a class="admin-btn secondary-btn" href="?status=unread">BELUM DIBACA</a><a class="admin-btn secondary-btn" href="?status=read">SUDAH DIBACA</a></div><?php foreach($rows as $row):?><article class="message-card panel"><div class="message-head"><div><small><?=e(date('d M Y H:i',strtotime($row['created_at'])))?></small><h3><?=e($row['subject']?:'(Tanpa subjek)')?></h3><b><?=e($row['sender_name'])?></b> · <a href="mailto:<?=e($row['sender_email'])?>"><?=e($row['sender_email'])?></a></div><span class="message-status <?=$row['status']==='unread'?'is-unread':''?>"><?=e(strtoupper($row['status']))?></span></div><p><?=nl2br(e($row['message']))?></p><div class="actions-inline"><?php if($row['status']==='unread'):?><form method="post"><?=csrf_field()?><input type="hidden" name="id" value="<?=(int)$row['id']?>"><input type="hidden" name="action" value="read"><button class="admin-btn">TANDAI DIBACA</button></form><?php else:?><form method="post"><?=csrf_field()?><input type="hidden" name="id" value="<?=(int)$row['id']?>"><input type="hidden" name="action" value="unread"><button class="admin-btn secondary-btn">TANDAI BELUM DIBACA</button></form><?php endif?><a class="admin-btn secondary-btn" href="mailto:<?=e($row['sender_email'])?>?subject=Re:%20<?=rawurlencode($row['subject'])?>">BALAS VIA EMAIL</a><form method="post" onsubmit="return confirm('Hapus pesan ini secara permanen?')"><?=csrf_field()?><input type="hidden" name="id" value="<?=(int)$row['id']?>"><input type="hidden" name="action" value="delete"><button class="danger-link">HAPUS</button></form></div></article><?php endforeach?><?php if(!$rows):?><p class="muted">Belum ada pesan pada filter ini.</p><?php endif?></div><?php admin_footer();

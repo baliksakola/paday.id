@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/app/bootstrap.php';
+track_page_view('/article.php');
 $slug=(string)($_GET['slug']??'');
 $stmt=db()->prepare("SELECT * FROM posts WHERE slug=? AND status='published' LIMIT 1");$stmt->execute([$slug]);$post=$stmt->fetch();
 if(!$post){http_response_code(404);?><!doctype html><html lang="id"><meta charset="utf-8"><title>Tulisan tidak ditemukan — PADAY.ID</title><link rel="stylesheet" href="<?=url('assets/style.css')?>"><body><main class="wrap article"><h1>404 / Tulisan tidak ditemukan</h1><a class="read" href="<?=url()?>">← KEMBALI KE PADAY.ID</a></main></body></html><?php exit;}

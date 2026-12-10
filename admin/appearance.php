@@ -1,10 +1,31 @@
 <?php
 require __DIR__ . '/_layout.php';
 $colors=['theme_bg'=>'#11131d','theme_panel'=>'#1a1e2b','theme_text'=>'#f3f0e8','theme_muted'=>'#a4a9b8','theme_accent'=>'#c7f36b','theme_secondary'=>'#ff7b9c','theme_blue'=>'#7bdcff'];
+$presets=[
+ 'pixel_dark'=>['#11131d','#1a1e2b','#f3f0e8','#a4a9b8','#c7f36b','#ff7b9c','#7bdcff'],
+ 'arcade'=>['#090b1a','#171b35','#f7f2ff','#aaa8c9','#ffdf4d','#ff4fa3','#56e8ff'],
+ 'neon_city'=>['#101018','#21172b','#fff3f8','#b8a6bd','#ff65a3','#ffb454','#78e7ff'],
+ 'mono_terminal'=>['#090d0a','#111a13','#e1f5df','#9bb19c','#8df58a','#e2f58a','#76c7a5'],
+ 'sunset_8bit'=>['#21152c','#35203e','#fff0dc','#cbb6bd','#ffb45e','#ff729a','#8ad6e8']
+];
+$names=['pixel_dark'=>'Pixel Dark','arcade'=>'Retro Arcade','neon_city'=>'Neon City','mono_terminal'=>'Mono Terminal','sunset_8bit'=>'Sunset 8-Bit'];
 if($_SERVER['REQUEST_METHOD']==='POST'){
- verify_csrf(); $q=db()->prepare('INSERT INTO settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
- foreach($colors as $key=>$fallback){$value=(string)($_POST[$key]??$fallback);if(!preg_match('/^#[0-9a-fA-F]{6}$/',$value))throw new RuntimeException('Format warna tidak valid.');$q->execute([$key,strtolower($value)]);}
+ verify_csrf();$preset=(string)($_POST['preset']??'custom');$q=db()->prepare('INSERT INTO settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
+ if(isset($presets[$preset])){$values=array_combine(array_keys($colors),$presets[$preset]);}
+ else{$values=[];foreach($colors as $key=>$fallback){$value=(string)($_POST[$key]??$fallback);if(!preg_match('/^#[0-9a-fA-F]{6}$/',$value))throw new RuntimeException('Format warna tidak valid.');$values[$key]=strtolower($value);}}
+ foreach($values as $key=>$value)$q->execute([$key,$value]);
+ $q->execute(['theme_preset',isset($presets[$preset])?$preset:'custom']);
  flash('Tema berhasil disimpan.');redirect('admin/appearance.php');
 }
+$current=[];foreach($colors as $key=>$fallback)$current[$key]=setting($key,$fallback);
 admin_header('Pixel Theme Studio');
-?><div class="panel"><p class="muted">Sesuaikan warna identitas Pixel Persona. Warna diterapkan ke tema website publik.</p><form method="post"><?=csrf_field()?><div class="form-grid"><?php foreach($colors as $key=>$fallback):?><div class="field"><label><?=e(strtoupper(str_replace('theme_','',$key)))?></label><input type="color" name="<?=e($key)?>" value="<?=e(setting($key,$fallback))?>"></div><?php endforeach?></div><button class="admin-btn">SIMPAN TEMA</button></form></div><?php admin_footer();
+?><div class="panel"><p class="muted">Pilih tema siap pakai atau atur warna sendiri. Preview di bawah berubah langsung sebelum disimpan.</p><form method="post" id="themeForm"><?=csrf_field()?><div class="field"><label>THEME COLLECTION</label><select name="preset" id="themePreset"><option value="custom">Custom Colors</option><?php foreach($names as $key=>$name):?><option value="<?=e($key)?>" <?=setting('theme_preset','pixel_dark')===$key?'selected':''?>><?=e($name)?></option><?php endforeach?></select></div><div class="form-grid"><?php foreach($colors as $key=>$fallback):?><div class="field"><label><?=e(strtoupper(str_replace('theme_','',$key)))?></label><input type="color" data-theme-color name="<?=e($key)?>" value="<?=e($current[$key])?>"></div><?php endforeach?></div><div class="theme-preview" id="themePreview"><small>PADAY.ID / LIVE PREVIEW</small><h2>THINK. RIDE. CREATE.</h2><p>Math teacher · Cycling · HipHop</p><span>PIXEL PERSONA</span></div><button class="admin-btn">SIMPAN TEMA</button></form></div>
+<script>
+const presets=<?=json_encode($presets,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>;
+const keys=<?=json_encode(array_keys($colors))?>,form=document.getElementById('themeForm'),preview=document.getElementById('themePreview'),select=document.getElementById('themePreset');
+const inputs=[...form.querySelectorAll('[data-theme-color]')];
+function paint(){const v=Object.fromEntries(inputs.map(i=>[i.name,i.value]));preview.style.background=v.theme_bg;preview.style.color=v.theme_text;preview.style.borderColor=v.theme_accent;preview.querySelector('p').style.color=v.theme_muted;preview.querySelector('span').style.color=v.theme_secondary;preview.querySelector('h2').style.color=v.theme_accent;}
+inputs.forEach(i=>i.addEventListener('input',()=>{select.value='custom';paint();}));
+select.addEventListener('change',()=>{if(!presets[select.value])return;keys.forEach((key,i)=>inputs.find(x=>x.name===key).value=presets[select.value][i]);paint();});
+paint();
+</script><?php admin_footer();

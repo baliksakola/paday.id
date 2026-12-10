@@ -102,3 +102,24 @@ pixel-persona-cms/
 ├── article.php
 └── index.php
 ```
+
+## PADAY.ID CMS v7.0
+- Visitor Analytics first-party dengan page views, halaman populer, dan tren 14 hari.
+- Life Timeline untuk pengalaman mengajar, pendidikan, perjalanan, dan pencapaian.
+- Skills Tree untuk keahlian berdasarkan kategori dan level visual.
+- Data timeline dan skills disimpan sebagai JSON pada tabel `settings`.
+- Analytics tidak menyimpan alamat IP, user-agent, atau URL referer lengkap.
+
+### Upgrade database v7
+Jalankan `database/migrate_v7.sql` satu kali pada database PADAY.ID melalui phpMyAdmin. Migrasi hanya menambahkan tabel `page_views`; tabel dan data lain tidak diubah.
+
+## PADAY.ID CMS v8.0
+- Contact form publik dengan validasi server-side, CSRF, honeypot, dan pembatasan pengiriman per sesi.
+- Contact Inbox admin untuk membaca, mengubah status, membalas via aplikasi email, dan menghapus pesan.
+- Theme Collection: Pixel Dark, Retro Arcade, Neon City, Mono Terminal, Sunset 8-Bit, serta Custom Colors.
+- Live preview warna tema pada halaman Theme Studio.
+- Kontak disimpan ke tabel `contact_messages`.
+
+### Upgrade database v8
+Jalankan `database/migrate_v8.sql` satu kali melalui phpMyAdmin pada database PADAY.ID. Migrasi hanya menambahkan tabel `contact_messages`.
+Setelah update, uji formulir kontak dan pastikan kebijakan privasi situs menjelaskan data nama, email, subjek, dan pesan yang disimpan.

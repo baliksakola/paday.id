@@ -2,7 +2,7 @@
 require __DIR__ . '/_layout.php';
 $fields=['hero_kicker'=>'Hero eyebrow','hero_title'=>'Hero heading','hero_cta_primary'=>'Primary button','hero_cta_secondary'=>'Secondary button','about_heading'=>'About heading','portal_heading'=>'Portal heading','projects_heading'=>'Projects heading','writing_heading'=>'Writing heading','music_heading'=>'Music heading','footer_note'=>'Footer tagline'];
 $defaults=['hero_kicker'=>'PERSONAL UNIVERSE / PLAYER 01','hero_title'=>'THINK. RIDE. CREATE.','hero_cta_primary'=>'KENALI SAYA','hero_cta_secondary'=>'JELAJAHI KARYA','about_heading'=>'Cerita di balik PADAY.','portal_heading'=>'Temukan saya di internet.','projects_heading'=>'Hal yang pernah saya bangun.','writing_heading'=>'Catatan, ide, dan pemikiran.','music_heading'=>'Soundtrack hari ini.','footer_note'=>'BUILT WITH PIXELS & PURPOSE.'];
-$sections=['about'=>'Tentang saya','portal'=>'Portal link','projects'=>'Projek','writing'=>'Tulisan','music'=>'Musik'];
+$sections=['about'=>'Tentang saya','portal'=>'Portal link','projects'=>'Projek','writing'=>'Tulisan','music'=>'Musik','timeline'=>'Life Timeline','skills'=>'Skills & Expertise'];
 $defaultOrder=array_keys($sections);$order=json_decode(setting('homepage_order',json_encode($defaultOrder)),true);
 if(!is_array($order))$order=$defaultOrder;
 $order=array_values(array_unique(array_filter($order,fn($v)=>is_string($v)&&isset($sections[$v]))));

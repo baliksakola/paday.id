@@ -1,3 +1,4 @@
-PADAY.ID CMS v6.0
+PADAY.ID CMS v8.0
 PHP Native + MySQL
-Visual Section Builder + Advanced Media Search + Music Playlist Link
+Contact Inbox + Theme Collection + Live Theme Preview
+Database migration: database/migrate_v8.sql
