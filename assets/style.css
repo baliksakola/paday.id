@@ -155,3 +155,32 @@ a.panel:hover,.portal:hover,.project:hover,.writing:hover{transform:translate(-3
 @media(max-width:800px){.admin-shell{grid-template-columns:minmax(0,1fr)}.sidebar{overflow:hidden}.sidebar nav{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.admin-main{padding:18px 14px}.admin-main pre,.admin-main code{white-space:pre-wrap;word-break:break-word}}
 .empty{grid-column:1/-1;margin:0;padding:26px 22px;border:2px dashed #46516a;background:#171b28;color:var(--muted,#a4a9b8);font:12px "Press Start 2P","DM Mono",monospace;line-height:2;text-align:center}
 .empty:before{content:"▒▒ ";color:var(--accent,#c7f36b)}.empty:after{content:" ▒▒";color:var(--secondary,#ff7b9c)}
+/* ===== v11: Kartu Pemain (beranda ringkas) ===== */
+.nav-tag{font:9px "Press Start 2P";color:var(--muted,#a4a9b8);letter-spacing:1px}
+.player-main{min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:space-between}
+.player{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center;padding:44px 0;flex:1}
+.player-scene{height:440px;max-width:none;order:0}
+.player-card{background:var(--panel,#1a1e2b);border:3px solid var(--accent,#c7f36b);box-shadow:8px 8px 0 #080a10,0 0 40px color-mix(in srgb,var(--accent,#c7f36b) 18%,transparent);padding:24px;position:relative}
+.player-card:before{content:"PLAYER CARD";position:absolute;top:-13px;left:18px;background:var(--accent,#c7f36b);color:#121710;font:9px "Press Start 2P";padding:6px 9px}
+.pc-head{display:flex;gap:18px;align-items:center;margin-top:6px}
+.pc-avatar{width:104px;height:104px;flex:0 0 104px;object-fit:cover;border:3px solid var(--secondary,#ff7b9c);font-size:30px}
+.pc-id{flex:1;min-width:0}.pc-id h1{margin:8px 0 4px;font-size:clamp(26px,4vw,40px);line-height:1.05;text-shadow:3px 3px 0 #080a10;overflow-wrap:anywhere}
+.pc-class{margin:0;color:var(--accent,#c7f36b);font-weight:600;font-size:14px;line-height:1.5}
+.pc-lv{text-align:center;border:2px solid var(--secondary,#ff7b9c);padding:8px 12px;background:#11131d}.pc-lv small{display:block;font:8px "Press Start 2P";color:var(--secondary,#ff7b9c)}.pc-lv b{font:22px "Press Start 2P";color:var(--ink,#f3f0e8)}
+.pc-bio{color:var(--muted,#a4a9b8);line-height:1.7;font-size:14.5px;margin:18px 0}.pc-bio a{color:var(--accent,#c7f36b);white-space:nowrap}
+.pc-stats{display:grid;gap:10px;margin-bottom:20px}.pc-stat{display:grid;grid-template-columns:112px 1fr 30px;gap:10px;align-items:center;font:10px "Press Start 2P"}.pc-stat span{color:var(--ink,#f3f0e8)}.pc-stat b{color:var(--accent,#c7f36b);text-align:right}
+.pc-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pc-btn{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:13px 12px;background:#11131d;color:var(--ink,#f3f0e8);border:2px solid #46516a;box-shadow:4px 4px 0 #080a10;cursor:pointer;text-align:left;font:inherit;transition:transform .12s,box-shadow .12s,border-color .12s}
+.pc-btn i{font-style:normal;color:var(--secondary,#ff7b9c);font-size:18px}.pc-btn b{font:10px "Press Start 2P";margin-top:4px}.pc-btn small{font:10px "DM Mono",monospace;color:var(--muted,#a4a9b8)}
+.pc-btn:hover,.pc-btn:focus-visible{transform:translate(-2px,-2px);border-color:var(--accent,#c7f36b);box-shadow:6px 6px 0 #080a10}.pc-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #080a10}
+.pc-now{margin-top:18px;display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px dashed #46516a}.pc-now div:nth-child(2){flex:1;min-width:0}.pc-now b{font-size:13px;display:block}.pc-now small{color:var(--muted,#a4a9b8);font-size:11px}.pc-now button{background:transparent;color:var(--secondary,#ff7b9c);border:2px solid var(--secondary,#ff7b9c);padding:8px 11px;cursor:pointer;font:12px "Press Start 2P"}
+.dlg{width:min(980px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:3px solid var(--accent,#c7f36b);background:var(--bg,#11131d);color:var(--ink,#f3f0e8);box-shadow:10px 10px 0 #080a10;overflow:hidden}
+.dlg[open]{display:flex;flex-direction:column;animation:dlg-in .18s steps(4)}.dlg::backdrop{background:rgba(5,6,12,.82);backdrop-filter:blur(3px)}
+@keyframes dlg-in{from{transform:translateY(14px) scale(.97);opacity:0}}
+.dlg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--accent,#c7f36b);color:#121710;font:10px/1.6 "Press Start 2P"}
+.dlg-close{background:#121710;color:var(--accent,#c7f36b);border:0;width:34px;height:34px;font:22px/1 "Space Grotesk",sans-serif;cursor:pointer;flex:0 0 34px}
+.dlg-body{padding:22px;overflow:auto;-webkit-overflow-scrolling:touch}.dlg-body h3{font-family:"Pixelify Sans",sans-serif}
+.dlg .reveal{opacity:1;transform:none}
+@media(max-width:860px){.player{grid-template-columns:1fr;gap:26px;padding:26px 0 34px}.player-scene{height:190px;order:2;display:none}.pc-menu{grid-template-columns:repeat(2,1fr)}.nav-tag{display:none}}
+@media(max-width:560px){.player-card{padding:18px 14px}.pc-head{gap:12px}.pc-avatar{width:76px;height:76px;flex-basis:76px;font-size:22px}.pc-lv{padding:6px 8px}.pc-stat{grid-template-columns:92px 1fr 26px;font-size:8px}.dlg-body{padding:14px}}
+.pc-lv small{margin-bottom:8px}.pc-lv b{display:block;line-height:1}.pc-stat span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

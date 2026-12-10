@@ -6,3 +6,7 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 const pageMain=document.querySelector('main[data-section-order]');
 if(pageMain){try{const order=JSON.parse(pageMain.dataset.sectionOrder||'[]');order.forEach(key=>{const section=pageMain.querySelector('[data-home-section="'+key+'"]');if(section)pageMain.appendChild(section);});}catch(error){/* Preserve server-rendered order. */}}
+
+/* Kartu Pemain: dialog menu */
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const d=document.getElementById(b.dataset.open);if(!d)return;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}));
+document.querySelectorAll('dialog.dlg').forEach(d=>{d.querySelector('.dlg-close')?.addEventListener('click',()=>d.close?.());d.addEventListener('click',e=>{if(e.target===d)d.close();});});
