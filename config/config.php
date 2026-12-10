@@ -13,7 +13,7 @@ return [
         'charset' => 'utf8mb4',
     ],
     'app' => [
-        'base_url' => '', // contoh: https://domainkamu.com ; kosongkan jika di root domain
+        'base_url' => 'paday.id', // contoh: https://domainkamu.com ; kosongkan jika di root domain
         'timezone' => 'Asia/Jakarta',
     ],
 ];
