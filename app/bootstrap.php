@@ -6,6 +6,11 @@ if (!is_file($configFile)) {
     exit('Konfigurasi belum tersedia. Salin config/config.example.php menjadi config/config.php.');
 }
 $config = require $configFile;
+// File rahasia di hosting (tidak ikut Git) menimpa nilai di atas, mis. password database.
+$localFile = dirname(__DIR__) . '/config/config.local.php';
+if (is_file($localFile) && is_array($local = require $localFile)) {
+    $config = array_replace_recursive($config, $local);
+}
 date_default_timezone_set($config['app']['timezone'] ?? 'Asia/Jakarta');
 if (session_status() !== PHP_SESSION_ACTIVE) {
     $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
