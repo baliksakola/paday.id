@@ -24,9 +24,10 @@ if(visible_section('timeline')&&$timelineItems)$menu[]=['timeline','◷','PERJAL
 if(visible_section('portal'))$menu[]=['portal','↗','PORTAL',count($links).' link'];
 if(visible_section('music'))$menu[]=['music','♫','MUSIK','now playing'];
 ?>
+<div class="float-icons" aria-hidden="true"><span>∑</span><span>π</span><span>♫</span><span>🚲</span><span>√</span><span>✳</span><span>÷</span><span>♪</span></div>
 <main class="player-main">
 <section class="player wrap">
- <div class="player-scene pixel-scene" aria-hidden="true"><div class="stars">✦　·　✧　·　✦</div><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="pixel-person"><i></i><b></b><span></span></div><div class="ground"></div><label>∑ MATH MODE</label><small>🚲 RIDE MODE</small></div>
+ <div class="player-scene pixel-scene" aria-hidden="true"><div class="stars">✦　·　✧　·　✦</div><div class="sun" data-depth="6"></div><div class="cloud c1" data-depth="10"></div><div class="cloud c2" data-depth="14"></div><div class="bird b1">︶v︶</div><div class="mountain m1"></div><div class="mountain m2"></div><div class="pixel-person"><i></i><b></b><span></span></div><div class="ground"></div><label>∑ MATH MODE</label><small>🚲 RIDE MODE</small></div>
  <article class="player-card">
   <div class="pc-head"><?php if($profile['photo']):?><img class="pc-avatar" src="<?=url($profile['photo'])?>" alt="Foto <?=e($profile['name'])?>"><?php else:?><?=pixel_avatar()?><?php endif?><div class="pc-id"><div class="eyebrow"><span class="status-dot"></span>PLAYER 01 · ONLINE</div><h1><?=e($profile['name'])?></h1><p class="pc-class"><?=e($profile['tagline'])?></p></div><div class="pc-lv"><small>LV</small><b><?=$lv?></b></div></div>
   <?php $hook=setting('profile_hook','');if($hook!==''):?><p class="pc-hook">“<?=e($hook)?>”</p><?php endif?><p class="pc-bio"><?=e(excerpt($profile['bio'],190))?> <a href="#" data-open="dlg-about">Selengkapnya →</a></p>

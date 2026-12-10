@@ -23,3 +23,9 @@ if(sb){sb.textContent=sfx?'🔊':'🔇';sb.addEventListener('click',()=>{sfx=!sf
 function blip(f){if(!sfx)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.setValueAtTime(f||440,ctx.currentTime);o.frequency.setValueAtTime((f||440)*1.5,ctx.currentTime+.05);g.gain.setValueAtTime(.04,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.13);}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('.pc-btn,.btn,.dlg-close,.read,#play'))blip(e.target.closest('.dlg-close')?300:440);});
 })();
+
+/* Parallax pada ilustrasi mengikuti pointer */
+(function(){const sc=document.querySelector('.player-scene');if(!sc||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const layers=sc.querySelectorAll('[data-depth]');
+function mv(x,y){const r=sc.getBoundingClientRect(),dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;layers.forEach(l=>{const d=+l.dataset.depth;l.style.translate=(-dx*d)+'px '+(-dy*d*.6)+'px';});}
+window.addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});})();
