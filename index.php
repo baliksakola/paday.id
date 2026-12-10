@@ -38,7 +38,6 @@ $stk=array_values(array_filter([['GOWES',setting('status_km','')],['LAGI BACA',s
   <div class="pz-stickers" aria-label="Status"><?php foreach(array_slice($stk,0,3) as $q=>$x):?><div class="stk s<?=$q+1?>"><b><?=e($x[0])?></b><span><?=e(mb_substr($x[1],0,26))?></span></div><?php endforeach?><?php if(!$stk):?><div class="stk s1"><b>∑</b><span>GURU MTK</span></div><div class="stk s2"><b>GOWES</b><span>tiap pagi</span></div><?php endif?></div>
   <?php if($profile['photo']):?><img class="pz-photo" src="<?=url($profile['photo'])?>" alt="Foto <?=e($profile['name'])?>"><?php endif?>
  </section>
- <div class="pz-strip"><div class="pz-run"><span>★ NOW PLAYING: <?=e(mb_strtoupper(setting('music_title','HIPHOP MODE: ON')))?> ★ MATH × BIKE × BEAT ★ PADAY.ID ★ THINK. RIDE. CREATE. </span><span>★ NOW PLAYING: <?=e(mb_strtoupper(setting('music_title','HIPHOP MODE: ON')))?> ★ MATH × BIKE × BEAT ★ PADAY.ID ★ THINK. RIDE. CREATE. </span></div></div>
 </main>
 
 <?php if(visible_section('projects')):?><?php endif?>
