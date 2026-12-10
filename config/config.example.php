@@ -7,9 +7,9 @@ declare(strict_types=1);
 return [
     'db' => [
         'host' => 'localhost',
-        'name' => 'nama_database',
-        'user' => 'username_database',
-        'pass' => 'password_database',
+        'name' => 'u657323524_paday',
+        'user' => 'u657323524_paday',
+        'pass' => 'B@l1k$4k0l4',
         'charset' => 'utf8mb4',
     ],
     'app' => [
