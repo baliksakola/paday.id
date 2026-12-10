@@ -25,7 +25,7 @@ REPLACE INTO settings(setting_key,setting_value) VALUES
 ('music_caption','Good beats • Good thoughts • Good day'),
 ('timeline_heading','Perjalanan saya.'),
 ('skills_heading','Skill & keahlian.'),
-('footer_note','Dibuat dengan kopi, piksel, dan sedikit rumus.'),
+('footer_note','Dibuat dengan kopi, beat, dan sedikit rumus.'),
 ('homepage_order','["about", "timeline", "skills", "portal", "projects", "writing", "music"]'),
 ('show_about','1'),
 ('show_portal','1'),
@@ -53,7 +53,7 @@ INSERT INTO projects(title,category,description,project_url,meta_description,sor
 ('Catatan Aktivitas','Android','Aplikasi untuk mengelola kegiatan, pekerjaan, dan catatan penting dalam satu tempat.','','Proyek dari PADAY.ID',3,'published'),
 ('SPMB SMK Budi Mandiri','Web App','Web penerimaan murid baru: pendaftaran, verifikasi berkas, dan pengumuman hasil.','','Proyek dari PADAY.ID',4,'published'),
 ('Bank Soal Matematika','Tools','Kumpulan soal latihan Matematika SMK per bab beserta pembahasan singkat.','','Proyek dari PADAY.ID',5,'published'),
-('Pixel Persona CMS','Web','CMS pribadi bergaya pixel art yang menjalankan situs ini.','https://paday.id','Proyek dari PADAY.ID',6,'published');
+('Pixel Persona CMS','Web','CMS pribadi yang menjalankan situs ini.','https://paday.id','Proyek dari PADAY.ID',6,'published');
 
 DELETE FROM posts WHERE slug IN ('kenapa-matematika-tidak-menakutkan','gowes-pagi-pikiran-jernih','hiphop-dan-logika','jadi-introvert-di-ruang-guru','buku-yang-saya-baca-tahun-ini','dari-nol-membuat-web-sendiri');
 INSERT INTO posts(title,slug,category,content,meta_title,meta_description,status,published_at) VALUES
