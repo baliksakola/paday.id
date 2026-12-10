@@ -46,10 +46,76 @@ function upload_image(string $field, ?string $old = null): ?string {
     if (!is_dir($dir)) mkdir($dir, 0755, true);
     $name = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
     if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) throw new RuntimeException('Tidak dapat menyimpan gambar.');
-    return 'uploads/' . $name;
+    $relative = 'uploads/' . $name;
+    try {
+        $stmt = db()->prepare('INSERT INTO media(filename, original_name, mime_type, file_size) VALUES(?,?,?,?)');
+        $stmt->execute([$relative, basename((string)$file['name']), $mime, (int)$file['size']]);
+    } catch (Throwable $e) { /* media table may not exist until migration */ }
+    return $relative;
 }
 function delete_local_image(?string $path): void {
     if (!$path || !str_starts_with($path, 'uploads/')) return;
     $full = dirname(__DIR__) . '/' . $path;
     if (is_file($full)) @unlink($full);
+}
+
+/**
+ * Render a deliberately small Markdown subset.
+ * Raw HTML is escaped; only tags generated here are emitted.
+ */
+function render_rich_text(string $source): string {
+    $source = str_replace(["\r\n", "\r"], "\n", trim($source));
+    if ($source === '') return '';
+    $lines = explode("\n", $source);
+    $out = [];
+    $paragraph = [];
+    $list = false;
+    $flushParagraph = static function() use (&$paragraph, &$out): void {
+        if ($paragraph) {
+            $out[] = '<p>' . implode('<br>', array_map('render_inline_text', $paragraph)) . '</p>';
+            $paragraph = [];
+        }
+    };
+    $closeList = static function() use (&$list, &$out): void {
+        if ($list) { $out[] = '</ul>'; $list = false; }
+    };
+    foreach ($lines as $line) {
+        $trim = trim($line);
+        if ($trim === '') { $flushParagraph(); $closeList(); continue; }
+        if (preg_match('/^(#{1,3})\s+(.+)$/', $trim, $m)) {
+            $flushParagraph(); $closeList();
+            $level = strlen($m[1]) + 1;
+            $out[] = '<h' . $level . '>' . render_inline_text($m[2]) . '</h' . $level . '>';
+            continue;
+        }
+        if (preg_match('/^[-*]\s+(.+)$/', $trim, $m)) {
+            $flushParagraph();
+            if (!$list) { $out[] = '<ul>'; $list = true; }
+            $out[] = '<li>' . render_inline_text($m[1]) . '</li>';
+            continue;
+        }
+        if (preg_match('/^>\s?(.*)$/', $trim, $m)) {
+            $flushParagraph(); $closeList();
+            $out[] = '<blockquote>' . render_inline_text($m[1]) . '</blockquote>';
+            continue;
+        }
+        if (preg_match('/^---+$/', $trim)) {
+            $flushParagraph(); $closeList(); $out[] = '<hr>'; continue;
+        }
+        $closeList();
+        $paragraph[] = $line;
+    }
+    $flushParagraph(); $closeList();
+    return implode("\n", $out);
+}
+function render_inline_text(string $text): string {
+    $safe = e($text);
+    // Markdown links only allow absolute HTTP(S) destinations.
+    $safe = preg_replace_callback('/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/', static function($m) {
+        return '<a href="' . $m[2] . '" target="_blank" rel="noopener noreferrer">' . $m[1] . '</a>';
+    }, $safe);
+    $safe = preg_replace('/`([^`]+)`/', '<code>$1</code>', $safe);
+    $safe = preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', $safe);
+    $safe = preg_replace('/(?<!\*)\*([^*]+)\*(?!\*)/', '<em>$1</em>', $safe);
+    return $safe;
 }

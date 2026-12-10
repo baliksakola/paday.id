@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS projects (
  description TEXT,
  project_url VARCHAR(500) DEFAULT '',
  image VARCHAR(255) DEFAULT NULL,
+ meta_title VARCHAR(180) DEFAULT NULL,
+ meta_description VARCHAR(255) DEFAULT NULL,
  sort_order INT DEFAULT 0,
  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -33,6 +35,8 @@ CREATE TABLE IF NOT EXISTS posts (
  category VARCHAR(100) DEFAULT 'Umum',
  content LONGTEXT NOT NULL,
  image VARCHAR(255) DEFAULT NULL,
+ meta_title VARCHAR(180) DEFAULT NULL,
+ meta_description VARCHAR(255) DEFAULT NULL,
  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
  published_at DATETIME DEFAULT NULL,
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -61,3 +65,13 @@ INSERT IGNORE INTO settings(setting_key,setting_value) VALUES
 
 -- Buat hash password admin menggunakan password_hash() PHP.
 -- Jalankan langkah 4 pada README untuk membuat akun admin pertama.
+
+CREATE TABLE IF NOT EXISTS media (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ filename VARCHAR(255) NOT NULL,
+ original_name VARCHAR(255) NOT NULL,
+ mime_type VARCHAR(100) NOT NULL,
+ file_size INT UNSIGNED NOT NULL DEFAULT 0,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY(filename)
+) ENGINE=InnoDB;
