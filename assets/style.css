@@ -153,3 +153,5 @@ a.panel:hover,.portal:hover,.project:hover,.writing:hover{transform:translate(-3
 .admin-shell>*{min-width:0}.admin-main{overflow-x:hidden}.admin-main .panel,.admin-main form{max-width:100%}.admin-main img{max-width:100%}.admin-main input,.admin-main select,.admin-main textarea{max-width:100%}
 .admin-head h1{font-size:24px}
 @media(max-width:800px){.admin-shell{grid-template-columns:minmax(0,1fr)}.sidebar{overflow:hidden}.sidebar nav{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.admin-main{padding:18px 14px}.admin-main pre,.admin-main code{white-space:pre-wrap;word-break:break-word}}
+.empty{grid-column:1/-1;margin:0;padding:26px 22px;border:2px dashed #46516a;background:#171b28;color:var(--muted,#a4a9b8);font:12px "Press Start 2P","DM Mono",monospace;line-height:2;text-align:center}
+.empty:before{content:"▒▒ ";color:var(--accent,#c7f36b)}.empty:after{content:" ▒▒";color:var(--secondary,#ff7b9c)}
