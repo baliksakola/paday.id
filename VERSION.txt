@@ -1,4 +1,4 @@
-PADAY.ID CMS v8.0
+PADAY.ID CMS v10.0
 PHP Native + MySQL
-Contact Inbox + Theme Collection + Live Theme Preview
-Database migration: database/migrate_v8.sql
+Hybrid Visual Studio: live preview, responsive viewport, page templates, undo/redo
+Database migration: none (uses v9 pages table)

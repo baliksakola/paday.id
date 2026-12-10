@@ -123,3 +123,24 @@ Jalankan `database/migrate_v7.sql` satu kali pada database PADAY.ID melalui phpM
 ### Upgrade database v8
 Jalankan `database/migrate_v8.sql` satu kali melalui phpMyAdmin pada database PADAY.ID. Migrasi hanya menambahkan tabel `contact_messages`.
 Setelah update, uji formulir kontak dan pastikan kebijakan privasi situs menjelaskan data nama, email, subjek, dan pesan yang disimpan.
+
+## PADAY.ID CMS v9.0
+- Block Page Builder untuk membuat halaman custom tanpa menulis PHP.
+- Jenis blok: heading, rich text (Markdown terbatas), image, button, callout, divider.
+- Setiap halaman mendukung draft/published, slug, SEO title dan description.
+- Halaman publik: `page.php?slug=nama-halaman`; halaman published juga muncul di navigasi homepage.
+- Sitemap dinamis menyertakan halaman custom yang published.
+
+### Upgrade database v9
+Jalankan `database/migrate_v9.sql` satu kali melalui phpMyAdmin. Migrasi hanya menambahkan tabel `pages`.
+
+## PADAY.ID CMS v10.0 — Hybrid Visual Studio
+- Live Preview lokal yang diperbarui saat konten diedit.
+- Preview viewport Desktop, Tablet, dan Mobile.
+- Template halaman: Personal Profile, Project Portfolio, Long-form Story, Landing Page.
+- Undo/Redo hingga 60 langkah; shortcut Ctrl/Cmd+Z dan Ctrl/Cmd+Shift+Z di luar input.
+- Tidak membutuhkan migrasi SQL tambahan; menggunakan tabel `pages` dari migrasi v9.
+- Preview berjalan di iframe sandbox dan meng-escape teks sebelum ditampilkan.
+
+### Upgrade v10
+Upload dan timpa file paket v10 ke `public_html`. Pertahankan `config/config.php`, `uploads/`, dan database. Jangan import ulang `schema.sql` atau `migrate_v9.sql`. Pastikan migrasi v9 sebelumnya sudah dijalankan.
