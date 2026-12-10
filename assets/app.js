@@ -16,7 +16,7 @@ document.querySelectorAll('dialog.dlg').forEach(d=>{d.querySelector('.dlg-close'
 const root=document.documentElement;
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 const tb=document.getElementById('themeToggle');
-function curTheme(){return root.getAttribute('data-theme')||'dark'}
+function curTheme(){return root.getAttribute('data-theme')||'light'}
 if(tb){tb.textContent=curTheme()==='light'?'☾':'☀';tb.addEventListener('click',()=>{const n=curTheme()==='light'?'dark':'light';root.setAttribute('data-theme',n);lsSet('theme',n);tb.textContent=n==='light'?'☾':'☀';blip(n==='light'?660:330);});}
 let sfx=lsGet('sfx')!=='off',ctx=null;const sb=document.getElementById('sfxToggle');
 if(sb){sb.textContent=sfx?'🔊':'🔇';sb.addEventListener('click',()=>{sfx=!sfx;lsSet('sfx',sfx?'on':'off');sb.textContent=sfx?'🔊':'🔇';blip(520);});}

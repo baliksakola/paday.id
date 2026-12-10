@@ -128,7 +128,7 @@ function render_inline_text(string $text): string {
 
 function theme_head(): string {
     $v = fn(string $k, string $d) => e(setting($k, $d));
-    return '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">'
+    return '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">'
         . '<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>'
         . '<style>:root{--bg:' . $v('theme_bg', '#11131d') . ';--panel:' . $v('theme_panel', '#1a1e2b') . ';--ink:' . $v('theme_text', '#f3f0e8') . ';--muted:' . $v('theme_muted', '#a4a9b8') . ';--accent:' . $v('theme_accent', '#c7f36b') . ';--secondary:' . $v('theme_secondary', '#ff7b9c') . ';--blue:' . $v('theme_blue', '#7bdcff') . '}</style>';
 }
