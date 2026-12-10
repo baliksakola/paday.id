@@ -1,0 +1,6 @@
+<?php
+require __DIR__ . '/_layout.php';
+$counts=[];
+foreach(['projects','posts','portal_links'] as $table) $counts[$table]=(int)db()->query("SELECT COUNT(*) FROM `$table`")->fetchColumn();
+admin_header('Dashboard');
+?><div class="stats"><div class="panel stat"><strong><?=$counts['projects']?></strong><span>TOTAL PROJEK</span></div><div class="panel stat"><strong><?=$counts['posts']?></strong><span>TOTAL TULISAN</span></div><div class="panel stat"><strong><?=$counts['portal_links']?></strong><span>PORTAL LINK</span></div></div><div class="panel"><h2>Selamat datang di CMS Pixel Persona!</h2><p class="muted">Kelola identitas, projek, artikel, dan tautan website dari satu tempat. Perubahan yang disimpan akan tampil di website publik.</p><div class="actions-inline"><a class="admin-btn" href="<?=url('admin/profile.php')?>">EDIT PROFIL</a><a class="admin-btn" href="<?=url('admin/projects.php')?>">KELOLA PROJEK</a><a class="admin-btn" href="<?=url('admin/posts.php')?>">TULIS ARTIKEL</a></div></div><?php admin_footer();

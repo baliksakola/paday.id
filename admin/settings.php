@@ -1,0 +1,5 @@
+<?php
+require __DIR__ . '/_layout.php';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$keys=['site_title','music_title','music_caption'];$s=db()->prepare('INSERT INTO settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');foreach($keys as $k)$s->execute([$k,trim($_POST[$k]??'')]);flash('Pengaturan tersimpan.');redirect('admin/settings.php');}
+admin_header('Pengaturan Website');
+?><form class="panel" method="post"><?=csrf_field()?><div class="field"><label>JUDUL WEBSITE</label><input name="site_title" value="<?=e(setting('site_title','Pixel Persona'))?>"></div><div class="field"><label>JUDUL PANEL MUSIK</label><input name="music_title" value="<?=e(setting('music_title','HIPHOP MODE: ON'))?>"></div><div class="field"><label>DESKRIPSI PANEL MUSIK</label><input name="music_caption" value="<?=e(setting('music_caption','Good beats • Good thoughts • Good day'))?>"></div><button class="admin-btn">SIMPAN PENGATURAN</button></form><?php admin_footer();

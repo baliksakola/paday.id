@@ -1,60 +1,9 @@
 Options -Indexes
-<FilesMatch "\.(sql|md)$">
+<FilesMatch "^(config\.php|\.env|composer\.(json|lock))$">
   Require all denied
 </FilesMatch>
-
-<IfModule mod_brotli.c>
-  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
-</IfModule>
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
-</IfModule>
-<IfModule mod_expires.c>
-ExpiresActive On
-ExpiresByType image/jpeg "access plus 30 days"
-ExpiresByType image/png "access plus 30 days"
-ExpiresByType image/webp "access plus 30 days"
-ExpiresByType image/avif "access plus 30 days"
-ExpiresByType image/gif "access plus 30 days"
-ExpiresByType image/svg+xml "access plus 30 days"
-ExpiresByType image/x-icon "access plus 30 days"
-ExpiresByType font/woff2 "access plus 1 year"
-ExpiresByType text/css "access plus 1 year"
-ExpiresByType application/javascript "access plus 1 year"
-ExpiresByType text/javascript "access plus 1 year"
-</IfModule>
-
-
 <IfModule mod_headers.c>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  # Filemtime query versions are used for CSS/JS; keep immutable only for versioned assets.
-  <FilesMatch "\.(?:css|js|woff2)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
-  # Uploaded/replaceable images must not receive immutable caching.
-  <FilesMatch "\.(?:svg|png|jpe?g|webp|avif|gif|ico)$">
-    Header set Cache-Control "public, max-age=2592000"
-  </FilesMatch>
-</IfModule>
-
-# Deny dotfiles and common backup/config artifacts.
-<FilesMatch "(?i)(^\.|\.(?:env|ini|log|sql|bak|backup|old|orig|save|swp|dist|md))$">
-  Require all denied
-</FilesMatch>
-
-ErrorDocument 404 /404.php
-
-DirectoryIndex index.php
-
-<IfModule mod_rewrite.c>
-RewriteEngine On
-# Canonical homepage URL: never expose /index.php in the browser address bar.
-RewriteCond %{THE_REQUEST} \s/+index\.php(?:\?\S*)?\s [NC]
-RewriteRule ^index\.php$ / [R=301,L]
-RewriteRule ^sitemap\.xml$ sitemap.php [L]
-# Halaman toko lama diarahkan ke beranda (sementara).
-RewriteRule ^(katalog|kategori|produk|layanan|pesan|bayar|status|nota|unduh|kupon|klik|faq|testimoni|halaman|midtrans)\.php$ / [R=302,L,QSD]
+ Header always set X-Content-Type-Options "nosniff"
+ Header always set X-Frame-Options "SAMEORIGIN"
+ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>

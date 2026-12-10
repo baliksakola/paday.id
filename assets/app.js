@@ -1,0 +1,1 @@
+const play=document.getElementById('play');let active=true;if(play){play.addEventListener('click',()=>{active=!active;document.getElementById('eq').style.opacity=active?'1':'.3';play.textContent=active?'Ⅱ PAUSE VISUALIZER':'▶ PLAY VISUALIZER';});}
