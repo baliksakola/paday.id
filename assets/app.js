@@ -10,3 +10,16 @@ if(pageMain){try{const order=JSON.parse(pageMain.dataset.sectionOrder||'[]');ord
 /* Kartu Pemain: dialog menu */
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const d=document.getElementById(b.dataset.open);if(!d)return;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}));
 document.querySelectorAll('dialog.dlg').forEach(d=>{d.querySelector('.dlg-close')?.addEventListener('click',()=>d.close?.());d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+
+/* Tema terang/gelap + suara klik 8-bit */
+(function(){
+const root=document.documentElement;
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const tb=document.getElementById('themeToggle');
+function curTheme(){return root.getAttribute('data-theme')||'dark'}
+if(tb){tb.textContent=curTheme()==='light'?'☾':'☀';tb.addEventListener('click',()=>{const n=curTheme()==='light'?'dark':'light';root.setAttribute('data-theme',n);lsSet('theme',n);tb.textContent=n==='light'?'☾':'☀';blip(n==='light'?660:330);});}
+let sfx=lsGet('sfx')!=='off',ctx=null;const sb=document.getElementById('sfxToggle');
+if(sb){sb.textContent=sfx?'🔊':'🔇';sb.addEventListener('click',()=>{sfx=!sfx;lsSet('sfx',sfx?'on':'off');sb.textContent=sfx?'🔊':'🔇';blip(520);});}
+function blip(f){if(!sfx)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.setValueAtTime(f||440,ctx.currentTime);o.frequency.setValueAtTime((f||440)*1.5,ctx.currentTime+.05);g.gain.setValueAtTime(.04,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.13);}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('.pc-btn,.btn,.dlg-close,.read,#play'))blip(e.target.closest('.dlg-close')?300:440);});
+})();

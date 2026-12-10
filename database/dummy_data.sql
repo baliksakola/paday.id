@@ -3,6 +3,10 @@
 SET NAMES utf8mb4;
 
 REPLACE INTO settings(setting_key,setting_value) VALUES
+('profile_hook','Guru MTK yang gowes, dengerin hiphop, dan bikin web.'),
+('status_now','Ngoreksi ujian sambil dengerin beat'),
+('status_km','42 km'),
+('status_book','Atomic Habits'),
 ('site_title','PADAY.ID — Think. Ride. Create.'),
 ('site_description','Dunia pribadi seorang guru Matematika: mengajar, bersepeda, mendengar hiphop, membaca, dan membuat hal-hal kecil dari piksel.'),
 ('profile_name','Dani Yayang'),
@@ -42,48 +46,48 @@ INSERT INTO portal_links(title,url,description,icon,sort_order,is_active) VALUES
 ('Spotify','https://open.spotify.com/','Playlist hiphop favorit','♫',5,1),
 ('Email','mailto:halo@paday.id','Ajak saya ngobrol','✉',6,1);
 
-DELETE FROM projects WHERE meta_description='dummy';
+DELETE FROM projects WHERE title IN ('Portal Ujian PaDay','FinTrack','Catatan Aktivitas','SPMB SMK Budi Mandiri','Bank Soal Matematika','Pixel Persona CMS');
 INSERT INTO projects(title,category,description,project_url,meta_description,sort_order,status) VALUES
-('Portal Ujian PaDay','Web App','Sistem ujian online untuk siswa SMK: soal acak, timer, dan rekap nilai otomatis. Dibuat dengan PHP native dan MySQL.','https://ujian.paday.id','dummy',1,'published'),
-('FinTrack','Android','Aplikasi pencatat keuangan pribadi yang berjalan offline. Flutter, Drift, dan Riverpod.','','dummy',2,'published'),
-('Catatan Aktivitas','Android','Aplikasi untuk mengelola kegiatan, pekerjaan, dan catatan penting dalam satu tempat.','','dummy',3,'published'),
-('SPMB SMK Budi Mandiri','Web App','Web penerimaan murid baru: pendaftaran, verifikasi berkas, dan pengumuman hasil.','','dummy',4,'published'),
-('Bank Soal Matematika','Tools','Kumpulan soal latihan Matematika SMK per bab beserta pembahasan singkat.','','dummy',5,'published'),
-('Pixel Persona CMS','Web','CMS pribadi bergaya pixel art yang menjalankan situs ini.','https://paday.id','dummy',6,'published');
+('Portal Ujian PaDay','Web App','Sistem ujian online untuk siswa SMK: soal acak, timer, dan rekap nilai otomatis. Dibuat dengan PHP native dan MySQL.','https://ujian.paday.id','Proyek dari PADAY.ID',1,'published'),
+('FinTrack','Android','Aplikasi pencatat keuangan pribadi yang berjalan offline. Flutter, Drift, dan Riverpod.','','Proyek dari PADAY.ID',2,'published'),
+('Catatan Aktivitas','Android','Aplikasi untuk mengelola kegiatan, pekerjaan, dan catatan penting dalam satu tempat.','','Proyek dari PADAY.ID',3,'published'),
+('SPMB SMK Budi Mandiri','Web App','Web penerimaan murid baru: pendaftaran, verifikasi berkas, dan pengumuman hasil.','','Proyek dari PADAY.ID',4,'published'),
+('Bank Soal Matematika','Tools','Kumpulan soal latihan Matematika SMK per bab beserta pembahasan singkat.','','Proyek dari PADAY.ID',5,'published'),
+('Pixel Persona CMS','Web','CMS pribadi bergaya pixel art yang menjalankan situs ini.','https://paday.id','Proyek dari PADAY.ID',6,'published');
 
-DELETE FROM posts WHERE meta_description='dummy';
+DELETE FROM posts WHERE slug IN ('kenapa-matematika-tidak-menakutkan','gowes-pagi-pikiran-jernih','hiphop-dan-logika','jadi-introvert-di-ruang-guru','buku-yang-saya-baca-tahun-ini','dari-nol-membuat-web-sendiri');
 INSERT INTO posts(title,slug,category,content,meta_title,meta_description,status,published_at) VALUES
 ('Kenapa Matematika Tidak Menakutkan','kenapa-matematika-tidak-menakutkan','Mengajar','Setiap awal semester saya mulai dengan satu pertanyaan sederhana: apa yang paling kamu takutkan dari Matematika? Jawabannya hampir selalu sama, yaitu takut salah.
 
 Saya belajar bahwa kesalahan adalah bahan utama pelajaran. Maka di kelas, jawaban salah saya rayakan sebagai petunjuk: di bagian mana cara berpikirnya perlu dirapikan.
 
-Pelan-pelan, rasa takut itu berubah jadi rasa penasaran. Dan rasa penasaran adalah awal dari hampir semua hal yang bagus.','Kenapa Matematika Tidak Menakutkan — PADAY.ID','dummy','published','2026-12-06 08:30:00'),
+Pelan-pelan, rasa takut itu berubah jadi rasa penasaran. Dan rasa penasaran adalah awal dari hampir semua hal yang bagus.','Kenapa Matematika Tidak Menakutkan','Catatan dari PADAY.ID','published','2026-12-06 08:30:00'),
 ('Gowes Pagi dan Pikiran yang Lebih Jernih','gowes-pagi-pikiran-jernih','Sepeda','Saya bukan pesepeda cepat. Saya pesepeda yang suka berhenti, melihat sawah, dan minum kopi di warung pinggir jalan.
 
 Anehnya, banyak ide terbaik datang saat kayuhan sudah menemukan ritme. Otak berhenti memaksa dan mulai mengalir.
 
-Kalau Bapak/Ibu sedang buntu, coba keluar sebentar. Sepeda tidak wajib, jalan kaki pun cukup.','Gowes Pagi dan Pikiran yang Lebih Jernih — PADAY.ID','dummy','published','2026-11-27 08:30:00'),
+Kalau Bapak/Ibu sedang buntu, coba keluar sebentar. Sepeda tidak wajib, jalan kaki pun cukup.','Gowes Pagi dan Pikiran yang Lebih Jernih','Catatan dari PADAY.ID','published','2026-11-27 08:30:00'),
 ('Hiphop dan Logika: Dua Bahasa yang Mirip','hiphop-dan-logika','Musik','Sebuah bar hiphop punya hitungan, pola suku kata, dan aturan tak tertulis tentang rima. Itu struktur, dan struktur adalah rumah matematika.
 
 Saya sering menulis sambil mendengar beat yang tenang. Kata-kata jadi lebih mudah tersusun.
 
-Dua bahasa yang tampak berbeda, tapi sama-sama soal pola dan keberanian untuk mengekspresikannya.','Hiphop dan Logika: Dua Bahasa yang Mirip — PADAY.ID','dummy','published','2026-11-18 08:30:00'),
+Dua bahasa yang tampak berbeda, tapi sama-sama soal pola dan keberanian untuk mengekspresikannya.','Hiphop dan Logika: Dua Bahasa yang Mirip','Catatan dari PADAY.ID','published','2026-11-18 08:30:00'),
 ('Jadi Introvert di Ruang Guru','jadi-introvert-di-ruang-guru','Refleksi','Berdiri di depan puluhan murid setiap hari itu menguras energi bagi introvert. Rahasianya sederhana: jeda.
 
 Saya menyisakan waktu sendiri setelah jam pelajaran, membaca beberapa halaman, atau bersepeda sebentar. Setelah itu saya siap lagi.
 
-Introvert bukan kekurangan. Ia hanya cara lain untuk hadir sepenuhnya.','Jadi Introvert di Ruang Guru — PADAY.ID','dummy','published','2026-11-09 08:30:00'),
+Introvert bukan kekurangan. Ia hanya cara lain untuk hadir sepenuhnya.','Jadi Introvert di Ruang Guru','Catatan dari PADAY.ID','published','2026-11-09 08:30:00'),
 ('Buku yang Saya Baca Tahun Ini','buku-yang-saya-baca-tahun-ini','Buku','Saya membaca pelan, kadang satu bab seminggu. Tidak apa-apa. Buku bukan lomba.
 
 Tahun ini bacaan saya campur: sedikit sains populer, sedikit filsafat ringan, dan beberapa novel untuk melepas penat.
 
-Yang paling membekas bukan isinya, melainkan kebiasaan: membaca tiap malam sebelum tidur.','Buku yang Saya Baca Tahun Ini — PADAY.ID','dummy','published','2026-10-31 08:30:00'),
+Yang paling membekas bukan isinya, melainkan kebiasaan: membaca tiap malam sebelum tidur.','Buku yang Saya Baca Tahun Ini','Catatan dari PADAY.ID','published','2026-10-31 08:30:00'),
 ('Dari Nol Membuat Web Sendiri','dari-nol-membuat-web-sendiri','Teknologi','Awalnya hanya ingin membuat daftar nilai yang rapi. Lalu berlanjut ke portal ujian, lalu ke web pribadi ini.
 
 Setiap error mengajarkan sesuatu, sama seperti soal yang salah dijawab. Saya jadi lebih sabar, juga pada murid.
 
-Kalau Bapak/Ibu ingin mulai, mulailah dari masalah kecil yang benar-benar mengganggu Anda.','Dari Nol Membuat Web Sendiri — PADAY.ID','dummy','published','2026-10-22 08:30:00')
-ON DUPLICATE KEY UPDATE title=VALUES(title),content=VALUES(content),meta_description='dummy',status='published';
+Kalau Bapak/Ibu ingin mulai, mulailah dari masalah kecil yang benar-benar mengganggu Anda.','Dari Nol Membuat Web Sendiri','Catatan dari PADAY.ID','published','2026-10-22 08:30:00')
+ON DUPLICATE KEY UPDATE title=VALUES(title),content=VALUES(content),meta_description=VALUES(meta_description),status='published';
 
 DELETE FROM contact_messages WHERE sender_email LIKE '%@contoh.test';
 INSERT INTO contact_messages(sender_name,sender_email,subject,message,status,created_at) VALUES
