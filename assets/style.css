@@ -117,3 +117,39 @@
 .page-save-row .muted{font-size:12px}.builder-toolbar{margin-top:10px}
 @media(max-width:1050px){.builder-layout{grid-template-columns:1fr}.builder-preview-panel{position:static}.preview-stage{height:560px}}
 @media(max-width:650px){.studio-toolbar{align-items:flex-start;flex-direction:column}.studio-actions{width:100%}.studio-actions select{flex:1;min-width:130px}.preview-head{align-items:flex-start;flex-direction:column}.preview-stage{height:520px}.page-save-row{align-items:flex-start;flex-direction:column}.page-save-row .admin-btn{width:100%}}
+
+/* ===== v10 visual upgrade: fonts, depth, motion ===== */
+@font-face{font-family:"Pixelify Sans";src:url(pixel/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Press Start 2P";src:url(pixel/press-start-2p.woff2) format("woff2");font-display:swap}
+body{background-image:radial-gradient(ellipse at 15% -10%,color-mix(in srgb,var(--accent,#c7f36b) 14%,transparent),transparent 45%),radial-gradient(ellipse at 100% 20%,color-mix(in srgb,var(--secondary,#ff7b9c) 14%,transparent),transparent 40%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:auto,auto,24px 24px,24px 24px;background-attachment:fixed,fixed,scroll,scroll}
+.hero h1,.section-title h2,.article h1,.admin-head h1{font-family:"Pixelify Sans","Space Grotesk",sans-serif;font-weight:700;letter-spacing:-1px}
+.hero h1{text-shadow:4px 4px 0 #080a10}
+.hero h1 em{text-shadow:4px 4px 0 #465b2b,0 0 28px color-mix(in srgb,var(--accent,#c7f36b) 45%,transparent)}
+.btn,.admin-btn{transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px #657c36}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px #657c36}
+.panel{transition:transform .18s,border-color .18s,box-shadow .18s;position:relative}
+a.panel:hover,.portal:hover,.project:hover,.writing:hover{transform:translate(-3px,-3px);border-color:var(--accent,#c7f36b);box-shadow:9px 9px #080a10}
+.panel:before{content:"";position:absolute;left:-1px;top:-1px;width:10px;height:10px;border-top:3px solid var(--accent,#c7f36b);border-left:3px solid var(--accent,#c7f36b)}
+.section-title small:before{content:"▶ ";color:var(--accent,#c7f36b)}
+.section-title h2{text-shadow:3px 3px 0 #080a10}
+/* hero scene: moon-lit city, rider, twinkling stars */
+.pixel-scene{background:linear-gradient(#141a34 0,#2b2a5a 45%,#6a3a6b 72%,#263d38 72%);border-color:#8792ad;animation:scene-float 5s ease-in-out infinite}
+.sun{background:#ffd98a;box-shadow:0 0 0 8px #ffd98a22,0 0 40px #ffd98a55;border-radius:0;clip-path:polygon(30% 0,70% 0,70% 10%,90% 10%,90% 30%,100% 30%,100% 70%,90% 70%,90% 90%,70% 90%,70% 100%,30% 100%,30% 90%,10% 90%,10% 70%,0 70%,0 30%,10% 30%,10% 10%,30% 10%)}
+.stars{animation:twinkle 2.4s steps(2) infinite}
+.ground:before{content:"";position:absolute;left:0;right:0;top:-62px;height:55px;background:
+ linear-gradient(#1b2142,#1b2142) 6% 100%/26px 30px no-repeat,linear-gradient(#232a52,#232a52) 18% 100%/34px 48px no-repeat,
+ linear-gradient(#1b2142,#1b2142) 34% 100%/24px 24px no-repeat,linear-gradient(#232a52,#232a52) 70% 100%/30px 42px no-repeat,
+ linear-gradient(#1b2142,#1b2142) 84% 100%/36px 54px no-repeat,
+ radial-gradient(circle,#ffd98a 1.5px,transparent 2px) 0 0/12px 12px;opacity:.9;-webkit-mask:linear-gradient(#000,#000);}
+.ground:after{content:"🚲";position:absolute;bottom:14px;font-size:30px;left:-40px;animation:ride 9s linear infinite;filter:drop-shadow(3px 3px 0 #080a10)}
+.pixel-person{animation:bob 1.4s steps(2) infinite}
+@keyframes scene-float{50%{transform:translateY(-6px)}}@keyframes twinkle{50%{opacity:.3}}@keyframes bob{50%{transform:translateY(-4px)}}@keyframes ride{to{left:110%}}
+.top{border-bottom:2px solid #394157}.brand{text-shadow:2px 2px 0 #080a10}
+.footer{border-top:1px solid #394157;background:#0d0f18}
+::selection{background:var(--secondary,#ff7b9c);color:#11131d}
+:focus-visible{outline:3px solid var(--blue,#7bdcff);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.pixel-scene,.stars,.pixel-person,.ground:after{animation:none}}
+/* admin: no horizontal overflow on phones */
+.admin-shell>*{min-width:0}.admin-main{overflow-x:hidden}.admin-main .panel,.admin-main form{max-width:100%}.admin-main img{max-width:100%}.admin-main input,.admin-main select,.admin-main textarea{max-width:100%}
+.admin-head h1{font-size:24px}
+@media(max-width:800px){.admin-shell{grid-template-columns:minmax(0,1fr)}.sidebar{overflow:hidden}.sidebar nav{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.admin-main{padding:18px 14px}.admin-main pre,.admin-main code{white-space:pre-wrap;word-break:break-word}}
