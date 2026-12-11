@@ -144,7 +144,7 @@ function pixel_avatar(): string {
 }
 
 function site_footer(): string {
-    $links = [['Home', 'index.php'], ['Kamar 3D', 'kamar.php'], ['Tentang', 'hub.php?s=tentang'], ['Karya', 'hub.php?s=karya'], ['Tulisan', 'hub.php?s=tulisan'], ['Perjalanan', 'hub.php?s=perjalanan'], ['Portal', 'hub.php?s=portal'], ['Musik', 'hub.php?s=musik'], ['Kontak', 'contact.php']];
+    $links = [['Home', 'index.php'], ['Tentang', 'hub.php?s=tentang'], ['Karya', 'hub.php?s=karya'], ['Tulisan', 'hub.php?s=tulisan'], ['Perjalanan', 'hub.php?s=perjalanan'], ['Portal', 'hub.php?s=portal'], ['Musik', 'hub.php?s=musik'], ['Kontak', 'contact.php']];
     $nav = '';
     foreach ($links as $l) $nav .= '<a href="' . e(url($l[1])) . '">' . e($l[0]) . '</a>';
     return '<footer class="pz-foot"><div class="wrap">'
