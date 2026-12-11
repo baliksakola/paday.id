@@ -25,3 +25,16 @@ body>canvas{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:bloc
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}/* titik disembunyikan; hanya label saat disorot/dipilih */
 .pin{pointer-events:none}.pin i{display:none}
 .pin span{bottom:6px}
+
+/* menu baru: tombol kecil + lembar pilihan */
+.room-menu{position:fixed;z-index:6;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);color:#fff;padding:13px 22px;font:700 12px 'DM Mono',monospace;letter-spacing:2px;cursor:pointer;box-shadow:0 10px 30px #070d1c88;transition:background .2s}
+.room-menu i{width:16px;height:10px;border-top:2px solid #fff;border-bottom:2px solid #fff;position:relative;display:block}.room-menu i:after{content:"";position:absolute;left:0;right:0;top:2px;border-top:2px solid #fff}
+.room-menu:hover,.room-menu.open{background:var(--orange);color:#10243a}.room-menu:hover i,.room-menu.open i,.room-menu:hover i:after,.room-menu.open i:after{border-color:#10243a}
+.room-nav{left:50%;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 62px);width:min(440px,calc(100vw - 28px));max-width:none;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px;overflow:visible;border-radius:20px;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+.room-nav.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.room-nav button{text-align:left;padding:15px 16px;font:600 15px 'Space Grotesk',sans-serif;background:#ffffff0d;border:1px solid #ffffff14;border-radius:13px}
+.room-nav button:last-child:nth-child(odd){grid-column:1/-1}
+.room-nav button:hover,.room-nav button:focus-visible{background:var(--orange);color:#10243a;transform:none}
+.room-nav button.on{background:var(--teal);color:#10243a}
+.room-intro{bottom:36px}
+@media(max-width:700px){.room-nav{width:calc(100vw - 24px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 60px);padding:10px;border-radius:18px}.room-menu{bottom:max(14px,env(safe-area-inset-bottom));padding:12px 20px}.room-card{bottom:84px}}

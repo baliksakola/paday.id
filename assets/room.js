@@ -10,7 +10,7 @@ cam.position.copy(CAMERA_POSITION);cam.lookAt(CAMERA_TARGET);
 scene.add(new T.HemisphereLight(0xdfe4ff,0x4a3528,.75));
 const sun=new T.DirectionalLight(0xffd9a8,.7);sun.position.set(8,12,9);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10});scene.add(sun);
-const lamp=new T.PointLight(0xffb45c,.8,9);lamp.position.set(-3.8,3,-.5);scene.add(lamp);
+const lamp=new T.PointLight(0xffb45c,.8,9);lamp.position.set(-3.9,2.3,3.7);scene.add(lamp);
 const ambientGlow=new T.PointLight(0x8fc9ff,.22,12);ambientGlow.position.set(3,4,1);scene.add(ambientGlow);
 
 const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.8});
@@ -27,8 +27,9 @@ const floorM=box(10,.4,10,0xffffff,0,-.2,0);floorM.material.map=floorTex;
 box(10.3,.28,.12,0xf1ece2,-.15,.14,-4.94);box(.12,.28,10,0xf1ece2,-4.94,.14,0);
 const sh=document.createElement('canvas');sh.width=sh.height=256;{const x=sh.getContext('2d'),g=x.createRadialGradient(128,128,20,128,128,128);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256)}
 const shadow=new T.Mesh(new T.PlaneGeometry(17,17),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.set(.3,-.42,.3);scene.add(shadow);
-// lampu gantung
-cyl(.02,.02,1.4,0x2a2f45,.5,5.4,.4);const shade=cyl(.2,.55,.45,0xffc857,.5,4.55,.4);shade.material.emissive.set(0x8a5a10);
+// lampu berdiri (di sudut dekat meja kontak)
+cyl(.4,.45,.1,0x2a2f45,-4.3,.05,4.1);cyl(.05,.05,1.9,0x2a2f45,-4.3,1,4.1);
+const shade=cyl(.28,.42,.6,0xffc857,-4.3,2.2,4.1);shade.material.emissive.set(0x8a5a10);
 box(.3,6,10,0x46528a,-5.15,2.8,0);box(10.3,6,.3,0x394374,-.15,2.8,-5.15);
 box(.1,2.6,3.4,0xeef0fa,-4.97,3.4,0);box(.12,2.3,3.1,0xf7a072,-4.95,3.4,0);box(.14,2.3,.1,0xeef0fa,-4.94,3.4,0);
 
@@ -129,8 +130,12 @@ function pick(id){const c=CFG[id];if(!c)return;sel=id;card.hidden=false;card.tex
 const make=(t,v)=>{const n=document.createElement(t);n.textContent=v;card.append(n);return n};
 const x=make('button','×');x.className='x';x.setAttribute('aria-label','Tutup');x.onclick=()=>{sel=null;card.hidden=true;[...nav.children].forEach(n=>n.classList.remove('on'));for(const k in pinEl)pinEl[k].classList.remove('on')};make('b',items[id].name);make('p',c.text);make('a','Buka →').href=c.url;hint();for(const k in pinEl)pinEl[k].classList.toggle('on',k===id);
 [...nav.children].forEach(n=>n.classList.toggle('on',n.dataset.id===id))}
-for(const id in items){if(!CFG[id])continue;const n=document.createElement('button');n.textContent=items[id].name;n.dataset.id=id;n.onclick=()=>pick(id);nav.append(n);
+for(const id in items){if(!CFG[id])continue;const n=document.createElement('button');n.textContent=items[id].name;n.dataset.id=id;n.onclick=()=>{pick(id);menu(false)};nav.append(n);
 if(PINS[id]){const b=document.createElement('button');b.className='pin';b.innerHTML='<i></i><span></span>';b.lastChild.textContent=items[id].name;b.onclick=()=>pick(id);b.onmouseenter=()=>hov(id);b.onmouseleave=()=>hov(null);pinBox.append(b);pinEl[id]=b}}
+const mb=document.getElementById('menuBtn');
+function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o?'true':'false');mb.classList.toggle('open',o)}
+mb.onclick=()=>menu(!nav.classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 let hovId=null;
 function glow(id,on){const g=items[id]?.g;if(!g)return;g.traverse(o=>{const m=o.material;if(m&&m.emissive){if(m.userData.e0===undefined)m.userData.e0=m.emissive.getHex();m.emissive.setHex(on?0x3a2a12:m.userData.e0)}})}
 function hov(id){if(id===hovId)return;if(hovId)glow(hovId,false);hovId=id;if(id)glow(id,true);for(const k in pinEl)pinEl[k].classList.toggle('hov',k===id);R.domElement.style.cursor=id?'pointer':''}
