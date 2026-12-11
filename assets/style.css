@@ -268,7 +268,7 @@ body.visualizer-paused .eqb rect{animation-play-state:paused}
 .gnd{fill:#1d2b2a}.gnd2{fill:#2c4a3a}.road{fill:#171a2a}.dash{fill:#ffd98a}
 .glow{animation:glowp 3s ease-in-out infinite}@keyframes glowp{50%{opacity:.3}}
 .w-cloud{animation:wcloud 70s linear infinite}.w-cloud.c2{animation-duration:110s;animation-delay:-40s}@keyframes wcloud{from{transform:translateX(-30px)}to{transform:translateX(340px)}}
-.rider{animation:ride2 16s linear infinite}@keyframes ride2{from{transform:translateX(-30px)}to{transform:translateX(340px)}}
+
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .5s steps(4) infinite}@keyframes spin{to{transform:rotate(90deg)}}
 .me{animation:bob 1.6s steps(2) infinite}
 .hot{cursor:pointer;outline:none}.hot>*:not(.tag){transition:filter .12s}.hot:hover>*:not(.tag),.hot:focus-visible>*:not(.tag){filter:brightness(1.35) drop-shadow(0 0 1.5px var(--accent,#c7f36b))}
@@ -291,7 +291,7 @@ html[data-old] .gnd{fill:#6aa84a}html[data-old] .gnd2{fill:#8fd163}html[data-old
 html[data-old] .world-stage{background:#5fb8f5}
 html[data-old] .dock{background:#f3eee0;border-top-color:#1c2033}
 @media(max-width:700px){.world-stage{min-height:600px}.world-svg{height:62%;top:auto;bottom:0}.hud{top:12px;left:12px;right:12px;max-width:none;padding:12px}.hud .pc-avatar{width:58px;height:58px;flex-basis:58px}.world-hint{display:none}.dock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dock .pc-btn{flex-direction:column;align-items:flex-start;padding:10px 8px;gap:2px}.dock .pc-btn b{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.rider,.w-cloud,.eqb rect,.glow,.star,.me,.hot .tag,.wheel,.world-hint{animation:none}}
+@media(prefers-reduced-motion:reduce){.w-cloud,.eqb rect,.glow,.star,.me,.hot .tag,.wheel,.world-hint{animation:none}}
 .world-stage{min-height:max(520px,calc(37.5vw + 190px));background:linear-gradient(#0b0f26 0,#151a3d 100%)}
 .world-svg{top:auto;bottom:0;height:auto;aspect-ratio:8/3}
 html[data-old] .world-stage{background:linear-gradient(#5fb8f5,#8fd3ff)}
