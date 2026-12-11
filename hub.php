@@ -9,7 +9,7 @@ $jsonList = fn($k) => (is_array($d = json_decode(setting($k, '[]'), true)) ? $d 
 $name = setting('profile_name', 'PADAY');
 $bio = setting('profile_bio', '');
 $sub = ['tentang' => setting('about_heading', $defaults['about_heading']), 'karya' => setting('projects_heading', $defaults['projects_heading']), 'tulisan' => setting('writing_heading', $defaults['writing_heading']), 'perjalanan' => setting('timeline_heading', $defaults['timeline_heading']), 'portal' => setting('portal_heading', $defaults['portal_heading']), 'musik' => setting('music_heading', $defaults['music_heading'])][$s];
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="<?=e($sub)?>"><title><?=e($titles[$s])?> — PADAY.ID</title><?=theme_head()?><link rel="stylesheet" href="<?=url('assets/style.css')?>"></head><body id="top">
+?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="<?=e($sub)?>"><title><?=e($titles[$s])?> — PADAY.ID</title><?=theme_head()?><link rel="stylesheet" href="<?=url('assets/style.css')?>"><link rel="stylesheet" href="<?=url('assets/site.css')?>"></head><body id="top">
 <header class="top"><div class="wrap nav"><a class="brand" href="<?=url()?>">PADAY<span>.ID</span></a><?=site_tools()?><a class="admin-link" href="<?=url()?>">← BERANDA</a></div></header>
 <main class="hub wrap">
  <p class="hub-kick">★ <?=e(mb_strtoupper($name))?> / <?=e(mb_strtoupper($titles[$s]))?></p>
