@@ -56,13 +56,16 @@ const disc=new T.Group();disc.position.set(.05,1.43,-4.4);g.add(disc);box(.25,.0
 
 // karpet di tengah ruangan (hiasan, bukan item klik)
 cyl(1.6,1.6,.05,0x6f5bd3,0,.03,0);cyl(1.15,1.15,.06,0x8e7cf0,0,.04,0);
-// portal = bola dunia: pintu ke semua tautan
+// portal = gerbang bercahaya
 g=item('portal','Portal','Semua tautan media sosial.');
-const GX=3.8,GZ=.5;
-cyl(.55,.65,.14,0x2a2f45,GX,.07,GZ,g);cyl(.07,.07,1.3,0x2a2f45,GX,.75,GZ,g);
-const gt=document.createElement('canvas');gt.width=512;gt.height=256;{const x=gt.getContext('2d');x.fillStyle='#2b78c2';x.fillRect(0,0,512,256);let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;x.fillStyle='#5ec58a';for(let i=0;i<26;i++){const cx=rnd()*512,cy=40+rnd()*176;for(let j=0;j<6;j++){x.beginPath();x.arc(cx+(rnd()-.5)*60,cy+(rnd()-.5)*34,10+rnd()*20,0,7);x.fill()}}x.fillStyle='#ffffffcc';x.fillRect(0,0,512,18);x.fillRect(0,238,512,18)}
-const globe=add(new T.SphereGeometry(.85,32,24),0xffffff,GX,2.05,GZ,g);globe.material.map=new T.CanvasTexture(gt);globe.material.roughness=.45;globe.rotation.z=.4;
-const ring=add(new T.TorusGeometry(1,.04,8,48),0xffc857,GX,2.05,GZ,g);ring.rotation.set(Math.PI/2.2,0,.4);
+const GX=4.2,GZ=.1,pg0=new T.Group();pg0.position.set(GX,0,GZ);pg0.rotation.y=.69;pg0.scale.setScalar(.72);g.add(pg0);
+box(2.5,.16,.8,0x2a2f45,0,.08,0,pg0);
+[-1,1].forEach(d=>{const pl=box(.28,3,.4,0x2a2f45,d*1,1.6,0,pg0);box(.1,2.9,.1,0x6fd3c1,d*1,1.6,.22,pg0).material.emissive.set(0x2fa896)});
+box(2.3,.3,.4,0x2a2f45,0,3.25,0,pg0);box(2,.08,.1,0x6fd3c1,0,3.07,.22,pg0).material.emissive.set(0x2fa896);
+const sw=document.createElement('canvas');sw.width=sw.height=256;{const x=sw.getContext('2d'),gr=x.createRadialGradient(128,128,4,128,128,128);gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,'#9ff3e4');gr.addColorStop(.6,'#6f5bd3');gr.addColorStop(1,'#2a2f6b');x.fillStyle=gr;x.fillRect(0,0,256,256);x.lineWidth=6;for(let i=0;i<5;i++){x.strokeStyle=i%2?'#ffffff88':'#6fd3c188';x.beginPath();for(let t=0;t<40;t++){const r=8+t*3+i*5,an=t*.3+i*1.3;x.lineTo(128+Math.cos(an)*r,128+Math.sin(an)*r)}x.stroke()}}
+const swirl=new T.CanvasTexture(sw);swirl.center.set(.5,.5);
+const gate=new T.Mesh(new T.PlaneGeometry(1.7,2.8),new T.MeshBasicMaterial({map:swirl,side:T.DoubleSide}));gate.position.set(0,1.6,0);pg0.add(gate);
+const gl=new T.PointLight(0x6fd3c1,.7,6);gl.position.set(GX,1.8,GZ);scene.add(gl);
 
 g=item('perjalanan','Perjalanan','Cerita gowes dan pengalaman.');
 const b=new T.Group();b.position.set(3.1,.8,4.7);b.rotation.y=-.25;g.add(b);
@@ -126,7 +129,7 @@ for(let i=0;i<PN;i++){pp.set([Math.random()*9-4.5,Math.random()*5,Math.random()*
 pg.setAttribute('position',new T.BufferAttribute(pp,3));
 const dust=new T.Points(pg,new T.PointsMaterial({color:0xfff0c8,size:.09,transparent:true,opacity:.55,depthWrite:false}));room.add(dust);
 // pin penunjuk
-const PINS={tentang:[-2.4,4.7,-4.8],tulisan:[3.2,5.4,-4.5],karya:[-4,3.7,0],musik:[.2,2.2,-4.4],portal:[3.8,3.3,.5],perjalanan:[3.1,2.4,4.7],kontak:[-3,1.9,3.4]};
+const PINS={tentang:[-2.4,4.7,-4.8],tulisan:[3.2,5.4,-4.5],karya:[-4,3.7,0],musik:[.2,2.2,-4.4],portal:[4.2,2.8,.1],perjalanan:[3.1,2.4,4.7],kontak:[-3,1.9,3.4]};
 const pinBox=document.getElementById('pins'),pinEl={};
 function hint(){const t=document.getElementById('roomTip');if(t)t.classList.add('gone')}
 // interaksi
@@ -146,7 +149,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 let hovId=null;
 function glow(id,on){const g=items[id]?.g;if(!g)return;g.traverse(o=>{const m=o.material;if(m&&m.emissive){if(m.userData.e0===undefined)m.userData.e0=m.emissive.getHex();m.emissive.setHex(on?0x3a2a12:m.userData.e0)}})}
 function hov(id){if(id===hovId)return;if(hovId)glow(hovId,false);hovId=id;if(id)glow(id,true);for(const k in pinEl)pinEl[k].classList.toggle('hov',k===id);R.domElement.style.cursor=id?'pointer':''}
-const AREA={tentang:[-2.4,3.4,-4.9,2.4],tulisan:[3.2,2.5,-4.5,2.8],karya:[-4,2.2,0,2.6],musik:[.2,1,-4.4,1.9],portal:[3.8,1.5,.5,1.9],perjalanan:[3.1,.9,4.7,1.8],kontak:[-3,.8,3.4,1.7]};
+const AREA={tentang:[-2.4,3.4,-4.9,2.4],tulisan:[3.2,2.5,-4.5,2.8],karya:[-4,2.2,0,2.6],musik:[.2,1,-4.4,1.9],portal:[4.2,1.2,.1,1.8],perjalanan:[3.1,.9,4.7,1.8],kontak:[-3,.8,3.4,1.7]};
 const HV=new T.Vector3();
 function hit(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);let o=ray.intersectObjects(room.children,true).map(h=>h.object).find(m=>m.visible!==false&&m.material&&!m.isPoints);while(o&&!o.userData.id)o=o.parent;if(o&&CFG[o.userData.id])return o.userData.id;
 // area sentuh diperluas: pilih benda terdekat di layar dalam radius
@@ -166,7 +169,7 @@ function size(){
 }
 addEventListener('resize',size);size();
 const t0Start=performance.now();
-(function loop(now=0){requestAnimationFrame(loop);live(now);disc.rotation.y=now/400;globe.rotation.y=now/2200;leaves.forEach((l,i)=>l.position.x=l.userData.x+Math.sin(now/900+i)*.06);
+(function loop(now=0){requestAnimationFrame(loop);live(now);disc.rotation.y=now/400;swirl.rotation=now/1800;leaves.forEach((l,i)=>l.position.x=l.userData.x+Math.sin(now/900+i)*.06);
 for(const id in items){const s=items[id].g;s.position.y+=((id===sel?.25:0)-s.position.y)*.15}
 const V=new T.Vector3();
  const e3=1-Math.pow(1-Math.min(1,(performance.now()-t0Start)/900),3);
