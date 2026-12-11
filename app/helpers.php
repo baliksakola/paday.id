@@ -130,7 +130,7 @@ function theme_head(): string {
     $v = fn(string $k, string $d) => e(setting($k, $d));
     return '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">'
         . '<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>'
-        . '<style>:root{--bg:' . $v('theme_bg', '#11131d') . ';--panel:' . $v('theme_panel', '#1a1e2b') . ';--ink:' . $v('theme_text', '#f3f0e8') . ';--muted:' . $v('theme_muted', '#a4a9b8') . ';--accent:' . $v('theme_accent', '#c7f36b') . ';--secondary:' . $v('theme_secondary', '#ff7b9c') . ';--blue:' . $v('theme_blue', '#7bdcff') . '}</style>';
+        . '<style>:root{--theme-bg:' . $v('theme_bg', '#f3ece0') . ';--theme-panel:' . $v('theme_panel', '#fffdf8') . ';--theme-text:' . $v('theme_text', '#14213d') . ';--theme-muted:' . $v('theme_muted', '#4a4f63') . ';--theme-accent:' . $v('theme_accent', '#ff7a30') . ';--theme-secondary:' . $v('theme_secondary', '#0e8f83') . ';--theme-blue:' . $v('theme_blue', '#2b6cb0') . '}</style>';
 }
 function site_tools(): string {
     return '<span class="tools"><button type="button" class="tool-btn" id="sfxToggle" aria-label="Suara klik" title="Suara klik">🔊</button><button type="button" class="tool-btn" id="themeToggle" aria-label="Ganti tema terang/gelap" title="Terang / gelap">◐</button></span>';
