@@ -74,4 +74,4 @@ $nm=trim($profile['name']);$sp=strpos($nm,' ');$n1=$sp===false?$nm:substr($nm,0,
 <?php if(visible_section('timeline')&&$timelineItems):?><?php endif?>
 <?php if(visible_section('portal')):?><?php endif?>
 <?php if(visible_section('music')):?><?php endif?>
-<?=site_footer()?><script src="<?=url('assets/app.js')?>"></script><script src="<?=url('assets/ride.js')?>"></script></body></html>
+<script src="<?=url('assets/app.js')?>"></script><script src="<?=url('assets/ride.js')?>"></script></body></html>
