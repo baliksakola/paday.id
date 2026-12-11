@@ -2,13 +2,13 @@
 require __DIR__ . '/_layout.php';
 $colors=['theme_bg'=>'#11131d','theme_panel'=>'#1a1e2b','theme_text'=>'#f3f0e8','theme_muted'=>'#a4a9b8','theme_accent'=>'#c7f36b','theme_secondary'=>'#ff7b9c','theme_blue'=>'#7bdcff'];
 $presets=[
- 'pixel_dark'=>['#11131d','#1a1e2b','#f3f0e8','#a4a9b8','#c7f36b','#ff7b9c','#7bdcff'],
- 'arcade'=>['#090b1a','#171b35','#f7f2ff','#aaa8c9','#ffdf4d','#ff4fa3','#56e8ff'],
- 'neon_city'=>['#101018','#21172b','#fff3f8','#b8a6bd','#ff65a3','#ffb454','#78e7ff'],
- 'mono_terminal'=>['#090d0a','#111a13','#e1f5df','#9bb19c','#8df58a','#e2f58a','#76c7a5'],
- 'sunset_8bit'=>['#21152c','#35203e','#fff0dc','#cbb6bd','#ffb45e','#ff729a','#8ad6e8']
+ 'paday'=>['#f3ece0','#fffdf8','#14213d','#4a4f63','#ff7a30','#0e8f83','#2b6cb0'],
+ 'midnight'=>['#101827','#1b2940','#f6f1e1','#b6c2d2','#ff9a55','#2ed3c0','#7bdcff'],
+ 'forest'=>['#edf2e8','#fbfff7','#183b32','#52685c','#d47736','#397d62','#739c86'],
+ 'sunset'=>['#fff0e5','#fffaf5','#48263d','#806477','#ef7048','#b84f72','#e7a35b'],
+ 'mono'=>['#eeeeea','#ffffff','#202020','#666666','#333333','#888888','#555555']
 ];
-$names=['pixel_dark'=>'Pixel Dark','arcade'=>'Retro Arcade','neon_city'=>'Neon City','mono_terminal'=>'Mono Terminal','sunset_8bit'=>'Sunset 8-Bit'];
+$names=['paday'=>'PADAY — Cream & Teal','midnight'=>'Midnight Ride','forest'=>'Forest Route','sunset'=>'Sunset Boulevard','mono'=>'Monochrome'];
 if($_SERVER['REQUEST_METHOD']==='POST'){
  verify_csrf();$preset=(string)($_POST['preset']??'custom');$q=db()->prepare('INSERT INTO settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
  if(isset($presets[$preset])){$values=array_combine(array_keys($colors),$presets[$preset]);}
@@ -18,8 +18,8 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  flash('Tema berhasil disimpan.');redirect('admin/appearance.php');
 }
 $current=[];foreach($colors as $key=>$fallback)$current[$key]=setting($key,$fallback);
-admin_header('Pixel Theme Studio');
-?><div class="panel"><p class="muted">Pilih tema siap pakai atau atur warna sendiri. Preview di bawah berubah langsung sebelum disimpan.</p><form method="post" id="themeForm"><?=csrf_field()?><div class="field"><label>THEME COLLECTION</label><select name="preset" id="themePreset"><option value="custom">Custom Colors</option><?php foreach($names as $key=>$name):?><option value="<?=e($key)?>" <?=setting('theme_preset','pixel_dark')===$key?'selected':''?>><?=e($name)?></option><?php endforeach?></select></div><div class="form-grid"><?php foreach($colors as $key=>$fallback):?><div class="field"><label><?=e(strtoupper(str_replace('theme_','',$key)))?></label><input type="color" data-theme-color name="<?=e($key)?>" value="<?=e($current[$key])?>"></div><?php endforeach?></div><div class="theme-preview" id="themePreview"><small>PADAY.ID / LIVE PREVIEW</small><h2>THINK. RIDE. CREATE.</h2><p>Math teacher · Cycling · HipHop</p><span>PIXEL PERSONA</span></div><button class="admin-btn">SIMPAN TEMA</button></form></div>
+admin_header('Tema Website');
+?><div class="panel"><p class="muted">Pilih satu palet untuk seluruh website, termasuk tombol, navigasi, kartu, dan elemen utama Rute Gowes. Atur warna manual bila diperlukan.</p><form method="post" id="themeForm"><?=csrf_field()?><div class="field"><label>THEME COLLECTION</label><select name="preset" id="themePreset"><option value="custom">Custom Colors</option><?php foreach($names as $key=>$name):?><option value="<?=e($key)?>" <?=setting('theme_preset','pixel_dark')===$key?'selected':''?>><?=e($name)?></option><?php endforeach?></select></div><div class="form-grid"><?php foreach($colors as $key=>$fallback):?><div class="field"><label><?=e(strtoupper(str_replace('theme_','',$key)))?></label><input type="color" data-theme-color name="<?=e($key)?>" value="<?=e($current[$key])?>"></div><?php endforeach?></div><div class="theme-preview" id="themePreview"><small>PADAY.ID / LIVE PREVIEW</small><h2>THINK. RIDE. CREATE.</h2><p>Math Teacher · Cycling · HipHop</p><span>RUTE GOWES</span></div><button class="admin-btn">SIMPAN TEMA</button></form></div>
 <script>
 const presets=<?=json_encode($presets,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>;
 const keys=<?=json_encode(array_keys($colors))?>,form=document.getElementById('themeForm'),preview=document.getElementById('themePreview'),select=document.getElementById('themePreset');
