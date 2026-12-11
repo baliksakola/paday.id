@@ -300,7 +300,7 @@ html[data-old] .world-stage{background:linear-gradient(#5fb8f5,#8fd3ff)}
 html[data-old] .hud .pc-class{color:#c7f36b}html[data-old] .hud .eyebrow{color:#ff9db6}html[data-old] .hud h1{color:#fff;text-shadow:3px 3px 0 #05060c}html[data-old] .hud-hook{color:#eee}
 
 /* ===== v15: POSTER HIPHOP (tanpa pixel) ===== */
-html:root{--bg:#f3ece0;--panel:#fffdf8;--ink:#14213d;--muted:#4a4f63;--accent:#14213d;--secondary:#0e8f83;--blue:#2b6cb0;--line:#14213d;--shadow:#0e8f83;--onacc:#ff7a30;color-scheme:light}
+html:root{--bg:var(--theme-bg,#f3ece0);--panel:var(--theme-panel,#fffdf8);--ink:var(--theme-text,#14213d);--muted:var(--theme-muted,#4a4f63);--accent:var(--theme-accent,#ff7a30);--secondary:var(--theme-secondary,#0e8f83);--blue:var(--theme-blue,#2b6cb0);--line:var(--ink);--shadow:var(--secondary);--onacc:var(--bg);color-scheme:light}
 html[data-theme=dark]:root,html[data-theme=dark]{--bg:#0f1626;--panel:#18223a;--ink:#f6f1e1;--muted:#b6bccd;--accent:#ff7a30;--secondary:#2ed3c0;--blue:#7bdcff;--line:#ff7a30;--shadow:#0e8f83;--onacc:#14213d;color-scheme:dark}
 body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--ink);background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px)}
 html[data-theme=dark] body{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px)}
@@ -314,7 +314,7 @@ h1,h2,h3,.brand,.section-title h2,.article h1{font-family:Anton,Impact,"Arial Bl
 .pz{position:relative;flex:1;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:34px 0 60px}
 .pz-kick{font:700 12px "DM Mono",monospace;letter-spacing:2px;margin:0 0 6px;display:flex;align-items:center;gap:8px}.status-dot{width:10px;height:10px;background:var(--secondary);display:inline-block;border-radius:50%;animation:twinkle 1.2s steps(2) infinite}
 .pz-name{margin:0;font-size:clamp(84px,19vw,248px);line-height:.84;letter-spacing:-3px;display:flex;flex-direction:column;animation:pzin .6s cubic-bezier(.2,1.4,.4,1) both}
-.pz-name span{color:var(--ink)}.pz-name em{font-style:normal;color:#d9480f}
+.pz-name span{color:var(--ink)}.pz-name em{font-style:normal;color:var(--secondary)}
 @keyframes pzin{from{transform:translateX(-60px) skewX(-8deg);opacity:0}}
 .pz-tag{display:inline-block;margin:26px 0 0;background:var(--ink);color:var(--bg);padding:10px 18px;font:700 clamp(13px,2vw,20px) "DM Mono",monospace;letter-spacing:2px;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--shadow)}
 .pz-hook{margin:26px 0 0;max-width:560px;font:600 clamp(18px,2.2vw,26px)/1.35 "Space Grotesk",sans-serif;border-left:8px solid var(--secondary);padding-left:14px}
