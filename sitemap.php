@@ -2,7 +2,7 @@
 require __DIR__ . '/app/bootstrap.php';
 header('Content-Type: application/xml; charset=utf-8');
 $base=rtrim(url(),'/');
-$urls=[['loc'=>$base.'/','changefreq'=>'weekly','priority'=>'1.0'],['loc'=>$base.'/kamar.php','changefreq'=>'monthly','priority'=>'0.6']];
+$urls=[['loc'=>$base.'/','changefreq'=>'weekly','priority'=>'1.0']];
 foreach(db()->query("SELECT slug,updated_at FROM posts WHERE status='published' ORDER BY updated_at DESC") as $row){
  $urls[]=['loc'=>$base.'/article.php?slug='.rawurlencode($row['slug']),'lastmod'=>date('Y-m-d',strtotime($row['updated_at'])),'changefreq'=>'monthly','priority'=>'0.7'];
 }
