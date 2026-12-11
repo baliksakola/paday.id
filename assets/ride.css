@@ -107,3 +107,8 @@
 .ride .rchips button{color:#f6f1e1;border-color:#f6f1e1}
 .ride .rchips button:hover,.ride .rchips button.on{background:#ff7a30;color:#14213d;border-color:#ff7a30}
 @media(prefers-reduced-motion:reduce){.ride .hint span{animation:none}}
+
+.ride-tools{display:flex;align-items:center;gap:10px}
+.ride-music-toggle{min-width:42px;height:38px;font-size:20px;display:grid;place-items:center}
+.ride-music-toggle.is-playing{background:#ff7a30;color:#14213d;border-color:#ff7a30;box-shadow:3px 3px 0 #0e8f83}
+@media(max-width:560px){.ride-tools{gap:6px}.ride-music-toggle{min-width:36px;height:34px}}
