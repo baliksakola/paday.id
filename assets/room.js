@@ -139,10 +139,16 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 let hovId=null;
 function glow(id,on){const g=items[id]?.g;if(!g)return;g.traverse(o=>{const m=o.material;if(m&&m.emissive){if(m.userData.e0===undefined)m.userData.e0=m.emissive.getHex();m.emissive.setHex(on?0x3a2a12:m.userData.e0)}})}
 function hov(id){if(id===hovId)return;if(hovId)glow(hovId,false);hovId=id;if(id)glow(id,true);for(const k in pinEl)pinEl[k].classList.toggle('hov',k===id);R.domElement.style.cursor=id?'pointer':''}
-function hit(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);let o=ray.intersectObjects(room.children,true)[0]?.object;while(o&&!o.userData.id)o=o.parent;return o}
+const AREA={tentang:[-2.4,3.4,-4.9,2.4],tulisan:[3.2,2.5,-4.5,2.8],karya:[-4,2.2,0,2.6],musik:[.2,1,-4.4,1.9],portal:[.2,.1,.2,2.6],perjalanan:[2.4,.9,2.8,2.1],kontak:[-3,.8,3.4,1.7]};
+const HV=new T.Vector3();
+function hit(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);let o=ray.intersectObjects(room.children,true).map(h=>h.object).find(m=>m.visible!==false&&m.material&&!m.isPoints);while(o&&!o.userData.id)o=o.parent;if(o&&CFG[o.userData.id])return o.userData.id;
+// area sentuh diperluas: pilih benda terdekat di layar dalam radius
+const ppu=innerHeight/(cam.top-cam.bottom);let best=null,bd=1;
+for(const id in AREA){if(!CFG[id])continue;const q=AREA[id];HV.set(q[0],q[1],q[2]).applyMatrix4(room.matrixWorld).project(cam);const dx=(HV.x*.5+.5)*innerWidth-e.clientX,dy=(1-(HV.y*.5+.5))*innerHeight-e.clientY,d=Math.hypot(dx,dy)/(q[3]*ppu);if(d<bd){bd=d;best=id}}
+return best}
 const el=R.domElement,ray=new T.Raycaster();
-el.onpointermove=e=>{if(e.pointerType==='touch')return;const o=hit(e);hov(o&&CFG[o.userData.id]?o.userData.id:null)};
-el.onpointerup=e=>{const o=hit(e);if(o)pick(o.userData.id)};
+el.onpointermove=e=>{if(e.pointerType==='touch')return;hov(hit(e))};
+el.onpointerup=e=>{const id=hit(e);if(id)pick(id)};
 function size(){
  const aspect=Math.max(.35,innerWidth/Math.max(1,innerHeight));
  // Pada layar tegak framing diperlebar secara proporsional agar kamar tetap terlihat utuh.
