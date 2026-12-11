@@ -147,7 +147,7 @@ function site_footer(): string {
     $links = [['Tentang', 'hub.php?s=tentang'], ['Karya', 'hub.php?s=karya'], ['Tulisan', 'hub.php?s=tulisan'], ['Perjalanan', 'hub.php?s=perjalanan'], ['Portal', 'hub.php?s=portal'], ['Musik', 'hub.php?s=musik'], ['Kontak', 'contact.php']];
     $nav = '';
     foreach ($links as $l) $nav .= '<a href="' . e(url($l[1])) . '">' . e($l[0]) . '</a>';
-    return '<footer class="pz-foot"><div class="wrap"><div class="pz-foot-big" aria-hidden="true">PADAY<span>.ID</span></div>'
+    return '<footer class="pz-foot"><div class="wrap">'
         . '<nav class="pz-foot-nav" aria-label="Footer">' . $nav . '</nav>'
         . '<div class="pz-foot-row"><span>© ' . date('Y') . ' ' . e(setting('profile_name', 'PADAY')) . ' — ' . e(setting('footer_note', 'Math × Bike × Beat.')) . '</span><a href="#top" class="pz-up">KE ATAS ↑</a></div></div></footer>';
 }

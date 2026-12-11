@@ -385,3 +385,7 @@ html[data-theme=dark] .hub-sub{background:var(--accent);color:#111}
 html[data-theme=dark] .hub-more a{border-color:var(--accent);color:var(--accent)}html[data-theme=dark] .hub-more a:hover{background:var(--accent);color:#111}
 .pz{padding-bottom:70px}
 .top{position:sticky;top:0;z-index:60}
+.pz-foot{padding:26px 0 22px;border-top-width:5px}
+.pz-foot-nav{margin:0 0 16px;padding:0 0 16px;border-top:0}
+.pz-foot-nav a{font-size:22px}
+@media(max-width:560px){.pz-foot-nav{gap:6px 18px}.pz-foot-nav a{font-size:20px}.pz-foot-row{font-size:11px}}

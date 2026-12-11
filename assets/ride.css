@@ -57,3 +57,14 @@
 .ride .hud .h-name{font-size:clamp(60px,9.5vw,128px)}
 @media(max-width:760px){.ride .hud .h-name{font-size:clamp(56px,17vw,86px)}}
 @media(max-width:760px){.hint{top:318px;bottom:auto;right:10px;font-size:10px;padding:7px 10px}.board{bottom:calc(84px + 56px + 124px)}.b-pole{height:124px}}
+@media(max-width:760px){
+.ride .hud .h-name{font-size:clamp(46px,14vw,66px);letter-spacing:-1px}
+.ride .hud .h-tag{font-size:9px;letter-spacing:1px;padding:6px 10px;margin-top:10px}
+.ride .hud .h-kick{font-size:10px;letter-spacing:1px}
+.board{bottom:calc(84px + 56px + 74px);width:min(205px,56vw);padding:9px 12px 11px}.b-pole{height:74px}.b-title{font-size:30px}.b-desc{font-size:12px}
+.board.on{transform:scale(1.04)}
+.rnav{height:76px;padding:8px 12px 6px}.rtrack{margin:4px 0 10px}.rchips button{font-size:15px;padding:4px 10px}
+.road{bottom:76px;height:46px}.fg{bottom:76px}.bike{bottom:calc(76px + 46px - 12px)}
+.board{bottom:calc(76px + 46px + 74px)}
+.gauges{bottom:88px}.hint{top:auto;bottom:calc(76px + 46px + 110px)}
+}
