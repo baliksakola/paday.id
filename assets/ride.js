@@ -7,7 +7,7 @@ const wR=$('wRear'),wF=$('wFront'),gSpd=$('gSpd'),gKm=$('gKm'),gCad=$('gCad'),hi
 const boards=[...R.querySelectorAll('.board')],chips=[...R.querySelectorAll('[data-jump]')];
 const STEP=+R.dataset.step,N=+R.dataset.count;
 const track=()=>parseFloat(getComputedStyle(R).getPropertyValue('--track'));
-const keys=[[0,[124,199,255],[255,233,179]],[.35,[74,168,255],[205,238,255]],[.7,[106,58,138],[255,154,90]],[1,[11,15,38],[42,36,89]]];
+const keys=[[0,[255,205,160],[255,240,222]],[.35,[150,214,205],[246,238,224]],[.7,[20,33,61],[255,122,48]],[1,[8,13,28],[20,33,61]]];
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 function skyAt(p){for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(p<=b[0]){const t=(p-a[0])/(b[0]-a[0]);return[mix(a[1],b[1],t),mix(a[2],b[2],t)];}}const l=keys[keys.length-1];return[l[1],l[2]];}
 const rgb=c=>'rgb('+c.join(',')+')';
@@ -33,7 +33,7 @@ function draw(){
  const night=Math.max(0,(p-.62)/.38);dusk.style.opacity=(.62*night).toFixed(3);stars.style.opacity=Math.max(0,(p-.72)/.2).toFixed(2);
  stage.classList.toggle('night',p>.74);
  const W=stage.clientWidth,Hh=stage.clientHeight;
- const sp=Math.min(1,p/.82);sun.style.left=(W*(.08+.84*sp)-48)+'px';sun.style.top=(Hh*(.62-.5*Math.sin(Math.PI*sp))-48)+'px';sun.style.opacity=p>.85?Math.max(0,1-(p-.85)/.1):1;
+ const sp=Math.min(1,p/.82);sun.style.left=(W*((W<761?.62:.08)+(W<761?.3:.84)*sp)-48)+'px';sun.style.top=(Hh*(.62-.5*Math.sin(Math.PI*sp))-48)+'px';sun.style.opacity=p>.85?Math.max(0,1-(p-.85)/.1):1;
  const mp=Math.max(0,(p-.7)/.3);moon.style.opacity=Math.min(1,mp*2.5);moon.style.left=(W*(.7+.2*mp)-35)+'px';moon.style.top=(Hh*(.5-.3*Math.sin(Math.PI*Math.min(1,mp)*.9))-35)+'px';
  // papan aktif
  let act=-1;boards.forEach((b,i)=>{const near=Math.abs(s-(i*STEP+180))<230;b.classList.toggle('on',near);if(near)act=i;});

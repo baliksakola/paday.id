@@ -3,18 +3,18 @@
 .ride-stage{position:sticky;top:76px;height:calc(100dvh - 76px);overflow:hidden;background:#7cc7ff;--hudc:#14213d;isolation:isolate}
 .ride-stage.night{--hudc:#fff}
 .sky{position:absolute;inset:0;z-index:0}
-.sun{position:absolute;width:96px;height:96px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 14px #ffd23f55,0 0 80px 20px #ffd23f88;z-index:1;left:0;top:0}
+.sun{position:absolute;width:96px;height:96px;border-radius:50%;background:#ff9a3d;box-shadow:0 0 0 14px #ff9a3d44,0 0 90px 24px #ff7a3077;z-index:1;left:0;top:0}
 .moon{position:absolute;width:70px;height:70px;border-radius:50%;background:#fff6d6;box-shadow:inset -14px -6px 0 #d9d2b3,0 0 60px 10px #fff6d655;z-index:1;opacity:0;left:0;top:0}
 .rstars{position:absolute;inset:0 0 50% 0;z-index:1;opacity:0;background-image:radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#fff9 1px,transparent 1.4px);background-size:130px 90px,70px 60px;background-position:10px 20px,40px 5px}
-.cloudl{position:absolute;inset:0;z-index:1;pointer-events:none}.cloudl i{position:absolute;height:26px;width:110px;background:#fff;border-radius:30px;opacity:.85;box-shadow:30px -14px 0 8px #fff,66px -4px 0 2px #fff;top:18%;left:-200px;animation:rcloud 80s linear infinite}
+.cloudl{position:absolute;inset:0;z-index:1;pointer-events:none}.cloudl i{position:absolute;height:26px;width:110px;background:#fff8ee;border-radius:30px;opacity:.9;box-shadow:30px -14px 0 8px #fff8ee,66px -4px 0 2px #fff8ee;top:18%;left:-200px;animation:rcloud 80s linear infinite}
 .cloudl i:nth-child(2){top:30%;animation-duration:120s;animation-delay:-50s;transform:scale(.7)}.cloudl i:nth-child(3){top:12%;animation-duration:100s;animation-delay:-80s;transform:scale(1.2)}
 @keyframes rcloud{to{left:110%}}
 .layer{position:absolute;left:0;right:0;background-repeat:repeat-x;z-index:2;will-change:background-position}
-.layer.far{bottom:150px;height:300px;background-size:1400px 300px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 300'%3E%3Cpath d='M0 300V170C120 80 220 90 330 150S520 60 640 110 820 190 960 120 1180 60 1400 170V300Z' fill='%2388b9d9'/%3E%3C/svg%3E")}
-.layer.mid{bottom:140px;height:230px;background-size:1100px 230px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 230'%3E%3Cpath d='M0 230V120C90 60 170 60 260 110S420 170 520 100 700 30 800 90 980 150 1100 120V230Z' fill='%234fa06a'/%3E%3C/svg%3E")}
-.layer.trees{bottom:136px;height:170px;background-size:900px 170px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 170'%3E%3Cg fill='%23155c3a'%3E%3Cpath d='M60 170V120H66V170Z' fill='%23512d1a'/%3E%3Ccircle cx='63' cy='100' r='34'/%3E%3Cpath d='M300 170V110H306V170Z' fill='%23512d1a'/%3E%3Cpath d='M303 40L338 118H268Z'/%3E%3Cpath d='M303 70L345 140H261Z'/%3E%3Cpath d='M560 170V125H566V170Z' fill='%23512d1a'/%3E%3Ccircle cx='563' cy='108' r='28'/%3E%3Cpath d='M760 170V110H766V170Z' fill='%23512d1a'/%3E%3Cpath d='M763 40L798 118H728Z'/%3E%3Cpath d='M763 70L805 140H721Z'/%3E%3C/g%3E%3C/svg%3E")}
+.layer.far{bottom:150px;height:300px;background-size:1400px 300px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 300'%3E%3Cpath d='M0 300V170C120 80 220 90 330 150S520 60 640 110 820 190 960 120 1180 60 1400 170V300Z' fill='%239bd3ca'/%3E%3C/svg%3E")}
+.layer.mid{bottom:140px;height:230px;background-size:1100px 230px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 230'%3E%3Cpath d='M0 230V120C90 60 170 60 260 110S420 170 520 100 700 30 800 90 980 150 1100 120V230Z' fill='%233a9e91'/%3E%3C/svg%3E")}
+.layer.trees{bottom:136px;height:170px;background-size:900px 170px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 170'%3E%3Cg fill='%230f5f59'%3E%3Cpath d='M60 170V120H66V170Z' fill='%2314213d'/%3E%3Ccircle cx='63' cy='100' r='34'/%3E%3Cpath d='M300 170V110H306V170Z' fill='%2314213d'/%3E%3Cpath d='M303 40L338 118H268Z'/%3E%3Cpath d='M303 70L345 140H261Z'/%3E%3Cpath d='M560 170V125H566V170Z' fill='%2314213d'/%3E%3Ccircle cx='563' cy='108' r='28'/%3E%3Cpath d='M760 170V110H766V170Z' fill='%2314213d'/%3E%3Cpath d='M763 40L798 118H728Z'/%3E%3Cpath d='M763 70L805 140H721Z'/%3E%3C/g%3E%3C/svg%3E")}
 .world{position:absolute;inset:0;z-index:4;will-change:transform}
-.road{position:absolute;left:0;right:0;bottom:84px;height:56px;z-index:5;background:linear-gradient(#ff7a30,#ff7a30) 0 0/100% 6px no-repeat,linear-gradient(90deg,#f6f1e1 0 44px,transparent 44px 100px) 0 30px/100px 5px repeat-x,#2b2b33;border-top:4px solid #14213d;will-change:background-position}
+.road{position:absolute;left:0;right:0;bottom:84px;height:56px;z-index:5;background:linear-gradient(#ff7a30,#ff7a30) 0 0/100% 6px no-repeat,linear-gradient(90deg,#f6f1e1 0 44px,transparent 44px 100px) 0 30px/100px 5px repeat-x,#1d2c52;border-top:4px solid #14213d;will-change:background-position}
 .board{position:absolute;bottom:calc(84px + 56px + 74px);width:min(270px,64vw);background:#14213d;color:#f6f1e1;border:4px solid #14213d;padding:12px 16px 14px;text-align:left;transition:transform .25s cubic-bezier(.2,1.4,.4,1),background .2s,box-shadow .2s;transform-origin:50% 100%;box-shadow:6px 6px 0 #0e8f83;z-index:4}
 .b-km{font:700 11px "DM Mono",monospace;letter-spacing:3px;color:#ff7a30}.b-title{font:400 clamp(30px,4vw,46px)/1 Anton,sans-serif;text-transform:uppercase;margin:4px 0 6px;color:#fff}.b-desc{font-size:13px;color:#d9d4c3;line-height:1.4}
 .b-go{display:inline-block;margin-top:10px;background:#0e8f83;color:#fff;font:400 20px Anton,sans-serif;padding:6px 14px;text-decoration:none;letter-spacing:1px;transform:scale(0);transform-origin:left;transition:transform .2s;height:0;margin-top:0;overflow:hidden;padding:0 14px}
@@ -26,7 +26,7 @@
 .bike .leg{stroke:#2b2b55;stroke-width:9;stroke-linecap:round}.bike .leg.back{stroke:#1b1b38}
 .bike .torso{stroke:#ff7a30;stroke-width:17;stroke-linecap:round;fill:none}.bike .arm{stroke:#ff7a30;stroke-width:8;stroke-linecap:round;fill:none}
 .bike .head{fill:#efb68f}.bike .cap{fill:#0e8f83}.bike .crank{stroke:#14213d;stroke-width:5;stroke-linecap:round}
-.fg{position:absolute;left:0;right:0;bottom:84px;height:80px;z-index:7;pointer-events:none;background-repeat:repeat-x;background-size:1200px 80px;background-position:0 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cg fill='%230e3d27'%3E%3Cellipse cx='120' cy='90' rx='60' ry='34'/%3E%3Cellipse cx='420' cy='92' rx='80' ry='30'/%3E%3Cellipse cx='800' cy='90' rx='56' ry='36'/%3E%3Cellipse cx='1060' cy='92' rx='70' ry='30'/%3E%3C/g%3E%3C/svg%3E");will-change:background-position}
+.fg{position:absolute;left:0;right:0;bottom:84px;height:80px;z-index:7;pointer-events:none;background-repeat:repeat-x;background-size:1200px 80px;background-position:0 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cg fill='%230b4a47'%3E%3Cellipse cx='120' cy='90' rx='60' ry='34'/%3E%3Cellipse cx='420' cy='92' rx='80' ry='30'/%3E%3Cellipse cx='800' cy='90' rx='56' ry='36'/%3E%3Cellipse cx='1060' cy='92' rx='70' ry='30'/%3E%3C/g%3E%3C/svg%3E");will-change:background-position}
 .dusk{position:absolute;inset:0;z-index:8;pointer-events:none;background:#0a0e2a;opacity:0;mix-blend-mode:multiply}
 .hud{position:absolute;z-index:10;left:max(20px,calc((100% - 1160px)/2));top:22px;max-width:min(720px,calc(100% - 40px));pointer-events:none}
 .hud>*{pointer-events:auto}
@@ -72,3 +72,9 @@
 .ride-stage.night .h-name em{color:#ff8a4c}
 .h-tag{color:#ff9a55}
 .board.on .b-go{color:#ff9a55}
+
+/* sinkron tinggi jalan */
+.ride{--rb:84px;--rh:56px}
+.layer.far{bottom:calc(var(--rb) + var(--rh) - 8px)}.layer.mid{bottom:calc(var(--rb) + var(--rh) - 10px)}.layer.trees{bottom:calc(var(--rb) + var(--rh) - 6px)}
+@media(max-width:760px){.ride{--rb:76px;--rh:46px}}
+.ride-stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--rb) + var(--rh) + 2px);background:#0b4a47;z-index:3}
