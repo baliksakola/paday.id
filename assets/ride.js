@@ -57,3 +57,58 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,sele
  if(e.key==='ArrowRight'||e.key==='ArrowDown'&&false){window.scrollBy({top:260,behavior:'smooth'});}if(e.key==='ArrowLeft'){window.scrollBy({top:-260,behavior:'smooth'});}});
 addEventListener('resize',()=>{H=0});
 })();
+
+/* Musik chiptune gowes: dibuat langsung dengan Web Audio, tanpa file eksternal. */
+(function(){
+ const btn=document.getElementById('rideMusicToggle');if(!btn)return;
+ let ctx=null,timer=null,nextTime=0,step=0,master=null;
+ const bpm=112,beat=60/bpm,stepTime=beat/4;
+ const bass=[50,50,57,50,53,53,57,53,45,45,52,45,48,48,52,48];
+ const melody=[74,null,69,71,74,null,76,74,69,null,66,69,71,null,69,66];
+ function tone(freq,start,duration,type,volume){
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,start);
+  gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+duration+.02);
+ }
+ function kick(t){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+  o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
+  g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.15);
+ }
+ function hat(t){
+  const n=ctx.createBufferSource(),b=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.045),ctx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  n.buffer=b;const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=6500;
+  const g=ctx.createGain();g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);
+  n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+.05);
+ }
+ function tick(){
+  while(nextTime<ctx.currentTime+.12){
+   const i=step%16,t=nextTime;
+   if(i%4===0)kick(t);
+   if(i%2===0)hat(t);
+   tone(440*Math.pow(2,(bass[i]-69)/12),t,stepTime*.88,'triangle',.12);
+   if(melody[i]!==null)tone(440*Math.pow(2,(melody[i]-69)/12),t,stepTime*.72,'square',.045);
+   if(i===4||i===12)tone(440*Math.pow(2,(bass[i]+12-69)/12),t,stepTime*1.5,'triangle',.055);
+   step++;nextTime+=stepTime;
+  }
+ }
+ async function start(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.title='Browser tidak mendukung Web Audio';return;}
+  ctx=ctx||new AC();await ctx.resume();
+  master=ctx.createGain();master.gain.value=.42;master.connect(ctx.destination);
+  step=0;nextTime=ctx.currentTime+.04;tick();timer=window.setInterval(tick,25);
+  btn.classList.add('is-playing');btn.setAttribute('aria-pressed','true');btn.textContent='♫';btn.title='Matikan musik pixel gowes';
+ }
+ function stop(){
+  if(timer!==null)window.clearInterval(timer);timer=null;
+  if(master&&ctx){const g=master;g.gain.setTargetAtTime(.0001,ctx.currentTime,.04);window.setTimeout(()=>{try{g.disconnect()}catch(e){}},250);}
+  master=null;btn.classList.remove('is-playing');btn.setAttribute('aria-pressed','false');btn.title='Putar musik pixel gowes';
+ }
+ btn.addEventListener('click',async()=>{if(timer!==null)stop();else await start();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer!==null)stop();});
+})();
+
