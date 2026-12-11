@@ -21,7 +21,14 @@ const items={};
 function item(id,name,text){const g=new T.Group();g.userData.id=id;room.add(g);items[id]={g,name,text};return g}
 
 // lantai, dinding, jendela
-box(10,.4,10,0xc8956a,0,-.2,0);
+const fl=document.createElement('canvas');fl.width=fl.height=512;{const x=fl.getContext('2d');x.fillStyle='#d9a577';x.fillRect(0,0,512,512);for(let i=0;i<8;i++){x.fillStyle=i%2?'#d29d6e':'#dcaa7d';x.fillRect(0,i*64,512,62);x.fillStyle='#00000022';x.fillRect(0,i*64+62,512,2);for(let j=0;j<3;j++){x.fillRect(((i*173+j*211)%480)+8,i*64,2,62)}}}
+const floorTex=new T.CanvasTexture(fl);floorTex.anisotropy=4;
+const floorM=box(10,.4,10,0xffffff,0,-.2,0);floorM.material.map=floorTex;
+box(10.3,.28,.12,0xf1ece2,-.15,.14,-4.94);box(.12,.28,10,0xf1ece2,-4.94,.14,0);
+const sh=document.createElement('canvas');sh.width=sh.height=256;{const x=sh.getContext('2d'),g=x.createRadialGradient(128,128,20,128,128,128);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256)}
+const shadow=new T.Mesh(new T.PlaneGeometry(17,17),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.set(.3,-.42,.3);scene.add(shadow);
+// lampu gantung
+cyl(.02,.02,1.4,0x2a2f45,.5,5.4,.4);const shade=cyl(.2,.55,.45,0xffc857,.5,4.55,.4);shade.material.emissive.set(0x8a5a10);
 box(.3,6,10,0x46528a,-5.15,2.8,0);box(10.3,6,.3,0x394374,-.15,2.8,-5.15);
 box(.1,2.6,3.4,0xeef0fa,-4.97,3.4,0);box(.12,2.3,3.1,0xf7a072,-4.95,3.4,0);box(.14,2.3,.1,0xeef0fa,-4.94,3.4,0);
 
@@ -105,27 +112,48 @@ const blink=(t%4.7)<.13?0.12:1;eyes.forEach(e=>e.scale.y=blink);
 legs.forEach((g,i)=>{g.position.y=y;g.rotation.x=walk?(i?-leg:leg):leg;g.shin.rotation.x=knee});
 arms.forEach((g,i)=>g.rotation.x=arm[i])}
 
+// partikel debu cahaya
+const PN=60,pg=new T.BufferGeometry(),pp=new Float32Array(PN*3),pv=[];
+for(let i=0;i<PN;i++){pp.set([Math.random()*9-4.5,Math.random()*5,Math.random()*9-4.5],i*3);pv.push(.15+Math.random()*.3)}
+pg.setAttribute('position',new T.BufferAttribute(pp,3));
+const dust=new T.Points(pg,new T.PointsMaterial({color:0xfff0c8,size:.09,transparent:true,opacity:.55,depthWrite:false}));room.add(dust);
+// pin penunjuk
+const PINS={tentang:[-2.4,4.7,-4.8],tulisan:[3.2,5.4,-4.5],karya:[-4,3.7,0],musik:[.2,2.2,-4.4],portal:[1.9,.5,1.6],perjalanan:[2.4,2.4,2.8],kontak:[-3,1.9,3.4]};
+const pinBox=document.getElementById('pins'),pinEl={};
+function hint(){const t=document.getElementById('roomTip');if(t)t.classList.add('gone')}
 // interaksi
 let sel=null;
 const nav=document.getElementById('nav'),card=document.getElementById('card');
 const CFG=JSON.parse(document.getElementById('roomData').textContent);
 function pick(id){const c=CFG[id];if(!c)return;sel=id;card.hidden=false;card.textContent='';
 const make=(t,v)=>{const n=document.createElement(t);n.textContent=v;card.append(n);return n};
-make('b',items[id].name);make('p',c.text);make('a','Buka →').href=c.url;
+const x=make('button','×');x.className='x';x.setAttribute('aria-label','Tutup');x.onclick=()=>{sel=null;card.hidden=true;[...nav.children].forEach(n=>n.classList.remove('on'));for(const k in pinEl)pinEl[k].classList.remove('on')};make('b',items[id].name);make('p',c.text);make('a','Buka →').href=c.url;hint();for(const k in pinEl)pinEl[k].classList.toggle('on',k===id);
 [...nav.children].forEach(n=>n.classList.toggle('on',n.dataset.id===id))}
-for(const id in items){if(!CFG[id])continue;const n=document.createElement('button');n.textContent=items[id].name;n.dataset.id=id;n.onclick=()=>pick(id);nav.append(n)}
+for(const id in items){if(!CFG[id])continue;const n=document.createElement('button');n.textContent=items[id].name;n.dataset.id=id;n.onclick=()=>pick(id);nav.append(n);
+if(PINS[id]){const b=document.createElement('button');b.className='pin';b.innerHTML='<i></i><span></span>';b.lastChild.textContent=items[id].name;b.onclick=()=>pick(id);b.onmouseenter=()=>hov(id);b.onmouseleave=()=>hov(null);pinBox.append(b);pinEl[id]=b}}
+let hovId=null;
+function glow(id,on){const g=items[id]?.g;if(!g)return;g.traverse(o=>{const m=o.material;if(m&&m.emissive){if(m.userData.e0===undefined)m.userData.e0=m.emissive.getHex();m.emissive.setHex(on?0x3a2a12:m.userData.e0)}})}
+function hov(id){if(id===hovId)return;if(hovId)glow(hovId,false);hovId=id;if(id)glow(id,true);for(const k in pinEl)pinEl[k].classList.toggle('hov',k===id);R.domElement.style.cursor=id?'pointer':''}
+function hit(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);let o=ray.intersectObjects(room.children,true)[0]?.object;while(o&&!o.userData.id)o=o.parent;return o}
 const el=R.domElement,ray=new T.Raycaster();
-el.onpointerup=e=>{
-ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);
-let o=ray.intersectObjects(room.children,true)[0]?.object;while(o&&!o.userData.id)o=o.parent;if(o)pick(o.userData.id)};
+el.onpointermove=e=>{if(e.pointerType==='touch')return;const o=hit(e);hov(o&&CFG[o.userData.id]?o.userData.id:null)};
+el.onpointerup=e=>{const o=hit(e);if(o)pick(o.userData.id)};
 function size(){
  const aspect=Math.max(.35,innerWidth/Math.max(1,innerHeight));
  // Pada layar tegak framing diperlebar secara proporsional agar kamar tetap terlihat utuh.
- const viewHeight=aspect<1?25.5:13.8;
- cam.left=-viewHeight*aspect/2;cam.right=viewHeight*aspect/2;cam.top=viewHeight/2;cam.bottom=-viewHeight/2;
+ const need=aspect<1?16.6:19.5,vh=aspect<1?Math.max(13.8,need/aspect):Math.max(13.2,Math.min(15.5,need/aspect));
+ const viewHeight=vh,shift=aspect<1?vh*.04:vh*.03;
+ cam.left=-viewHeight*aspect/2;cam.right=viewHeight*aspect/2;cam.top=viewHeight/2+shift;cam.bottom=-viewHeight/2+shift;
  cam.position.copy(CAMERA_POSITION);cam.lookAt(CAMERA_TARGET);cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);
 }
 addEventListener('resize',size);size();
+const t0Start=performance.now();
 (function loop(now=0){requestAnimationFrame(loop);live(now);disc.rotation.y=now/400;leaves.forEach((l,i)=>l.position.x=l.userData.x+Math.sin(now/900+i)*.06);
 for(const id in items){const s=items[id].g;s.position.y+=((id===sel?.25:0)-s.position.y)*.15}
-R.render(scene,cam)})();
+const V=new T.Vector3();
+ const e3=1-Math.pow(1-Math.min(1,(performance.now()-t0Start)/900),3);
+ room.scale.setScalar(.92+.08*e3);
+ const pa=dust.geometry.attributes.position;for(let i=0;i<PN;i++){let y=pa.getY(i)+pv[i]*.004;if(y>5)y=0;pa.setY(i,y);pa.setX(i,pa.getX(i)+Math.sin(now/1500+i)*.0015)}pa.needsUpdate=true;
+ shade.material.emissiveIntensity=.8+Math.sin(now/700)*.1;
+ for(const id in pinEl){const q=PINS[id];V.set(q[0],q[1]+(id===sel?.25:0),q[2]);V.applyMatrix4(room.matrixWorld).project(cam);const b=pinEl[id];b.style.transform=`translate(${(V.x*.5+.5)*innerWidth}px,${(1-(V.y*.5+.5))*innerHeight}px)`;b.style.opacity=e3}
+ R.render(scene,cam)})();
