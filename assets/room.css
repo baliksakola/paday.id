@@ -22,4 +22,6 @@ body>canvas{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:bloc
 .room-card{padding-right:50px}
 @media(max-width:900px){.room-intro{display:none}}
 @media(max-width:700px){.pin span{font-size:10px;padding:5px 9px}.room-nav{border-radius:15px}.room-head{top:16px;left:16px}.room-brand{font-size:21px}.room-head p{font-size:8px;letter-spacing:1.4px}.room-tip{top:17px;right:14px;padding:8px 10px;font-size:8px;letter-spacing:.7px}.room-nav{bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 20px);max-width:none;justify-content:flex-start;border-radius:15px;padding:7px;gap:5px}.room-nav button{padding:10px 12px;font-size:11px}.room-card{top:auto;right:12px;bottom:88px;width:min(300px,calc(100vw - 24px));padding:16px 18px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}/* titik disembunyikan; hanya label saat disorot/dipilih */
+.pin{pointer-events:none}.pin i{display:none}
+.pin span{bottom:6px}
