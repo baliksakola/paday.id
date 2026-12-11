@@ -78,3 +78,32 @@
 .layer.far{bottom:calc(var(--rb) + var(--rh) - 8px)}.layer.mid{bottom:calc(var(--rb) + var(--rh) - 10px)}.layer.trees{bottom:calc(var(--rb) + var(--rh) - 6px)}
 @media(max-width:760px){.ride{--rb:76px;--rh:46px}}
 .ride-stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--rb) + var(--rh) + 2px);background:#0b4a47;z-index:3}
+
+
+/* ===== Contrast pass: Rute Gowes day/night ===== */
+/* Scene colors are independent from the global light/dark preference. */
+.ride-stage{--hudc:#14213d;--ride-card:#14213d;--ride-card-text:#f6f1e1}
+.ride-stage.night{--hudc:#f6f1e1;--ride-card:#101827;--ride-card-text:#f6f1e1}
+.ride .h-kick,.ride .h-name,.ride .h-hook{color:var(--hudc)}
+.ride .h-name em{color:#0e8f83}
+.ride .h-hook{background:rgba(255,253,248,.88);padding:8px 12px;border-left-color:#0e8f83;border-radius:0 4px 4px 0;max-width:420px}
+.ride-stage.night .h-hook{background:rgba(16,24,39,.82);border-left-color:#2ed3c0}
+.ride-stage.night .h-name em{color:#ff9a55}
+.ride .gauges div{background:var(--ride-card);color:var(--ride-card-text);border:2px solid var(--ride-card);box-shadow:4px 4px 0 #0e8f83}
+.ride .gauges small{color:#ff9a55}
+.ride .gauges b{color:#fff}
+.ride .gauges i{color:#d5d9e2}
+.ride .g-week b{color:#fff}
+.ride .board{background:#14213d;color:#f6f1e1;border-color:#14213d}
+.ride .board .b-title{color:#fff}
+.ride .board .b-desc{color:#e5e7eb}
+.ride .board .b-km{color:#ff9a55}
+.ride .board.on{background:#ff7a30;color:#14213d;border-color:#14213d}
+.ride .board.on .b-title,.ride .board.on .b-km{color:#14213d}
+.ride .board.on .b-desc{color:#263247}
+.ride .board.on .b-go{background:#14213d;color:#fff}
+.ride .hint{background:#0e8f83;color:#fff;border:2px solid #fff;box-shadow:5px 5px 0 #14213d}
+.ride .rnav{background:#14213d;color:#f6f1e1}
+.ride .rchips button{color:#f6f1e1;border-color:#f6f1e1}
+.ride .rchips button:hover,.ride .rchips button.on{background:#ff7a30;color:#14213d;border-color:#ff7a30}
+@media(prefers-reduced-motion:reduce){.ride .hint span{animation:none}}
