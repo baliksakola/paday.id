@@ -234,3 +234,58 @@ html body.admin-body .studio-toolbar b,html body.admin-body .builder-toolbar b,h
 .admin-table td.actions-inline,.admin-table td .actions-inline{display:table-cell}
 .admin-table td.actions-inline>*{display:inline-block;margin-right:12px}
 .admin-table td.actions-inline form{display:inline}
+
+/* ===== Samakan dengan beranda: biru malam, kaca, sudut membulat ===== */
+html body.admin-body{--a-bg:#111a31;--a-panel:rgba(15,24,45,.78);--a-ink:#f8f5ee;--a-mute:#c3c9d7;--a-line:rgba(255,255,255,.14);--a-soft:rgba(255,255,255,.06);--a-or:#ff9b68;--a-teal:#6fd3c1;--a-red:#ff8a80;--a-side:rgba(9,14,28,.92);--a-on:#10243a;--a-glow:0 16px 44px rgba(7,13,28,.5);
+ background:radial-gradient(ellipse at 50% 0%,#3d4966 0,#1d2845 42%,#111a31 100%) no-repeat;background-size:100% 100%;background-attachment:scroll}
+html[data-theme=light] body.admin-body{--a-bg:#eef1f7;--a-panel:rgba(255,255,255,.9);--a-ink:#14213d;--a-mute:#566079;--a-line:rgba(20,33,61,.14);--a-soft:rgba(20,33,61,.05);--a-or:#e8692f;--a-teal:#0e8f83;--a-red:#c8372d;--a-side:#14213d;--a-on:#fff;--a-glow:0 14px 36px rgba(20,33,61,.12);
+ background:radial-gradient(ellipse at 50% 0%,#fff 0,#e8edf6 55%,#dde4f0 100%) no-repeat;background-size:100% 100%}
+html body.admin-body h1,html body.admin-body h2,html body.admin-body h3{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:none;letter-spacing:-.04em}
+html body.admin-body h2{font-size:22px}html body.admin-body h3{font-size:18px}
+.admin-head{border-bottom:1px solid var(--a-line)}.admin-head h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em}
+.sidebar{border-right:1px solid var(--a-line);backdrop-filter:blur(16px)}
+.a-brand{font:700 26px/1 "Space Grotesk",sans-serif;letter-spacing:-1.4px}.a-brand small{border:1px solid currentColor;border-radius:999px;padding:3px 9px;letter-spacing:1.6px}
+.sidebar a.item{border:0;border-radius:12px}
+.sidebar a.item.active{background:var(--a-or);color:var(--a-on);border:0}.sidebar a.item.active .ic{color:var(--a-on)}
+html body.admin-body .panel,html body.admin-body .stat,html body.admin-body .notice,html body.admin-body .media-item{border:1px solid var(--a-line);border-radius:18px;box-shadow:var(--a-glow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html body.admin-body .panel .panel,html body.admin-body .page-block-editor,html body.admin-body .timeline-edit-row,html body.admin-body .skill-edit-row,html body.admin-body .builder-row,html body.admin-body .brand-preview,html body.admin-body .theme-preview,html body.admin-body .visibility-option{border:1px solid var(--a-line);border-radius:14px;box-shadow:none;background:var(--a-soft)}
+html body.admin-body a.stat:hover{transform:translateY(-3px);border-color:var(--a-or);box-shadow:var(--a-glow)}
+html body.admin-body .stat span{color:var(--a-teal)}
+html body.admin-body .stat strong{font:700 40px/1.05 "Space Grotesk",sans-serif;letter-spacing:-.05em}
+html body.admin-body .eyebrow{color:var(--a-teal)}
+html body.admin-body .admin-btn,html body.admin-body button.admin-btn{border:1px solid var(--a-or);border-radius:999px;background:var(--a-or);color:var(--a-on);box-shadow:none;font:700 12px "DM Mono",monospace;letter-spacing:1.4px;text-transform:uppercase;padding:11px 20px;min-height:44px}
+html body.admin-body .admin-btn:hover{background:var(--a-teal);border-color:var(--a-teal);color:var(--a-on);transform:translateY(-1px);box-shadow:none}
+html body.admin-body .admin-btn.secondary-btn{background:var(--a-soft);border-color:var(--a-line);color:var(--a-ink);box-shadow:none}
+html body.admin-body .admin-btn.secondary-btn:hover{background:var(--a-or);border-color:var(--a-or);color:var(--a-on)}
+html[data-theme=dark] body.admin-body .admin-btn,html body.admin-body .actions-inline .admin-btn{color:var(--a-on)}
+html body.admin-body .actions-inline .admin-btn.secondary-btn{color:var(--a-ink)}
+html body.admin-body input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),html body.admin-body select,html body.admin-body textarea{background:var(--a-soft)!important;color:var(--a-ink)!important;border:1px solid var(--a-line)!important;border-radius:12px;box-shadow:none}
+html body.admin-body input:focus,html body.admin-body select:focus,html body.admin-body textarea:focus{border-color:var(--a-or)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--a-or) 28%,transparent)}
+html body.admin-body select option{background:#18223a;color:#f8f5ee}
+html body.admin-body input[type=file]{border:1px dashed var(--a-line);border-radius:12px;background:var(--a-soft)}
+html body.admin-body input[type=file]::file-selector-button{border-radius:999px;background:var(--a-or);color:var(--a-on)}
+html body.admin-body input[type=color]{border:1px solid var(--a-line);border-radius:10px;background:var(--a-soft)}
+html body.admin-body .admin-table th{border-bottom:1px solid var(--a-line);color:var(--a-teal)}
+html body.admin-body .admin-table td{border-bottom:1px solid var(--a-line)}
+html body.admin-body .admin-table tr:hover td{background:var(--a-soft)}
+html body.admin-body .badge{border-radius:999px;padding:3px 9px}
+html body.admin-body .message-status{border-radius:999px;border:1px solid var(--a-line)}
+html body.admin-body .a-bars i{border:0;border-radius:8px 8px 3px 3px;background:var(--a-teal)}
+html body.admin-body .a-bars>div:last-child i{background:var(--a-or)}
+html body.admin-body .editor-toolbar button,html body.admin-body .preview-devices button{border-radius:999px;background:var(--a-soft);color:var(--a-ink);border:1px solid var(--a-line)}
+html body.admin-body .editor-toolbar button:hover{background:var(--a-or);color:var(--a-on)}
+html body.admin-body .builder-preview-panel{border:1px solid var(--a-line);border-radius:18px;overflow:hidden}
+html body.admin-body .preview-head{border-bottom:1px solid var(--a-line)}
+.a-top{border-bottom:1px solid var(--a-line);backdrop-filter:blur(14px)}
+.a-burger{border-radius:999px;border-width:1px}
+.login-card{border-radius:22px!important}
+@media(max-width:800px){html body.admin-body .panel{box-shadow:var(--a-glow)}}
+
+html body.admin-body .a-grid .panel,html body.admin-body .panel .a-grid,html body.admin-body .a-grid>.panel{box-shadow:var(--a-glow)!important}
+html body.admin-body .panel,html body.admin-body .stat{box-shadow:var(--a-glow)!important}
+html body.admin-body .panel .panel,html body.admin-body .brand-preview,html body.admin-body .theme-preview{box-shadow:none!important}
+html body.admin-body .studio-toolbar b,html body.admin-body .builder-toolbar b,html body.admin-body .preview-head b,html body.admin-body .studio-toolbar,html body.admin-body .builder-toolbar h3,html body.admin-body .builder-layout h3,html body.admin-body .panel h3,html body.admin-body .panel h4,html body.admin-body .panel strong,html body.admin-body .preview-head *{font-family:"Space Grotesk",sans-serif!important;text-transform:none!important}
+html body.admin-body .studio-toolbar,html body.admin-body .a-bars b,html body.admin-body .studio-toolbar small{font-weight:inherit}
+html body.admin-body .studio-toolbar{border-top:1px solid var(--a-line)}
+html body.admin-body .studio-toolbar b,html body.admin-body .builder-toolbar b,html body.admin-body .preview-head b{font-size:20px!important;font-weight:700!important;letter-spacing:-.03em!important;color:var(--a-ink)}
+html body.admin-body hr{border-top:1px solid var(--a-line)}
