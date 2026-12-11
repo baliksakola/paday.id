@@ -55,10 +55,10 @@ box(1.9,1.2,1.1,0xe86f7a,.2,.6,-4.4,g);box(1.3,.15,.9,0x2a2f45,.2,1.28,-4.4,g);c
 const disc=new T.Group();disc.position.set(.05,1.43,-4.4);g.add(disc);box(.25,.02,.05,0xffffff,.22,0,0,disc);
 
 g=item('portal','Portal','Semua tautan media sosial.');
-cyl(2.2,2.2,.05,0x6f5bd3,.2,.03,.2,g);cyl(1.7,1.7,.06,0x8e7cf0,.2,.04,.2,g);
+cyl(1.9,1.9,.05,0x6f5bd3,-1.3,.03,-.8,g);cyl(1.4,1.4,.06,0x8e7cf0,-1.3,.04,-.8,g);
 
 g=item('perjalanan','Perjalanan','Cerita gowes dan pengalaman.');
-const b=new T.Group();b.position.set(2.4,.8,2.8);b.rotation.y=-.25;g.add(b);
+const b=new T.Group();b.position.set(3.6,.8,3.9);b.rotation.y=-.25;g.add(b);
 [-1.15,1.15].forEach(x=>add(new T.TorusGeometry(.7,.07,10,40),0x1d2133,x,0,0,b));
 function tube(p,q,c){const a=new T.Vector3(...p,0),d=new T.Vector3(...q,0).sub(a),m=cyl(.055,.055,d.length(),c,0,0,0,b);m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())}
 const A=[-1.15,0],B=[-.15,0],C=[-.45,.9],D=[.75,.85];
@@ -92,7 +92,7 @@ const eyes=[-.12,.12].map(x=>add(new T.SphereGeometry(.045,8,8),0x1c1410,x,1.26,
 const legs=[-.2,.2].map(x=>{const g=grp(x,1.15,me);box(.26,.55,.3,0x2b3356,0,-.25,0,g);const s=grp(0,-.52,g);box(.24,.6,.26,0x2b3356,0,-.28,0,s);box(.26,.14,.42,0xffffff,0,-.57,.08,s);g.shin=s;return g});
 const arms=[-.47,.47].map(x=>{const g=grp(x,.8,body);box(.2,.75,.22,0x2f9e8f,0,-.33,0,g);add(new T.SphereGeometry(.12,12,10),0xd9a071,0,-.76,0,g);return g});
 const book=box(.5,.35,.08,0xffc857,0,.35,.62,body);
-const acts=[['type',-2.4,0,-1.57],['write',-2.4,-3.9,3.14],['read',3.1,-3.3,0],['dance',.2,-2.7,0],['fix',2.4,1.8,0],['wave',.2,.8,.75]];
+const acts=[['type',-2.4,0,-1.57],['write',-2.4,-3.9,3.14],['read',3.1,-3.3,0],['dance',.2,-2.7,0],['fix',3.5,2.6,0],['wave',.2,.8,.75]];
 let act=acts[5],path=[],until=3,prev=0;
 function live(now){const t=now/1000,dt=Math.min(.05,t-prev);prev=t;
 let arm=[0,0],leg=0,knee=0,y=1.15,lean=0,face=act[3],walk=false;
@@ -119,7 +119,7 @@ for(let i=0;i<PN;i++){pp.set([Math.random()*9-4.5,Math.random()*5,Math.random()*
 pg.setAttribute('position',new T.BufferAttribute(pp,3));
 const dust=new T.Points(pg,new T.PointsMaterial({color:0xfff0c8,size:.09,transparent:true,opacity:.55,depthWrite:false}));room.add(dust);
 // pin penunjuk
-const PINS={tentang:[-2.4,4.7,-4.8],tulisan:[3.2,5.4,-4.5],karya:[-4,3.7,0],musik:[.2,2.2,-4.4],portal:[1.9,.5,1.6],perjalanan:[2.4,2.4,2.8],kontak:[-3,1.9,3.4]};
+const PINS={tentang:[-2.4,4.7,-4.8],tulisan:[3.2,5.4,-4.5],karya:[-4,3.7,0],musik:[.2,2.2,-4.4],portal:[-1.3,.5,-.2],perjalanan:[3.6,2.4,3.9],kontak:[-3,1.9,3.4]};
 const pinBox=document.getElementById('pins'),pinEl={};
 function hint(){const t=document.getElementById('roomTip');if(t)t.classList.add('gone')}
 // interaksi
@@ -139,7 +139,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 let hovId=null;
 function glow(id,on){const g=items[id]?.g;if(!g)return;g.traverse(o=>{const m=o.material;if(m&&m.emissive){if(m.userData.e0===undefined)m.userData.e0=m.emissive.getHex();m.emissive.setHex(on?0x3a2a12:m.userData.e0)}})}
 function hov(id){if(id===hovId)return;if(hovId)glow(hovId,false);hovId=id;if(id)glow(id,true);for(const k in pinEl)pinEl[k].classList.toggle('hov',k===id);R.domElement.style.cursor=id?'pointer':''}
-const AREA={tentang:[-2.4,3.4,-4.9,2.4],tulisan:[3.2,2.5,-4.5,2.8],karya:[-4,2.2,0,2.6],musik:[.2,1,-4.4,1.9],portal:[.2,.1,.2,2.6],perjalanan:[2.4,.9,2.8,2.1],kontak:[-3,.8,3.4,1.7]};
+const AREA={tentang:[-2.4,3.4,-4.9,2.4],tulisan:[3.2,2.5,-4.5,2.8],karya:[-4,2.2,0,2.6],musik:[.2,1,-4.4,1.9],portal:[-1.3,.1,-.8,2],perjalanan:[3.6,.9,3.9,1.8],kontak:[-3,.8,3.4,1.7]};
 const HV=new T.Vector3();
 function hit(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);let o=ray.intersectObjects(room.children,true).map(h=>h.object).find(m=>m.visible!==false&&m.material&&!m.isPoints);while(o&&!o.userData.id)o=o.parent;if(o&&CFG[o.userData.id])return o.userData.id;
 // area sentuh diperluas: pilih benda terdekat di layar dalam radius
