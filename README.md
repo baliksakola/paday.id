@@ -54,4 +54,4 @@ Script akan meminta password melalui terminal. Gunakan password unik minimal 12 
 
 ## Status pengembangan
 
-Lihat `docs/tahap-1`, `docs/tahap-2`, `docs/tahap-3`, dan `docs/tahap-4`. Deployment belum dilakukan dan perubahan pengembangan berada di branch `rebuild/foundation`.
+Lihat `docs/struktur-proyek.md` serta `docs/tahap-2-halaman-bengkel.md`, `docs/tahap-3-halaman-konten.md`, dan `docs/tahap-4-panel-admin.md`. Deployment belum dilakukan dan perubahan pengembangan berada di branch `rebuild/foundation`.
