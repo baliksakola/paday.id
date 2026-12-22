@@ -1,0 +1,22 @@
+# PADAY.ID — root routing for Hostinger deployments
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Keep application code, database scripts, documentation, and uploads private.
+  RewriteRule ^(app|database|docs|storage)(/|$) - [F,L,NC]
+
+  # Route the domain root and all public paths into the public web directory.
+  RewriteRule ^$ public/ [L]
+  RewriteRule ^(.+)$ public/$1 [L]
+</IfModule>
+
+# Deny access to dotfiles and repository/configuration artifacts.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(env|ini|log|sql|md|bak|dist)$">
+  Require all denied
+</FilesMatch>
