@@ -2,7 +2,7 @@
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 require_once dirname(__DIR__) . '/app/core/Content.php';
 $slug = trim((string)($_GET['slug'] ?? ''));
-$article = $slug !== '' ? row("SELECT a.*, c.name AS category_name FROM articles a LEFT JOIN article_categories c ON c.id=a.category_id WHERE a.slug=? AND a.status='published' AND (a.published_at IS NULL OR a.published_at <= NOW()) LIMIT 1", [$slug]) : null;
+$article = $slug !== '' ? row("SELECT a.*, c.name AS category_name FROM articles a LEFT JOIN article_categories c ON c.id=a.category_id WHERE a.slug=? AND a.status IN ('published','scheduled') AND a.published_at IS NOT NULL AND a.published_at <= NOW() LIMIT 1", [$slug]) : null;
 http_response_code($article ? 200 : 404);
 site_header($article['title'] ?? 'Artikel tidak ditemukan','blog.php');
 ?>
