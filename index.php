@@ -1,20 +1,131 @@
 <?php
 require __DIR__ . '/app/bootstrap.php';
 track_page_view('/');
-$name=setting('profile_name','PADAY');
-$roomData=[
-'tentang'=>['name'=>'Tentang','text'=>setting('profile_bio','Guru matematika, pesepeda, penikmat hiphop.'),'url'=>url('hub.php?s=tentang')],
-'karya'=>['name'=>'Karya','text'=>setting('projects_heading','Proyek yang pernah saya bangun.'),'url'=>url('hub.php?s=karya')],
-'tulisan'=>['name'=>'Tulisan','text'=>setting('writing_heading','Catatan, ide, dan pemikiran.'),'url'=>url('hub.php?s=tulisan')],
-'perjalanan'=>['name'=>'Perjalanan','text'=>setting('timeline_heading','Cerita gowes dan pengalaman.'),'url'=>url('hub.php?s=perjalanan')],
-'portal'=>['name'=>'Portal','text'=>setting('portal_heading','Semua tautan media sosial.'),'url'=>url('hub.php?s=portal')],
-'musik'=>['name'=>'Musik','text'=>setting('music_title','Soundtrack hari ini.'),'url'=>url('hub.php?s=musik')],
-'kontak'=>['name'=>'Kontak','text'=>'Kirim pesan atau sekadar menyapa.','url'=>url('contact.php')]
-];
-foreach(['karya'=>'projects','tulisan'=>'writing','perjalanan'=>'timeline','portal'=>'portal','musik'=>'music'] as $id=>$key){if(setting('show_'.$key,'1')!=='1')unset($roomData[$id]);}
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14213d"><meta name="description" content="<?=e('Jelajahi ruang personal '.$name.' di PADAY.ID.')?>"><title><?=e(setting('site_title','PADAY.ID — Think. Ride. Create.'))?></title><link rel="stylesheet" href="<?=url('assets/room.css')?>"></head><body>
-<header class="room-head"><div><a class="room-brand" href="<?=url()?>">PADAY<span>.ID</span></a><p>RUANG PERSONAL · INTERACTIVE 3D</p></div></header>
-<div class="room-tip" id="roomTip">KETUK BENDA UNTUK MENJELAJAH</div><div class="room-intro"><b><?=e(mb_strtoupper($name))?></b><span><?=e(setting('profile_tagline','Guru Matematika • Penyuka Sepeda • Penikmat Hiphop'))?></span></div><div id="pins" class="room-pins" aria-hidden="false"></div><div id="roomFallback" class="room-fallback" hidden>Browser ini belum mendukung WebGL. Gunakan menu di bawah untuk membuka bagian website.</div>
-<div id="card" class="room-card" hidden></div><button id="menuBtn" class="room-menu" type="button" aria-expanded="false" aria-controls="nav"><span>MENU</span><i></i></button><nav id="nav" class="room-nav" aria-label="Jelajahi ruangan"></nav>
-<script type="application/json" id="roomData"><?=json_encode($roomData,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script><script src="<?=url('assets/room.js')?>"></script></body></html>
+$name = setting('profile_name', 'Dayang');
+$bio = setting('profile_bio', 'Guru matematika yang senang membangun website, mencoba teknologi, bersepeda, dan menyalurkan kreativitas lewat musik.');
+$tagline = setting('profile_tagline', 'Guru Matematika • Web Developer • Cyclist • HipHop Listener');
+$photo = setting('photo', '');
+$showProjects = setting('show_projects', '1') === '1';
+$showWriting = setting('show_writing', '1') === '1';
+$showTimeline = setting('show_timeline', '1') === '1';
+$showPortal = setting('show_portal', '1') === '1';
+$showMusic = setting('show_music', '1') === '1';
+$projects = $showProjects ? db()->query("SELECT * FROM projects WHERE status='published' ORDER BY sort_order,created_at DESC LIMIT 3")->fetchAll() : [];
+$posts = $showWriting ? db()->query("SELECT * FROM posts WHERE status='published' ORDER BY published_at DESC,id DESC LIMIT 4")->fetchAll() : [];
+$projectCount = (int)db()->query("SELECT COUNT(*) FROM projects WHERE status='published'")->fetchColumn();
+$postCount = (int)db()->query("SELECT COUNT(*) FROM posts WHERE status='published'")->fetchColumn();
+$timeline = json_decode(setting('timeline_items', '[]'), true);
+$timelineCount = is_array($timeline) ? count($timeline) : 0;
+$musicUrl = setting('music_url', '');
+$musicOk = filter_var($musicUrl, FILTER_VALIDATE_URL) && in_array(parse_url($musicUrl, PHP_URL_SCHEME), ['http','https'], true);
+?><!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
+<meta name="description" content="<?=e(excerpt($bio,155))?>">
+<meta property="og:title" content="<?=e(setting('site_title','PADAY.ID — Think. Ride. Create.'))?>">
+<meta property="og:description" content="<?=e(excerpt($bio,155))?>">
+<title><?=e(setting('site_title','PADAY.ID — Think. Ride. Create.'))?></title>
+<?=theme_head()?>
+<link rel="stylesheet" href="<?=url('assets/flat.css')?>">
+</head>
+<body id="top">
+<header class="flat-top">
+ <div class="flat-wrap flat-nav">
+  <a class="flat-brand" href="<?=url()?>">PADAY<span>.ID</span><small>THINK · RIDE · CREATE</small></a>
+  <nav class="flat-links" id="flatLinks" aria-label="Navigasi utama">
+   <a class="active" href="<?=url()?>">Beranda</a>
+   <a href="<?=url('hub.php?s=tentang')?>">Tentang</a>
+   <?php if($showProjects): ?><a href="<?=url('hub.php?s=karya')?>">Karya</a><?php endif ?>
+   <?php if($showWriting): ?><a href="<?=url('hub.php?s=tulisan')?>">Tulisan</a><?php endif ?>
+   <?php if($showTimeline): ?><a href="<?=url('hub.php?s=perjalanan')?>">Perjalanan</a><?php endif ?>
+   <?php if($showPortal): ?><a href="<?=url('hub.php?s=portal')?>">Portal</a><?php endif ?>
+   <a href="<?=url('contact.php')?>">Kontak</a>
+  </nav>
+  <div class="flat-tools"><?=site_tools()?></div>
+  <button class="flat-menu" id="flatMenu" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+ </div>
+</header>
+<main>
+ <section class="flat-wrap flat-hero">
+  <div class="flat-hero-copy">
+   <span class="flat-kicker">PERSONAL SPACE / PADAY.ID</span>
+   <h1>Ruang untuk<br>berpikir, <em>berkarya,</em><br>dan bereksperimen.</h1>
+   <p class="flat-lead"><?=e(setting('home_hero_support', $bio))?></p>
+   <div class="flat-actions">
+    <a class="flat-btn" href="<?=url('hub.php?s=karya')?>">Jelajahi karya <span>↗</span></a>
+    <a class="flat-btn secondary" href="<?=url('hub.php?s=tentang')?>">Kenali saya</a>
+   </div>
+  </div>
+  <div class="flat-hero-art" aria-label="Profil <?=e($name)?>">
+   <div class="flat-portrait">
+    <?php if($photo): ?><img src="<?=url($photo)?>" alt="Foto <?=e($name)?>"><?php else: ?><div class="flat-avatar" aria-hidden="true">D.</div><?php endif ?>
+   </div>
+   <div class="flat-art-label"><?=e($name)?><span><?=e($tagline)?></span></div>
+  </div>
+ </section>
+
+ <div class="flat-wrap flat-stats" aria-label="Ringkasan konten">
+  <div class="flat-stat"><b><?=number_format($projectCount)?></b><span>Proyek dipublikasikan</span></div>
+  <div class="flat-stat"><b><?=number_format($postCount)?></b><span>Catatan & artikel</span></div>
+  <div class="flat-stat"><b><?=number_format($timelineCount)?></b><span>Jejak perjalanan</span></div>
+ </div>
+
+ <section class="flat-wrap flat-categories" aria-label="Jelajahi PADAY.ID">
+  <a class="flat-category cat-a" href="<?=url('hub.php?s=karya')?>"><span class="cat-icon">⌘</span><b>Aplikasi & Karya</b><small>Produk digital dan eksperimen</small></a>
+  <a class="flat-category cat-b" href="<?=url('hub.php?s=musik')?>"><span class="cat-icon">♫</span><b>Musik</b><small>Hip-hop, beat, dan inspirasi</small></a>
+  <a class="flat-category cat-c" href="<?=url('hub.php?s=perjalanan')?>"><span class="cat-icon">↗</span><b>Perjalanan</b><small>Cerita, pengalaman, dan gowes</small></a>
+  <a class="flat-category cat-d" href="<?=url('hub.php?s=tulisan')?>"><span class="cat-icon">✎</span><b>Tulisan</b><small>Catatan dan pemikiran</small></a>
+  <a class="flat-category cat-e" href="<?=url('hub.php?s=portal')?>"><span class="cat-icon">◎</span><b>Temukan Saya</b><small>Portal dan media sosial</small></a>
+ </section>
+
+ <?php if($showProjects): ?>
+ <section class="flat-wrap flat-section flat-reveal" id="projects">
+  <div class="flat-section-head"><div><span class="flat-eyebrow">SELECTED WORKS / 01</span><h2><?=e(setting('projects_heading','Proyek yang sedang dan pernah saya bangun.'))?></h2><p>Beberapa karya dan eksperimen digital.</p></div><a class="flat-more" href="<?=url('hub.php?s=karya')?>">Semua proyek ↗</a></div>
+  <div class="flat-grid">
+   <?php foreach($projects as $p): ?>
+   <article class="flat-card">
+    <div class="flat-card-media"><?php if($p['image']): ?><img src="<?=url($p['image'])?>" alt="<?=e($p['title'])?>" loading="lazy"><?php else: ?><span class="flat-card-placeholder">▦</span><?php endif ?></div>
+    <div class="flat-card-body"><span class="flat-card-meta"><?=e($p['category'])?></span><h3><a href="<?=url('project.php?id='.(int)$p['id'])?>"><?=e($p['title'])?></a></h3><p><?=e(excerpt($p['description'],125))?></p><a class="flat-read" href="<?=url('project.php?id='.(int)$p['id'])?>">LIHAT DETAIL ↗</a></div>
+   </article>
+   <?php endforeach ?>
+   <?php if(!$projects): ?><div class="flat-empty">Proyek yang dipublikasikan akan tampil di bagian ini.</div><?php endif ?>
+  </div>
+ </section>
+ <?php endif ?>
+
+ <?php if($showWriting): ?>
+ <section class="flat-wrap flat-section flat-reveal" id="writing">
+  <div class="flat-section-head"><div><span class="flat-eyebrow">LATEST NOTES / 02</span><h2><?=e(setting('writing_heading','Catatan terbaru'))?></h2><p>Ide, proses belajar, dan hal-hal yang ingin dibagikan.</p></div><a class="flat-more" href="<?=url('hub.php?s=tulisan')?>">Semua tulisan ↗</a></div>
+  <div class="flat-notes">
+   <?php foreach($posts as $post): ?>
+   <a class="flat-note" href="<?=url('article.php?slug='.rawurlencode($post['slug']))?>">
+    <span class="flat-note-icon">✎</span><span><small><?=e(date('d M Y',strtotime($post['published_at'] ?: $post['created_at'])))?> · <?=e($post['category'])?></small><b><?=e($post['title'])?></b><p><?=e(excerpt($post['content'],115))?></p></span>
+   </a>
+   <?php endforeach ?>
+   <?php if(!$posts): ?><div class="flat-empty">Catatan terbaru akan tampil di bagian ini.</div><?php endif ?>
+  </div>
+ </section>
+ <?php endif ?>
+
+ <section class="flat-wrap flat-about flat-reveal">
+  <div><span class="flat-eyebrow" style="color:#83d7c6">ABOUT THIS SPACE</span><h2><?=e(setting('home_contact_title','Dibuat dari rasa ingin tahu.'))?></h2><p><?=e($bio)?></p></div>
+  <a class="flat-btn" href="<?=url('contact.php')?>"><?=e(setting('home_contact_button','Hubungi saya'))?> ↗</a>
+ </section>
+
+ <?php if($showMusic && $musicOk): ?>
+ <section class="flat-wrap flat-section flat-reveal">
+  <div class="flat-section-head"><div><span class="flat-eyebrow">NOW PLAYING / 03</span><h2><?=e(setting('music_title','Music corner'))?></h2><p><?=e(setting('music_caption','Good beats · Good thoughts · Good day'))?></p></div><a class="flat-more" href="<?=url('hub.php?s=musik')?>">Music corner ↗</a></div>
+  <a class="flat-btn secondary" href="<?=e($musicUrl)?>" target="_blank" rel="noopener noreferrer">Buka playlist eksternal ↗</a>
+ </section>
+ <?php endif ?>
+</main>
+<footer class="flat-footer"><div class="flat-wrap flat-footer-row"><p>© <?=date('Y')?> <?=e($name)?> · <?=e(setting('footer_note','Think. Ride. Create.'))?></p><nav class="flat-footer-nav"><a href="<?=url('hub.php?s=tentang')?>">Tentang</a><a href="<?=url('hub.php?s=karya')?>">Karya</a><a href="<?=url('hub.php?s=tulisan')?>">Tulisan</a><a href="<?=url('hub.php?s=portal')?>">Portal</a><a href="<?=url('contact.php')?>">Kontak</a><a href="#top">Kembali ke atas ↑</a></nav></div></footer>
+<script src="<?=url('assets/app.js')?>"></script>
+<script>
+(()=>{const menu=document.getElementById('flatMenu'),links=document.getElementById('flatLinks');if(menu&&links){menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',open?'true':'false');menu.textContent=open?'×':'☰'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}))}
+const items=document.querySelectorAll('.flat-reveal');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.08});items.forEach(item=>io.observe(item))}else items.forEach(item=>item.classList.add('visible'));
+})();
+</script>
+</body></html>
