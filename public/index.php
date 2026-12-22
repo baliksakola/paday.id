@@ -141,7 +141,7 @@
               <text class="hit-label" x="686" y="176">02 / RANGKA</text>
             </g>
             <g class="hotspot" data-menu="blog" tabindex="0" role="button" aria-label="Buka Blog dan Materi Matematika">
-              <circle class="hit-ring" cx="719" cy="91" r="43"/>
+              <circle class="hit-ring" cx="719" cy="91" r="22"/>
               <circle class="hit-dot" cx="719" cy="91" r="7"/>
               <path class="hit-line" d="M760 72L815 45H888"/>
               <text class="hit-label" x="895" y="41">03 / LAMPU</text>
@@ -153,7 +153,7 @@
               <text class="hit-label" x="944" y="454">04 / RODA</text>
             </g>
             <g class="hotspot" data-menu="contact" tabindex="0" role="button" aria-label="Buka Kontak">
-              <circle class="hit-ring" cx="674" cy="91" r="35"/>
+              <circle class="hit-ring" cx="674" cy="91" r="22"/>
               <circle class="hit-dot" cx="674" cy="91" r="6"/>
               <path class="hit-line" d="M645 65L610 38H535"/>
               <text class="hit-label" x="528" y="34" text-anchor="end">05 / BEL</text>
