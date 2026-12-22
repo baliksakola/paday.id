@@ -1,0 +1,4 @@
+/* Phase 28 — small visual refinements for tracked conversion components */
+.home-promo-banner[data-home-promo-banner]{scroll-margin-top:100px}
+.home-promo-cta:focus-visible,.home-product-action:focus-visible,.home-quick-view-trigger:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.home-promo-banner,.home-promo-cta{scroll-behavior:auto;transition:none}}

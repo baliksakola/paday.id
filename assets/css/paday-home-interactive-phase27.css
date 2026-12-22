@@ -1,0 +1,28 @@
+/* Phase 27 — Homepage promotion and conversion components */
+.home-promo-wrap{padding:clamp(1.2rem,3vw,2.5rem) 0 1rem}
+.home-promo-banner{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:clamp(1.4rem,4vw,3.5rem);align-items:center;padding:clamp(1.5rem,4vw,3.2rem);border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));border-radius:calc(var(--r,18px) + 10px);background:radial-gradient(circle at 90% 15%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 36%),linear-gradient(125deg,var(--surface),color-mix(in srgb,var(--soft) 76%,var(--surface)));box-shadow:var(--shadow,0 16px 45px rgba(0,0,0,.08))}
+.home-promo-banner:after{content:"";position:absolute;z-index:-1;width:250px;height:250px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:50%;right:-90px;bottom:-145px;box-shadow:0 0 0 24px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 50px color-mix(in srgb,var(--accent) 4%,transparent)}
+.home-promo-label,.home-promo-countdown-title{display:inline-flex;align-items:center;gap:.55rem;font-size:.7rem;font-weight:850;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.home-promo-label i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 15%,transparent)}
+.home-promo-copy h2{max-width:720px;margin:.8rem 0 .55rem;font-size:clamp(1.8rem,4.3vw,3.4rem);line-height:1.06;letter-spacing:-.045em;color:var(--text)}
+.home-promo-copy p{max-width:660px;margin:0 0 1.25rem;color:var(--text2);line-height:1.7}
+.home-promo-cta{display:inline-flex;align-items:center;gap:.8rem;padding:.85rem 1.2rem;border-radius:999px;background:var(--accent);color:#fff!important;font-weight:800;text-decoration:none;box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 24%,transparent);transition:transform .2s ease,box-shadow .2s ease}
+.home-promo-cta:hover{transform:translateY(-3px);box-shadow:0 14px 28px color-mix(in srgb,var(--accent) 30%,transparent)}
+.home-promo-side{display:flex;justify-content:center;align-items:center;min-height:150px}
+.home-promo-countdown{width:100%;max-width:410px;padding:1.15rem;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(12px)}
+.home-promo-countdown-title{font-size:.64rem;letter-spacing:.12em}
+.home-promo-time{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.8rem}
+.home-promo-time>span{display:grid;gap:.15rem;min-width:0;text-align:center;flex:1}
+.home-promo-time b{font-size:clamp(1.45rem,3vw,2.4rem);font-variant-numeric:tabular-nums;line-height:1.1;color:var(--text)}
+.home-promo-time small{font-size:.68rem;color:var(--text2)}
+.home-promo-time>i{font-style:normal;font-weight:800;color:var(--accent);transform:translateY(-7px)}
+.home-promo-mark{display:grid;place-items:center;width:145px;height:145px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));background:color-mix(in srgb,var(--accent) 10%,var(--surface));font-size:5rem;font-weight:900;line-height:1;color:var(--accent);transform:rotate(-10deg)}
+.home-promo-mark span{position:absolute;font-size:1.6rem;transform:translate(48px,-45px);color:var(--text)}
+.home-conversion-shelf{padding:clamp(2.2rem,5vw,4rem) 0}
+.home-conversion-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.home-conversion-grid .prob{min-width:0}
+.home-conversion-grid .prob .btns{flex-wrap:wrap}
+.home-conversion-grid .prob .btns>.btn{flex:1 1 100%}
+@media(max-width:900px){.home-promo-banner{grid-template-columns:1fr}.home-promo-side{justify-content:flex-start;min-height:unset}.home-promo-countdown{max-width:460px}.home-promo-mark{width:105px;height:105px;font-size:3.8rem}.home-conversion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.home-promo-wrap{padding-top:1rem}.home-promo-banner{padding:1.25rem;border-radius:18px;gap:1.3rem}.home-promo-copy h2{font-size:1.85rem}.home-promo-time{gap:.2rem}.home-promo-time b{font-size:1.5rem}.home-promo-time small{font-size:.62rem}.home-conversion-grid{gap:.7rem}.home-conversion-grid .prob{padding:.65rem}.home-conversion-grid .prob .btns{gap:.45rem}.home-conversion-grid .prob .btns .btn{font-size:.78rem;padding:.65rem .7rem}}
+@media(prefers-reduced-motion:reduce){.home-promo-cta{transition:none}}

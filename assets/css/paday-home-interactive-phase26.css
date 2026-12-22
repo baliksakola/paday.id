@@ -1,0 +1,25 @@
+/* PADAY.ID PHASE 26 — smart product experience */
+.home-personal-shelves{display:grid;gap:1.6rem;margin-top:clamp(1.8rem,4vw,3rem)}
+.home-personal-shelf,.home-smart-products{min-width:0}
+.home-personal-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.home-personal-heading h2,.home-personal-heading h3{margin:.15rem 0 0;color:var(--df-ink,var(--text));font-size:clamp(1.25rem,2.5vw,1.8rem);letter-spacing:-.035em}
+.home-personal-heading p:not(.creative-kicker){margin:.35rem 0 0;color:var(--df-muted,var(--muted));font-size:.86rem}
+.home-personal-heading>button{border:1px solid var(--df-line,var(--line));border-radius:999px;padding:.5rem .8rem;background:transparent;color:var(--df-muted,var(--muted));font:inherit;font-size:.75rem;font-weight:800;cursor:pointer}
+.home-personal-heading>button:hover{border-color:var(--df-accent,var(--accent));color:var(--df-accent,var(--accent))}
+.home-mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.home-mini-card{position:relative;min-width:0;border:1px solid var(--df-line,var(--line));border-radius:15px;background:var(--df-card,var(--elev));overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.home-mini-card:hover{transform:translateY(-3px);border-color:var(--df-accent,var(--accent));box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.home-mini-card-link{display:flex;align-items:center;gap:.75rem;min-height:92px;padding:.7rem;color:inherit;text-decoration:none}
+.home-mini-card-link>img{width:72px;height:72px;flex:0 0 72px;object-fit:cover;border-radius:10px;background:var(--df-surface,var(--surface))}
+.home-mini-card-copy{display:grid;gap:.22rem;min-width:0}
+.home-mini-card-copy small{color:var(--df-muted,var(--muted));font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-mini-card-copy b{font-size:.83rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-mini-card-copy strong{font-size:.78rem;color:var(--df-accent,var(--accent))}
+.home-mini-badge{position:absolute;top:.45rem;right:.45rem;padding:.2rem .4rem;border-radius:999px;background:var(--df-surface,var(--surface));color:var(--df-muted,var(--muted));font-size:.58rem;font-weight:850}
+.home-smart-products{padding:clamp(2.2rem,5vw,4rem) 0;background:var(--df-surface,var(--surface))}
+.home-smart-products+.home-smart-products{padding-top:0}
+.home-smart-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.home-smart-grid .prob{min-width:0}
+@media(max-width:900px){.home-mini-grid,.home-smart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.home-mini-grid{grid-template-columns:1fr}.home-mini-card-link{min-height:80px}.home-mini-card-link>img{width:62px;height:62px;flex-basis:62px}.home-smart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.home-personal-heading{align-items:flex-start}.home-personal-heading>button{flex:0 0 auto}.home-personal-heading .home-discovery-all{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.home-mini-card{transition:none}.home-mini-card:hover{transform:none}}
