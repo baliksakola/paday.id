@@ -62,3 +62,5 @@
 .page-footer{margin-top:20px}
 @media(max-width:800px){.page-topbar{align-items:flex-start;flex-direction:column;padding:16px 0}.page-topbar nav{justify-content:flex-start}.page-topbar nav a{padding:7px 8px}.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-layout{grid-template-columns:1fr}}
 @media(max-width:560px){.content-grid{grid-template-columns:1fr}.portal-grid{grid-template-columns:1fr}.page-main{padding-top:28px}.page-hero h1{letter-spacing:-1.8px}.article-item{grid-template-columns:1fr}.article-date{order:-1}}
+
+.article-cover{display:block;width:100%;max-height:440px;object-fit:cover;margin:0 0 25px;border:1px solid var(--line)}
