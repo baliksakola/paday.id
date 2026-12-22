@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
                     Validator::required((string)($_POST['display_name']??''),'Nama tampilan',100),
                     Validator::required((string)($_POST['professional_title']??''),'Jabatan',190),
                     trim((string)($_POST['short_bio']??'')),trim((string)($_POST['full_bio']??'')),
-                    trim((string)($_POST['email']??'')) ?: null,trim((string)($_POST['phone']??'')) ?: null,
+                    (trim((string)($_POST['email']??'')) !== '' ? Validator::email((string)$_POST['email']) : null),trim((string)($_POST['phone']??'')) ?: null,
                     trim((string)($_POST['whatsapp']??'')) ?: null,trim((string)($_POST['address']??'')) ?: null
                 ];
                 if($profilePhoto)$profileArgs[]=$profilePhoto;
