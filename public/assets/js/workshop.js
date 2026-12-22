@@ -82,7 +82,7 @@
       });
     } catch (_) { /* Audio is optional; navigation must still work. */ }
   }
-  document.querySelectorAll('[data-menu="contact"]').forEach(control => {
+  document.querySelectorAll('.hotspot[data-menu="contact"]').forEach(control => {
     control.addEventListener('click', ringBell);
   });
   const year = document.getElementById('year');
