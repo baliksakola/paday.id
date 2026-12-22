@@ -10,9 +10,9 @@ site_header($article['title'] ?? 'Artikel tidak ditemukan','blog.php');
 <?php else: ?>
 <article><header class="page-hero"><p class="eyebrow"><?= e(strtoupper($article['category_name'] ?? 'CATATAN')) ?> · <?= e($article['published_at'] ? date('d M Y', strtotime($article['published_at'])) : '') ?></p><h1><?= e($article['title']) ?></h1><p><?= e($article['excerpt']) ?></p></header>
 <div class="article-body"><?php
-// The admin editor must sanitize body_html with an allowlist before saving.
-// Escape as a safe default until the admin-side sanitizer is implemented.
-echo nl2br(e(strip_tags((string)($article['body_html'] ?? ''), '<p><br><h2><h3><ul><ol><li><strong><b><em><i><blockquote><pre><code>')));
+// Render article body as escaped text until an allowlist HTML sanitizer is
+// implemented in the admin workflow. This prevents stored markup/XSS execution.
+echo nl2br(e(strip_tags((string)($article['body_html'] ?? ''))));
 ?></div>
 <?php if (!empty($article['math_source'])): ?><section class="content-card" style="margin-top:30px"><small>SUMBER RUMUS MATEMATIKA (LATEX)</small><p><code><?= e($article['math_source']) ?></code></p></section><?php endif; ?>
 </article><?php endif; ?>
