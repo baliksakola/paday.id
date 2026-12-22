@@ -18,7 +18,7 @@ function admin_redirect(string $section): never {
     exit;
 }
 $section = (string)($_GET['section'] ?? 'dashboard');
-$allowedSections = ['dashboard','profile','projects','articles','links','messages','media'];
+$allowedSections = ['dashboard','profile','projects','articles','links','messages','media','security'];
 if (!in_array($section,$allowedSections,true)) $section='dashboard';
 $notice = '';
 $error = '';
@@ -29,6 +29,23 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         $action=(string)($_POST['action'] ?? '');
         $adminId=(int)Auth::user()['id'];
         switch ($action) {
+            case 'change_password':
+                $currentPassword=(string)($_POST['current_password']??'');
+                $newPassword=(string)($_POST['new_password']??'');
+                $confirmPassword=(string)($_POST['confirm_password']??'');
+                $account=$pdo->prepare('SELECT password_hash FROM admins WHERE id=? AND is_active=1 LIMIT 1');
+                $account->execute([$adminId]);
+                $accountRow=$account->fetch();
+                if(!$accountRow || !password_verify($currentPassword,(string)$accountRow['password_hash'])) {
+                    throw new RuntimeException('Password saat ini tidak benar.');
+                }
+                if(strlen($newPassword)<12) throw new RuntimeException('Password baru minimal 12 karakter.');
+                if($newPassword!==$confirmPassword) throw new RuntimeException('Konfirmasi password baru tidak sama.');
+                if($newPassword===$currentPassword) throw new RuntimeException('Password baru harus berbeda dari password saat ini.');
+                $pdo->prepare('UPDATE admins SET password_hash=? WHERE id=?')->execute([password_hash($newPassword,PASSWORD_DEFAULT),$adminId]);
+                session_regenerate_id(true);
+                $notice='Password berhasil diperbarui.';
+                break;
             case 'save_profile':
                 $profilePhoto=Upload::image($_FILES['photo']??[], $adminId);
                 $stmt=$pdo->prepare('UPDATE profile SET full_name=?,display_name=?,professional_title=?,short_bio=?,full_bio=?,email=?,phone=?,whatsapp=?,address=?'.($profilePhoto?',photo_media_id=?':'').' WHERE id=1');
@@ -140,6 +157,9 @@ echo '<div class="admin-content">';
 if($notice)admin_notice($notice);
 if($error)admin_notice($error,true);
 
+if($section==='security'){
+ echo '<section class="admin-panel"><h2>Ganti password admin</h2><p class="admin-muted">Gunakan password unik minimal 12 karakter. Jangan gunakan kembali password dari akun lain.</p><form class="admin-form" method="post" autocomplete="off">'.Csrf::field().'<input type="hidden" name="action" value="change_password"><label class="full">Password saat ini<input type="password" name="current_password" autocomplete="current-password" required></label><label>Password baru<input type="password" name="new_password" minlength="12" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" minlength="12" autocomplete="new-password" required></label><button class="admin-button" type="submit">PERBARUI PASSWORD</button></form></section>';
+}
 if($section==='dashboard'){
  $counts=[
  'Proyek'=> (int)($pdo->query('SELECT COUNT(*) FROM projects')->fetchColumn()),
