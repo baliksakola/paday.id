@@ -8,7 +8,7 @@ site_header($article['title'] ?? 'Artikel tidak ditemukan','blog.php');
 <div class="breadcrumb"><a href="blog.php">BLOG & MATERI</a><span>/</span><span><?= e($article['category_name'] ?? '404') ?></span></div>
 <?php if (!$article): ?><section class="page-hero"><h1>Artikel tidak <em>ditemukan.</em></h1><p>Artikel mungkin belum dipublikasikan atau alamatnya tidak sesuai.</p><p><a class="text-link" href="blog.php">← Kembali ke blog</a></p></section>
 <?php else: ?>
-<article><header class="page-hero"><p class="eyebrow"><?= e(strtoupper($article['category_name'] ?? 'CATATAN')) ?> · <?= e($article['published_at'] ? date('d M Y', strtotime($article['published_at'])) : '') ?></p><h1><?= e($article['title']) ?></h1><p><?= e($article['excerpt']) ?></p></header>
+<article><?php if (!empty($article['cover_media_id'])): ?><img class="article-cover" src="<?= e(page_url('media.php?id='.(int)$article['cover_media_id'])) ?>" alt="<?= e($article['title']) ?>"><?php endif; ?><header class="page-hero"><p class="eyebrow"><?= e(strtoupper($article['category_name'] ?? 'CATATAN')) ?> · <?= e($article['published_at'] ? date('d M Y', strtotime($article['published_at'])) : '') ?></p><h1><?= e($article['title']) ?></h1><p><?= e($article['excerpt']) ?></p></header>
 <div class="article-body"><?php
 // Render article body as escaped text until an allowlist HTML sanitizer is
 // implemented in the admin workflow. This prevents stored markup/XSS execution.
