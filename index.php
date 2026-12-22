@@ -50,19 +50,23 @@ $musicOk = filter_var($musicUrl, FILTER_VALIDATE_URL) && in_array(parse_url($mus
 <main>
  <section class="flat-wrap flat-hero">
   <div class="flat-hero-copy">
-   <span class="flat-kicker">PERSONAL SPACE / PADAY.ID</span>
-   <h1>Ruang untuk<br>berpikir, <em>berkarya,</em><br>dan bereksperimen.</h1>
-   <p class="flat-lead"><?=e(setting('home_hero_support', $bio))?></p>
+   <span class="flat-kicker">PADAY.ID / PERSONAL FIELD NOTES</span>
+   <h1>Mengajar.<br><em>Membangun.</em><br>Mengayuh.</h1>
+   <p class="flat-lead"><?=e(setting('home_hero_support', 'Saya mengajar matematika, membangun hal-hal digital, dan mengumpulkan cerita lewat perjalanan dengan dua roda.'))?></p>
+   <div class="flat-identity-line"><span>01 / CLASSROOM</span><span>02 / DIGITAL LAB</span><span>03 / OPEN ROAD</span></div>
    <div class="flat-actions">
     <a class="flat-btn" href="<?=url('hub.php?s=karya')?>">Jelajahi karya <span>↗</span></a>
     <a class="flat-btn secondary" href="<?=url('hub.php?s=tentang')?>">Kenali saya</a>
    </div>
   </div>
   <div class="flat-hero-art" aria-label="Profil <?=e($name)?>">
+   <span class="flat-hero-index">FIELD NOTES — 001</span>
+   <div class="flat-hero-wheel" aria-hidden="true"></div>
    <div class="flat-portrait">
     <?php if($photo): ?><img src="<?=url($photo)?>" alt="Foto <?=e($name)?>"><?php else: ?><div class="flat-avatar" aria-hidden="true">D.</div><?php endif ?>
    </div>
-   <div class="flat-art-label"><?=e($name)?><span><?=e($tagline)?></span></div>
+   <div class="flat-art-label"><b><?=e($name)?></b><span><?=e($tagline)?></span></div>
+   <div class="flat-hero-sticker">THINK<br>RIDE<br>CREATE<span>EST. PADAY</span></div>
   </div>
  </section>
 
