@@ -1,5 +1,6 @@
 <?php
 require_once dirname(__DIR__) . '/app/bootstrap.php';
+require_once dirname(__DIR__) . '/app/core/Content.php';
 $slug = trim((string)($_GET['slug'] ?? ''));
 $article = $slug !== '' ? row("SELECT a.*, c.name AS category_name FROM articles a LEFT JOIN article_categories c ON c.id=a.category_id WHERE a.slug=? AND a.status='published' AND (a.published_at IS NULL OR a.published_at <= NOW()) LIMIT 1", [$slug]) : null;
 http_response_code($article ? 200 : 404);
@@ -10,10 +11,9 @@ site_header($article['title'] ?? 'Artikel tidak ditemukan','blog.php');
 <?php else: ?>
 <article><?php if (!empty($article['cover_media_id'])): ?><img class="article-cover" src="<?= e(page_url('media.php?id='.(int)$article['cover_media_id'])) ?>" alt="<?= e($article['title']) ?>"><?php endif; ?><header class="page-hero"><p class="eyebrow"><?= e(strtoupper($article['category_name'] ?? 'CATATAN')) ?> · <?= e($article['published_at'] ? date('d M Y', strtotime($article['published_at'])) : '') ?></p><h1><?= e($article['title']) ?></h1><p><?= e($article['excerpt']) ?></p></header>
 <div class="article-body"><?php
-// Render article body as escaped text until an allowlist HTML sanitizer is
-// implemented in the admin workflow. This prevents stored markup/XSS execution.
-echo nl2br(e(strip_tags((string)($article['body_html'] ?? ''))));
+echo Content::sanitizeArticleHtml((string)($article['body_html'] ?? ''));
 ?></div>
-<?php if (!empty($article['math_source'])): ?><section class="content-card" style="margin-top:30px"><small>SUMBER RUMUS MATEMATIKA (LATEX)</small><p><code><?= e($article['math_source']) ?></code></p></section><?php endif; ?>
+<?php if (!empty($article['math_source'])): ?><section class="content-card math-card" style="margin-top:30px"><small>RUMUS MATEMATIKA</small><div class="math-render">\\[<?= e($article['math_source']) ?>\\]</div></section><?php endif; ?>
 </article><?php endif; ?>
+<?php if ($article && !empty($article['math_source'])): ?><script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><?php endif; ?>
 <?php site_footer(); ?>
