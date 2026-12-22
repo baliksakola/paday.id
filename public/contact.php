@@ -9,10 +9,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim((string)($_POST['email'] ?? ''));
     $subject = trim((string)($_POST['subject'] ?? ''));
     $message = trim((string)($_POST['message'] ?? ''));
-    if ($name === '' || mb_strlen($name) > 140) $errors[] = 'Nama wajib diisi (maksimal 140 karakter).';
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 190) $errors[] = 'Alamat email tidak valid.';
-    if ($subject === '' || mb_strlen($subject) > 190) $errors[] = 'Subjek wajib diisi (maksimal 190 karakter).';
-    if ($message === '' || mb_strlen($message) > 5000) $errors[] = 'Pesan wajib diisi (maksimal 5.000 karakter).';
+    if ($name === '' || strlen($name) > 140) $errors[] = 'Nama wajib diisi (maksimal 140 karakter).';
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) $errors[] = 'Alamat email tidak valid.';
+    if ($subject === '' || strlen($subject) > 190) $errors[] = 'Subjek wajib diisi (maksimal 190 karakter).';
+    if ($message === '' || strlen($message) > 5000) $errors[] = 'Pesan wajib diisi (maksimal 5.000 karakter).';
     if (!$errors) {
         $pdo = db();
         if (!$pdo) $errors[] = 'Layanan pesan sedang belum tersedia. Silakan hubungi melalui email atau WhatsApp.';
