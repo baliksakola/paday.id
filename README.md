@@ -11,7 +11,7 @@ Website personal Dani Yayang Abdullah: profil/CV, portofolio, blog dan materi ma
 
 ## Struktur aplikasi
 
-Kode website publik berada di `public/`. Arahkan document root domain ke folder tersebut. Folder `app/`, `database/`, dan `storage/` sebaiknya berada di luar document root.
+Kode website publik berada di `public/`. Pada deployment Hostinger Git dengan source directory `./` dan root directory `public_html`, file `.htaccess` di root repository meneruskan permintaan publik ke folder `public/` serta menolak akses langsung ke `app/`, `database/`, `docs/`, dan `storage/`. Jika hosting memungkinkan pengaturan document root langsung ke `public/`, itu tetap pilihan yang lebih baik. Jangan mengubah source directory menjadi `./public` saja karena aplikasi juga membutuhkan folder `app/`.
 
 ## Setup lokal
 
