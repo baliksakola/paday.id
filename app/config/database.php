@@ -19,7 +19,8 @@ function database_connection(): ?PDO
     if ($host === '' || $name === '' || $user === '') return null;
 
     try {
-        $dsn = 'mysql:host=' . $host . ';dbname=' . $name . ';charset=utf8mb4';
+        $port = getenv('DB_PORT') ?: '3306';
+        $dsn = 'mysql:host=' . $host . ';port=' . $port . ';dbname=' . $name . ';charset=utf8mb4';
         $pdo = new PDO($dsn, $user, $pass, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
