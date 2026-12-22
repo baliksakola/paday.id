@@ -64,3 +64,19 @@ a.tile:hover{transform:translateY(-4px)}
 .footer-code,.footer p{color:var(--muted)}
 .footer-code{font-size:12px}
 .footer-brand{color:var(--ink)}
+
+/* Sepeda interaktif */
+.tile-bike{background:#fff;border-radius:28px;padding:24px;margin-bottom:20px}
+.tile-bike svg{display:block;width:100%;max-height:520px}
+.tile-bike .tire{fill:none;stroke:var(--ink);stroke-width:18}
+.tile-bike .rim{fill:none;stroke:#b7bccd;stroke-width:5}
+.tile-bike .spokes{fill:none;stroke:#b7bccd;stroke-width:3}
+.tile-bike .hub{fill:var(--ink)}
+.tile-bike .frame{fill:none;stroke:#2b3bd6;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.tile-bike .metal,.tile-bike .ring{fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+.tile-bike .seat,.tile-bike .lamp,.tile-bike .bell{fill:var(--ink)}
+.part line{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 5}
+.part .dot,.part rect{stroke:var(--ink);stroke-width:2}
+.part text{fill:var(--ink);font:700 18px var(--sans);text-anchor:middle}
+.part:hover rect,.part:hover .dot,.part:focus-visible rect{stroke-width:5}
+@media(max-width:700px){.tile-bike{padding:12px}.part line,.part rect,.part text{display:none}.part .dot{r:24px}}
