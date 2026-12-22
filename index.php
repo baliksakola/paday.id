@@ -50,23 +50,36 @@ $musicOk = filter_var($musicUrl, FILTER_VALIDATE_URL) && in_array(parse_url($mus
 <main>
  <section class="flat-wrap flat-hero">
   <div class="flat-hero-copy">
-   <span class="flat-kicker">PADAY.ID / PERSONAL FIELD NOTES</span>
-   <h1>Mengajar.<br><em>Membangun.</em><br>Mengayuh.</h1>
-   <p class="flat-lead"><?=e(setting('home_hero_support', 'Saya mengajar matematika, membangun hal-hal digital, dan mengumpulkan cerita lewat perjalanan dengan dua roda.'))?></p>
-   <div class="flat-identity-line"><span>01 / CLASSROOM</span><span>02 / DIGITAL LAB</span><span>03 / OPEN ROAD</span></div>
+   <span class="flat-kicker">PADAY.ID / PEDAL-POWERED PERSONAL JOURNAL</span>
+   <h1>Hidup di antara<br><em>pedal</em> dan pixel.</h1>
+   <p class="flat-lead"><?=e(setting('home_hero_support', 'Guru matematika di hari kerja. Perakit ide digital kapan saja. Penjelajah jalanan setiap ada kesempatan.'))?></p>
+   <div class="flat-identity-line"><span>TEACH THE MIND</span><span>BUILD THE WEB</span><span>RIDE THE ROAD</span></div>
    <div class="flat-actions">
     <a class="flat-btn" href="<?=url('hub.php?s=karya')?>">Jelajahi karya <span>↗</span></a>
     <a class="flat-btn secondary" href="<?=url('hub.php?s=tentang')?>">Kenali saya</a>
    </div>
   </div>
-  <div class="flat-hero-art" aria-label="Profil <?=e($name)?>">
-   <span class="flat-hero-index">FIELD NOTES — 001</span>
-   <div class="flat-hero-wheel" aria-hidden="true"></div>
-   <div class="flat-portrait">
-    <?php if($photo): ?><img src="<?=url($photo)?>" alt="Foto <?=e($name)?>"><?php else: ?><div class="flat-avatar" aria-hidden="true">D.</div><?php endif ?>
+  <div class="flat-hero-art flat-hero-bike-art" aria-label="Sepeda hybrid Element FRC 50 CRZ">
+   <span class="flat-hero-index">RIDE LOG / 001 — MY DAILY ESCAPE</span>
+   <div class="hero-road-grid" aria-hidden="true"></div>
+   <div class="hero-route-line" aria-hidden="true"></div>
+   <div class="hero-bike-number">01<span> / TWO WHEELS</span></div>
+   <svg class="hero-bike-drawing" viewBox="0 0 760 410" role="img" aria-label="Ilustrasi sepeda hybrid">
+    <defs><linearGradient id="bikeFrame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5a16b"/><stop offset="1" stop-color="#e45e36"/></linearGradient></defs>
+    <g fill="none" stroke="#193b35" stroke-width="8" opacity=".82"><circle cx="155" cy="280" r="112"/><circle cx="615" cy="280" r="112"/></g>
+    <g fill="none" stroke="#8eaa98" stroke-width="2" opacity=".8"><circle cx="155" cy="280" r="103"/><circle cx="615" cy="280" r="103"/><path d="M155 168V392M43 280H267M615 168V392M503 280H727"/></g>
+    <g fill="none" stroke="url(#bikeFrame)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M155 280L330 280L270 115Z"/><path d="M270 115L450 115L330 280"/><path d="M450 115L615 280"/></g>
+    <g fill="none" stroke="#193b35" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M235 93H302M450 115L492 75H531M492 75L522 63"/><path d="M314 280H349M330 280L362 310M330 280L301 309"/><path d="M450 115L438 92"/></g>
+    <circle cx="330" cy="280" r="18" fill="#f2eee2" stroke="#193b35" stroke-width="9"/>
+    <circle cx="330" cy="280" r="5" fill="#ed7541"/>
+    <path d="M155 280L330 280" stroke="#193b35" stroke-width="3" stroke-dasharray="5 8" opacity=".7"/>
+   </svg>
+   <div class="hero-bike-spec"><small>MY CURRENT RIDE</small><b>ELEMENT FRC 50 CRZ</b><span>HYBRID · 700C · 1×8</span></div>
+   <div class="hero-rider-card">
+    <div class="hero-rider-avatar"><?php if($photo): ?><img src="<?=url($photo)?>" alt="Foto <?=e($name)?>"><?php else: ?>D.<?php endif ?></div>
+    <div><b><?=e($name)?></b><span>TEACHER · BUILDER · CYCLIST</span></div>
    </div>
-   <div class="flat-art-label"><b><?=e($name)?></b><span><?=e($tagline)?></span></div>
-   <div class="flat-hero-sticker">THINK<br>RIDE<br>CREATE<span>EST. PADAY</span></div>
+   <span class="hero-bike-stamp">FIND YOUR OWN ROUTE ↗</span>
   </div>
  </section>
 
@@ -91,6 +104,7 @@ $musicOk = filter_var($musicUrl, FILTER_VALIDATE_URL) && in_array(parse_url($mus
    <h2>Hidup lebih jauh<br>dengan <em>dua roda.</em></h2>
    <p>Bukan sekadar hobi. Gowes adalah cara menikmati perjalanan, menjaga ritme, dan menemukan sudut pandang baru.</p>
    <div class="flat-bike-tags"><span>HYBRID BIKE</span><span>WEEKEND RIDE</span><span>DAILY PEDAL</span></div>
+   <div class="bike-spec-strip"><div><small>FRAME</small><b>ELEMENT FRC 50 CRZ</b></div><div><small>WHEEL</small><b>700 × 35C</b></div><div><small>DRIVETRAIN</small><b>SHIMANO 1 × 8</b></div></div>
    <a class="flat-bike-link" href="<?=url('hub.php?s=perjalanan')?>">Jelajahi cerita perjalanan <b>↗</b></a>
   </div>
   <div class="flat-bike-visual" aria-label="Ilustrasi sepeda hybrid">
