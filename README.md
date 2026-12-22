@@ -54,4 +54,8 @@ Script akan meminta password melalui terminal. Gunakan password unik minimal 12 
 
 ## Status pengembangan
 
-Lihat `docs/struktur-proyek.md` serta `docs/tahap-2-halaman-bengkel.md`, `docs/tahap-3-halaman-konten.md`, dan `docs/tahap-4-panel-admin.md`. Deployment belum dilakukan dan perubahan pengembangan berada di branch `rebuild/foundation`.
+Kode fondasi dan panel admin telah digabungkan ke branch `main`. Deployment ke hosting belum dilakukan dan pengujian runtime pada PHP/MySQL belum selesai.
+
+Panduan deployment: [docs/tahap-5-panduan-deployment.md](docs/tahap-5-panduan-deployment.md).
+
+Dokumentasi tahap sebelumnya: `docs/struktur-proyek.md`, `docs/tahap-2-halaman-bengkel.md`, `docs/tahap-3-halaman-konten.md`, dan `docs/tahap-4-panel-admin.md`.
