@@ -29,3 +29,27 @@
 @media(max-width:900px){.flat-nav{gap:16px}.flat-links{gap:14px}.flat-links a{font-size:11px}.flat-hero{gap:28px}.flat-categories{grid-template-columns:repeat(3,1fr)}.flat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.flat-wrap{width:min(100% - 30px,560px)}.flat-nav{min-height:66px}.flat-menu{display:block}.flat-links{display:none;position:absolute;top:65px;left:15px;right:15px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.flat-links.open{display:flex}.flat-links a{padding:13px 8px;border-bottom:1px solid #f0f1f2;font-size:13px}.flat-links a:last-child{border:0}.flat-tools .tool-btn{width:36px;height:36px}.flat-hero{padding:46px 0 36px;grid-template-columns:1fr;gap:28px}.flat-hero h1{font-size:clamp(40px,12vw,58px);letter-spacing:-2.8px}.flat-lead{font-size:14px}.flat-hero-art{min-height:300px}.flat-portrait{width:68%}.flat-stats{margin-bottom:52px}.flat-stat{padding:14px 10px}.flat-stat b{font-size:17px}.flat-stat span{font-size:8px}.flat-categories{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:52px}.flat-category{min-height:135px;padding:15px}.flat-section{padding-bottom:52px}.flat-section-head{align-items:flex-start;flex-direction:column}.flat-grid,.flat-notes{grid-template-columns:1fr}.flat-about{grid-template-columns:1fr;padding:25px;margin-bottom:52px}.flat-about h2{font-size:24px}.flat-footer-row{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flat-reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+
+/* Cycling identity — a visible part of the PADAY story */
+.flat-categories{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cat-bike{background:#e8f0df;border-color:#d5e4c8}.cat-bike .cat-icon{color:#0e8f83}
+.flat-bike{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;overflow:hidden;margin-bottom:76px;padding:38px 42px;border-radius:26px;background:#142d35;color:#fff}
+.flat-bike:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(111,211,193,.17),transparent 38%),linear-gradient(120deg,transparent 45%,rgba(255,255,255,.025) 45%);pointer-events:none}
+.flat-bike-copy,.flat-bike-visual{position:relative;z-index:1}
+.flat-bike .flat-eyebrow{color:#79d2bd}
+.flat-bike-copy h2{margin:13px 0 14px;font-size:clamp(29px,3.4vw,43px);line-height:1.1;letter-spacing:-2px}
+.flat-bike-copy h2 em{font-style:normal;color:#f6a36f}
+.flat-bike-copy p{max-width:470px;color:#c0d0d0;font-size:13px;line-height:1.85}
+.flat-bike-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 23px}
+.flat-bike-tags span{padding:7px 10px;border:1px solid rgba(255,255,255,.17);border-radius:99px;color:#d8e6e2;font:9px 'DM Mono',monospace;letter-spacing:1px}
+.flat-bike-link{display:inline-flex;align-items:center;gap:15px;color:#f6a36f;text-decoration:none;font-size:12px;font-weight:800}
+.flat-bike-link b{font-size:18px}
+.flat-bike-visual{min-height:270px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));overflow:hidden}
+.flat-bike-orbit{position:absolute;width:245px;height:245px;border:1px dashed rgba(121,210,189,.25);border-radius:50%}
+.flat-bike-svg{position:relative;width:100%;max-width:520px;z-index:1;filter:drop-shadow(0 15px 15px rgba(0,0,0,.15))}
+.flat-bike-caption{position:absolute;right:16px;bottom:15px;padding:10px 13px;border:1px solid rgba(255,255,255,.15);border-radius:11px;background:rgba(8,23,29,.76);backdrop-filter:blur(10px)}
+.flat-bike-caption b,.flat-bike-caption span{display:block}.flat-bike-caption b{font:700 9px 'DM Mono',monospace;letter-spacing:1.5px;color:#79d2bd}.flat-bike-caption span{margin-top:4px;font-size:11px;font-weight:800;color:#fff}
+.flat-bike-stamp{position:absolute;top:15px;left:16px;color:rgba(255,255,255,.55);font:9px 'DM Mono',monospace;letter-spacing:1.5px}
+@media(max-width:900px){.flat-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.flat-bike{gap:20px;padding:30px}}
+@media(max-width:680px){.flat-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.flat-bike{grid-template-columns:1fr;padding:24px 20px;margin-bottom:55px}.flat-bike-visual{min-height:220px}.flat-bike-svg{width:110%}.flat-bike-copy h2{font-size:32px}}

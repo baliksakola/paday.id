@@ -78,6 +78,30 @@ $musicOk = filter_var($musicUrl, FILTER_VALIDATE_URL) && in_array(parse_url($mus
   <a class="flat-category cat-c" href="<?=url('hub.php?s=perjalanan')?>"><span class="cat-icon">↗</span><b>Perjalanan</b><small>Cerita, pengalaman, dan gowes</small></a>
   <a class="flat-category cat-d" href="<?=url('hub.php?s=tulisan')?>"><span class="cat-icon">✎</span><b>Tulisan</b><small>Catatan dan pemikiran</small></a>
   <a class="flat-category cat-e" href="<?=url('hub.php?s=portal')?>"><span class="cat-icon">◎</span><b>Temukan Saya</b><small>Portal dan media sosial</small></a>
+  <a class="flat-category cat-bike" href="<?=url('hub.php?s=perjalanan')?>"><span class="cat-icon">🚲</span><b>Gowes & Sepeda</b><small>Ride stories, routes, and bike life</small></a>
+ </section>
+
+ <section class="flat-wrap flat-bike flat-reveal" id="cycling">
+  <div class="flat-bike-copy">
+   <span class="flat-eyebrow">RIDE · EXPLORE · REPEAT</span>
+   <h2>Hidup lebih jauh<br>dengan <em>dua roda.</em></h2>
+   <p>Bukan sekadar hobi. Gowes adalah cara menikmati perjalanan, menjaga ritme, dan menemukan sudut pandang baru.</p>
+   <div class="flat-bike-tags"><span>HYBRID BIKE</span><span>WEEKEND RIDE</span><span>DAILY PEDAL</span></div>
+   <a class="flat-bike-link" href="<?=url('hub.php?s=perjalanan')?>">Jelajahi cerita perjalanan <b>↗</b></a>
+  </div>
+  <div class="flat-bike-visual" aria-label="Ilustrasi sepeda hybrid">
+   <div class="flat-bike-orbit"></div>
+   <svg class="flat-bike-svg" viewBox="0 0 560 270" role="img" aria-label="Ilustrasi sepeda">
+    <circle cx="135" cy="185" r="67" fill="none" stroke="#dbe7df" stroke-width="8"/><circle cx="425" cy="185" r="67" fill="none" stroke="#dbe7df" stroke-width="8"/>
+    <path d="M135 185 L235 185 L190 92 Z M190 92 L290 92 L235 185 M290 92 L425 185 M290 92 L325 65" fill="none" stroke="#f0783c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M165 77 L211 77 M310 65 L346 65 M325 65 L338 51" fill="none" stroke="#14213d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M220 185 L249 185 M235 185 L258 209 M235 185 L211 209" fill="none" stroke="#14213d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M290 92 L278 78" fill="none" stroke="#14213d" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="235" cy="185" r="13" fill="#14213d"/><circle cx="235" cy="185" r="5" fill="#f6b36b"/>
+   </svg>
+   <div class="flat-bike-caption"><b>MY RIDE</b><span>ELEMENT FRC 50 CRZ</span></div>
+   <span class="flat-bike-stamp">PEDAL YOUR OWN WAY</span>
+  </div>
  </section>
 
  <?php if($showProjects): ?>
