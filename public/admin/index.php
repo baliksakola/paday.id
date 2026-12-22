@@ -66,15 +66,18 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         $adminId=(int)Auth::user()['id'];
         switch ($action) {
             case 'save_profile':
-                $stmt=$pdo->prepare('UPDATE profile SET full_name=?,display_name=?,professional_title=?,short_bio=?,full_bio=?,email=?,phone=?,whatsapp=?,address=? WHERE id=1');
-                $stmt->execute([
+                $profilePhoto=Upload::image($_FILES['photo']??[], $adminId);
+                $stmt=$pdo->prepare('UPDATE profile SET full_name=?,display_name=?,professional_title=?,short_bio=?,full_bio=?,email=?,phone=?,whatsapp=?,address=?'.($profilePhoto?',photo_media_id=?':'').' WHERE id=1');
+                $profileArgs=[
                     Validator::required((string)($_POST['full_name']??''),'Nama lengkap',160),
                     Validator::required((string)($_POST['display_name']??''),'Nama tampilan',100),
                     Validator::required((string)($_POST['professional_title']??''),'Jabatan',190),
                     trim((string)($_POST['short_bio']??'')),trim((string)($_POST['full_bio']??'')),
                     trim((string)($_POST['email']??'')) ?: null,trim((string)($_POST['phone']??'')) ?: null,
                     trim((string)($_POST['whatsapp']??'')) ?: null,trim((string)($_POST['address']??'')) ?: null
-                ]);
+                ];
+                if($profilePhoto)$profileArgs[]=$profilePhoto;
+                $stmt->execute($profileArgs);
                 $notice='Profil berhasil diperbarui.'; break;
             case 'add_experience':
                 $pdo->prepare('INSERT INTO cv_experiences (position_title,organization,location,description,start_date,end_date,is_current,sort_order) VALUES (?,?,?,?,?,?,?,?)')->execute([
@@ -186,10 +189,10 @@ if($section==='dashboard'){
 }
 if($section==='profile'){
  $p=row('SELECT * FROM profile WHERE id=1')??[];
- echo '<section class="admin-panel"><h2>Profil utama</h2><form class="admin-form" method="post">'.Csrf::field().'<input type="hidden" name="action" value="save_profile">';
+ echo '<section class="admin-panel"><h2>Profil utama</h2><form class="admin-form" method="post" enctype="multipart/form-data">'.Csrf::field().'<input type="hidden" name="action" value="save_profile">';
  $fields=['full_name'=>'Nama lengkap','display_name'=>'Nama tampilan','professional_title'=>'Jabatan/profesi','email'=>'Email','phone'=>'Telepon','whatsapp'=>'WhatsApp','address'=>'Alamat'];
  foreach($fields as $key=>$label)echo '<label>'.e($label).'<input name="'.e($key).'" value="'.e($p[$key]??'').'"></label>';
- echo '<label class="full">Bio singkat<textarea name="short_bio">'.e($p['short_bio']??'').'</textarea></label><label class="full">Bio lengkap<textarea name="full_bio">'.e($p['full_bio']??'').'</textarea></label><button class="admin-button" type="submit">SIMPAN PROFIL</button></form></section>';
+ echo '<label>Foto profil<input type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/gif"></label><label class="full">Bio singkat<textarea name="short_bio">'.e($p['short_bio']??'').'</textarea></label><label class="full">Bio lengkap<textarea name="full_bio">'.e($p['full_bio']??'').'</textarea></label><button class="admin-button" type="submit">SIMPAN PROFIL</button></form></section>';
  $exp=rows('SELECT * FROM cv_experiences ORDER BY sort_order,start_date DESC');
  echo '<h2 class="admin-section-title">Pengalaman kerja</h2><section class="admin-panel"><form class="admin-form" method="post">'.Csrf::field().'<input type="hidden" name="action" value="add_experience"><label>Jabatan<input name="position_title" required></label><label>Organisasi<input name="organization" required></label><label>Lokasi<input name="location"></label><label>Tanggal mulai<input type="date" name="start_date"></label><label>Tanggal selesai<input type="date" name="end_date"></label><label>Urutan<input type="number" name="sort_order" value="0"></label><label class="full">Deskripsi<textarea name="description"></textarea></label><label><span><input type="checkbox" name="is_current" value="1"> Masih berlangsung</span></label><button class="admin-button">TAMBAH PENGALAMAN</button></form><div class="admin-table-wrap"><table class="admin-table"><tr><th>POSISI</th><th>ORGANISASI</th><th></th></tr>';
  foreach($exp as $v)echo '<tr><td>'.e($v['position_title']).'</td><td>'.e($v['organization']).'</td><td><form method="post">'.Csrf::field().'<input type="hidden" name="action" value="delete_experience"><input type="hidden" name="id" value="'.(int)$v['id'].'"><button class="admin-danger">Hapus</button></form></td></tr>';
