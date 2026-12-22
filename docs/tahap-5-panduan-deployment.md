@@ -64,10 +64,10 @@ Buat nilai `APP_SECRET` acak yang kuat dan simpan di password manager. Jangan me
 Dari terminal/SSH, jalankan dari direktori root proyek:
 
 ```bash
-php public/admin/install-admin.php admin@domain.com "Administrator"
+php public/admin/install-admin.php namaadmin "Administrator"
 ```
 
-Masukkan password unik minimal 12 karakter saat diminta. Jangan menuliskan password ke dokumentasi, chat, atau command history. Installer hanya berjalan melalui CLI.
+Masukkan password unik minimal 6 karakter saat diminta. Jangan menuliskan password ke dokumentasi, chat, atau command history. Installer hanya berjalan melalui CLI.
 
 Setelah akun dibuat:
 1. Buka `https://domain-anda/admin/login.php`.

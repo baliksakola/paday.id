@@ -23,19 +23,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Sesi tidak valid. Muat ulang halaman.';
     } else {
         $name = trim((string) ($_POST['name'] ?? ''));
-        $email = strtolower(trim((string) ($_POST['email'] ?? '')));
+        $username = strtolower(trim((string) ($_POST['username'] ?? '')));
         $password = (string) ($_POST['password'] ?? '');
         $confirm = (string) ($_POST['confirm_password'] ?? '');
 
         if ($name === '' || strlen($name) > 120) $errors[] = 'Nama wajib diisi (maksimal 120 karakter).';
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) $errors[] = 'Email tidak valid.';
-        if (strlen($password) < 14) $errors[] = 'Password minimal 14 karakter.';
+        if (!preg_match('/^[a-z0-9_.-]{3,50}$/', $username)) $errors[] = 'Username 3-50 karakter: huruf, angka, titik, garis bawah, atau strip.';
+        if (strlen($password) < 6) $errors[] = 'Password minimal 6 karakter.';
         if ($password !== $confirm) $errors[] = 'Konfirmasi password tidak sama.';
 
         if (!$errors) {
             $hash = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = $pdo->prepare('INSERT INTO admins (name,email,password_hash,is_active) VALUES (?,?,?,1) ON DUPLICATE KEY UPDATE name=VALUES(name),password_hash=VALUES(password_hash),is_active=1');
-            $stmt->execute([$name, $email, $hash]);
+            $stmt = $pdo->prepare('INSERT INTO admins (name,username,password_hash,is_active) VALUES (?,?,?,1) ON DUPLICATE KEY UPDATE name=VALUES(name),password_hash=VALUES(password_hash),is_active=1');
+            $stmt->execute([$name, $username, $hash]);
             $success = true;
         }
     }
@@ -59,14 +59,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="admin-alert" role="status">Akun admin berhasil dibuat atau diperbarui. Sekarang login melalui halaman admin, lalu hapus file <code>public/admin/setup-admin.php</code> dari repository dan hapus variabel ADMIN_SETUP_KEY dari Hostinger.</div>
 <a class="admin-button" href="login.php">BUKA LOGIN ADMIN ↗</a>
 <?php else: ?>
-<p>Halaman sementara ini dapat membuat akun baru atau memperbarui password akun dengan email yang sama. Gunakan password unik minimal 14 karakter.</p>
+<p>Halaman sementara ini dapat membuat akun baru atau memperbarui password akun dengan username yang sama. Gunakan password unik minimal 6 karakter.</p>
 <form method="post" class="admin-form" autocomplete="off">
 <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
 <input type="hidden" name="key" value="<?= e($providedKey) ?>">
 <label>Nama admin<input name="name" maxlength="120" required></label>
-<label>Email login<input type="email" name="email" maxlength="190" autocomplete="username" required></label>
-<label>Password baru<input type="password" name="password" minlength="14" autocomplete="new-password" required></label>
-<label>Ulangi password<input type="password" name="confirm_password" minlength="14" autocomplete="new-password" required></label>
+<label>Username<input type="text" name="username" maxlength="50" autocomplete="username" autocapitalize="none" required></label>
+<label>Password baru<input type="password" name="password" minlength="6" autocomplete="new-password" required></label>
+<label>Ulangi password<input type="password" name="confirm_password" minlength="6" autocomplete="new-password" required></label>
 <button class="admin-button" type="submit">SIMPAN AKUN ADMIN</button>
 </form>
 <?php endif; ?>

@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
                 if(!$accountRow || !password_verify($currentPassword,(string)$accountRow['password_hash'])) {
                     throw new RuntimeException('Password saat ini tidak benar.');
                 }
-                if(strlen($newPassword)<12) throw new RuntimeException('Password baru minimal 12 karakter.');
+                if(strlen($newPassword)<6) throw new RuntimeException('Password baru minimal 6 karakter.');
                 if($newPassword!==$confirmPassword) throw new RuntimeException('Konfirmasi password baru tidak sama.');
                 if($newPassword===$currentPassword) throw new RuntimeException('Password baru harus berbeda dari password saat ini.');
                 $pdo->prepare('UPDATE admins SET password_hash=? WHERE id=?')->execute([password_hash($newPassword,PASSWORD_DEFAULT),$adminId]);
@@ -158,7 +158,7 @@ if($notice)admin_notice($notice);
 if($error)admin_notice($error,true);
 
 if($section==='security'){
- echo '<section class="admin-panel"><h2>Ganti password admin</h2><p class="admin-muted">Gunakan password unik minimal 12 karakter. Jangan gunakan kembali password dari akun lain.</p><form class="admin-form" method="post" autocomplete="off">'.Csrf::field().'<input type="hidden" name="action" value="change_password"><label class="full">Password saat ini<input type="password" name="current_password" autocomplete="current-password" required></label><label>Password baru<input type="password" name="new_password" minlength="12" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" minlength="12" autocomplete="new-password" required></label><button class="admin-button" type="submit">PERBARUI PASSWORD</button></form></section>';
+ echo '<section class="admin-panel"><h2>Ganti password admin</h2><p class="admin-muted">Gunakan password unik minimal 6 karakter. Jangan gunakan kembali password dari akun lain.</p><form class="admin-form" method="post" autocomplete="off">'.Csrf::field().'<input type="hidden" name="action" value="change_password"><label class="full">Password saat ini<input type="password" name="current_password" autocomplete="current-password" required></label><label>Password baru<input type="password" name="new_password" minlength="6" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" minlength="6" autocomplete="new-password" required></label><button class="admin-button" type="submit">PERBARUI PASSWORD</button></form></section>';
 }
 if($section==='dashboard'){
  $counts=[
@@ -169,7 +169,7 @@ if($section==='dashboard'){
  ];
  echo '<div class="admin-stats">';
  foreach($counts as $label=>$count)echo '<div class="admin-stat"><small>'.e(strtoupper($label)).'</small><strong>'.$count.'</strong></div>';
- echo '</div><section class="admin-panel"><h2>Ringkasan pengelolaan</h2><p class="admin-muted">Gunakan navigasi untuk memperbarui profil dan CV, mengelola portofolio, menerbitkan artikel, mengatur tautan portal, meninjau pesan pengunjung, serta mengunggah media.</p><p class="admin-muted">Akun aktif: '.e(Auth::user()['email']??'').'</p></section>';
+ echo '</div><section class="admin-panel"><h2>Ringkasan pengelolaan</h2><p class="admin-muted">Gunakan navigasi untuk memperbarui profil dan CV, mengelola portofolio, menerbitkan artikel, mengatur tautan portal, meninjau pesan pengunjung, serta mengunggah media.</p><p class="admin-muted">Akun aktif: '.e(Auth::user()['username']??'').'</p></section>';
 }
 if($section==='profile'){
  $p=row('SELECT * FROM profile WHERE id=1')??[];

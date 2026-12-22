@@ -40,7 +40,7 @@ Setelah schema database diimpor dan environment database aktif, jalankan melalui
 php public/admin/install-admin.php admin@domain.com "Administrator"
 ```
 
-Password diminta secara interaktif dan minimal 12 karakter. Tidak ada akun admin bawaan. Endpoint installer akan mengembalikan 404 bila diakses melalui HTTP karena hanya boleh berjalan dari CLI.
+Password diminta secara interaktif dan minimal 6 karakter. Tidak ada akun admin bawaan. Endpoint installer akan mengembalikan 404 bila diakses melalui HTTP karena hanya boleh berjalan dari CLI.
 
 ## Kontrol keamanan yang diterapkan
 

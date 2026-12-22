@@ -3,18 +3,18 @@ declare(strict_types=1);
 
 final class Auth
 {
-    public static function attempt(string $email, string $password): bool
+    public static function attempt(string $username, string $password): bool
     {
         $pdo = db();
         if (!$pdo) return false;
-        $statement = $pdo->prepare('SELECT id, name, email, password_hash, is_active FROM admins WHERE email = ? LIMIT 1');
-        $statement->execute([strtolower(trim($email))]);
+        $statement = $pdo->prepare('SELECT id, name, username, password_hash, is_active FROM admins WHERE username = ? LIMIT 1');
+        $statement->execute([strtolower(trim($username))]);
         $admin = $statement->fetch();
         if (!$admin || !(int)$admin['is_active'] || !password_verify($password, $admin['password_hash'])) {
             return false;
         }
         session_regenerate_id(true);
-        $_SESSION['admin'] = ['id'=>(int)$admin['id'], 'name'=>$admin['name'], 'email'=>$admin['email']];
+        $_SESSION['admin'] = ['id'=>(int)$admin['id'], 'name'=>$admin['name'], 'username'=>$admin['username']];
         $update = $pdo->prepare('UPDATE admins SET last_login_at = NOW() WHERE id = ?');
         $update->execute([(int)$admin['id']]);
         return true;

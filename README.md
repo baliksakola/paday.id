@@ -23,10 +23,10 @@ Kode website publik berada di `public/`. Pada deployment Hostinger Git dengan so
 6. Buat akun admin melalui CLI:
 
 ```bash
-php public/admin/install-admin.php admin@domain.com "Administrator"
+php public/admin/install-admin.php namaadmin "Administrator"
 ```
 
-Script akan meminta password melalui terminal. Gunakan password unik minimal 12 karakter. Script tidak menyediakan akun atau password default. Jalankan dari CLI, bukan browser.
+Script akan meminta password melalui terminal. Gunakan password unik minimal 6 karakter. Script tidak menyediakan akun atau password default. Jalankan dari CLI, bukan browser.
 
 7. Buka `/admin/login.php` untuk masuk ke panel.
 
