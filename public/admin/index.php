@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
                 $cover=Upload::image($_FILES['cover']??[], $adminId);
                 if ($id) {
                     $sql='UPDATE projects SET title=?,slug=?,summary=?,description=?,project_url=?,repository_url=?,status=?,featured=?,sort_order=?,published_at=?'.($cover?',cover_media_id=?':'').' WHERE id=?';
-                    $args=[$title,$slug,$summary,$description,$url,$repoUrl,$status,isset($_POST['featured'])?1:0,(int)($_POST['sort_order']??0),$status==='published'?($_POST['published_at']?:date('Y-m-d H:i:s')):null];
+                    $args=[$title,$slug,$summary,$description,$url,$repoUrl,$status,isset($_POST['featured'])?1:0,(int)($_POST['sort_order']??0),$status==='published'?((($_POST['published_at']??'') ?: date('Y-m-d H:i:s'))):null];
                     if($cover)$args[]=$cover; $args[]=$id; $pdo->prepare($sql)->execute($args);
                 } else {
                     $pdo->prepare('INSERT INTO projects (title,slug,summary,description,project_url,repository_url,status,featured,sort_order,published_at,cover_media_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)')->execute([$title,$slug,$summary,$description,$url,$repoUrl,$status,isset($_POST['featured'])?1:0,(int)($_POST['sort_order']??0),$status==='published'?($_POST['published_at']?:date('Y-m-d H:i:s')):null,$cover]);
