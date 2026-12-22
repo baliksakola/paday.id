@@ -20,7 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $statement = $pdo->prepare("INSERT INTO contact_messages (sender_name,sender_email,subject,message_body,ip_hash) VALUES (?,?,?,?,?)");
                 $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
-                $ipHash = $ip !== '' ? hash_hmac('sha256', $ip, (string)(getenv('APP_SECRET') ?: 'paday-contact')) : null;
+                $secret = (string)(getenv('APP_SECRET') ?: '');
+                $ipHash = ($ip !== '' && $secret !== '') ? hash_hmac('sha256', $ip, $secret) : null;
                 $statement->execute([$name,$email,$subject,$message,$ipHash]);
                 $sent = true;
                 $_SESSION['_csrf'] = bin2hex(random_bytes(32));
