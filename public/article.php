@@ -1,0 +1,19 @@
+<?php
+require_once dirname(__DIR__) . '/app/bootstrap.php';
+$slug = trim((string)($_GET['slug'] ?? ''));
+$article = $slug !== '' ? row("SELECT a.*, c.name AS category_name FROM articles a LEFT JOIN article_categories c ON c.id=a.category_id WHERE a.slug=? AND a.status='published' AND (a.published_at IS NULL OR a.published_at <= NOW()) LIMIT 1", [$slug]) : null;
+http_response_code($article ? 200 : 404);
+site_header($article['title'] ?? 'Artikel tidak ditemukan','blog.php');
+?>
+<div class="breadcrumb"><a href="blog.php">BLOG & MATERI</a><span>/</span><span><?= e($article['category_name'] ?? '404') ?></span></div>
+<?php if (!$article): ?><section class="page-hero"><h1>Artikel tidak <em>ditemukan.</em></h1><p>Artikel mungkin belum dipublikasikan atau alamatnya tidak sesuai.</p><p><a class="text-link" href="blog.php">← Kembali ke blog</a></p></section>
+<?php else: ?>
+<article><header class="page-hero"><p class="eyebrow"><?= e(strtoupper($article['category_name'] ?? 'CATATAN')) ?> · <?= e($article['published_at'] ? date('d M Y', strtotime($article['published_at'])) : '') ?></p><h1><?= e($article['title']) ?></h1><p><?= e($article['excerpt']) ?></p></header>
+<div class="article-body"><?php
+// The admin editor must sanitize body_html with an allowlist before saving.
+// Escape as a safe default until the admin-side sanitizer is implemented.
+echo nl2br(e(strip_tags((string)($article['body_html'] ?? ''), '<p><br><h2><h3><ul><ol><li><strong><b><em><i><blockquote><pre><code>')));
+?></div>
+<?php if (!empty($article['math_source'])): ?><section class="content-card" style="margin-top:30px"><small>SUMBER RUMUS MATEMATIKA (LATEX)</small><p><code><?= e($article['math_source']) ?></code></p></section><?php endif; ?>
+</article><?php endif; ?>
+<?php site_footer(); ?>
