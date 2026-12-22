@@ -1,14 +1,15 @@
 # PADAY.ID — root routing for Hostinger deployments
-Options -Indexes
-
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Keep application code, database scripts, documentation, and uploads private.
+  # Block direct web access to private application directories.
   RewriteRule ^(app|database|docs|storage)(/|$) - [F,L,NC]
 
-  # Route the domain root and all public paths into the public web directory.
-  RewriteRule ^$ public/ [L]
+  # Send the homepage to the public entry point.
+  RewriteRule ^$ public/index.php [L]
+
+  # Forward public paths once. Do not rewrite paths already inside /public/.
+  RewriteCond %{REQUEST_URI} !^/public/ [NC]
   RewriteRule ^(.+)$ public/$1 [L]
 </IfModule>
 
