@@ -64,7 +64,7 @@ function site_header(string $title, string $active = ''): void {
     $fullTitle = e($title . ' — PADAY.ID');
     $description = e(site_setting('site_description', 'Profil, karya, catatan matematika, dan portal digital.'));
     $items = ['index.php'=>'Beranda','profile.php'=>'Profil & CV','portfolio.php'=>'Portofolio','blog.php'=>'Blog & Materi','portal.php'=>'Portal','contact.php'=>'Kontak'];
-    echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'.$description.'"><meta name="theme-color" content="#17241f"><title>'.$fullTitle.'</title><link rel="stylesheet" href="assets/css/workshop.css"><link rel="stylesheet" href="assets/css/pages.css"></head><body><div class="site-shell">';
+    echo '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'.$description.'"><meta name="theme-color" content="#eef0f6"><title>'.$fullTitle.'</title><link rel="stylesheet" href="assets/css/workshop.css"><link rel="stylesheet" href="assets/css/pages.css"><link rel="stylesheet" href="assets/css/kotak.css"></head><body><div class="site-shell">';
     echo '<header class="page-topbar"><a class="brand" href="index.php"><span class="brand-mark">P<span>.</span></span><span class="brand-copy"><strong>PADAY.ID</strong><small>PERSONAL WORKSHOP</small></span></a><nav aria-label="Navigasi utama">';
     foreach ($items as $href=>$label) {
         $isActive = $active === $href ? ' aria-current="page"' : '';
