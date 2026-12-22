@@ -5,7 +5,7 @@ Website personal Dani Yayang Abdullah: profil/CV, portofolio, blog dan materi ma
 ## Kebutuhan
 
 - PHP 8.1 atau lebih baru (disarankan 8.2+).
-- Ekstensi PDO MySQL, Fileinfo, dan GD.
+- Ekstensi PDO MySQL dan Fileinfo. Ekstensi DOM disarankan untuk sanitasi HTML artikel.
 - MySQL 8.0+ atau MariaDB 10.5+.
 - HTTPS untuk website publik dan panel admin.
 
