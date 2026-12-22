@@ -1,6 +1,6 @@
 <?php
 require_once dirname(__DIR__) . '/app/bootstrap.php';
-$articles = rows("SELECT a.title,a.slug,a.excerpt,a.published_at,c.name AS category_name FROM articles a LEFT JOIN article_categories c ON c.id=a.category_id WHERE a.status='published' AND (a.published_at IS NULL OR a.published_at <= NOW()) ORDER BY a.published_at DESC, a.id DESC");
+$articles = rows("SELECT a.title,a.slug,a.excerpt,a.published_at,c.name AS category_name FROM articles a LEFT JOIN article_categories c ON c.id=a.category_id WHERE a.status IN ('published','scheduled') AND a.published_at IS NOT NULL AND a.published_at <= NOW() ORDER BY a.published_at DESC, a.id DESC");
 site_header('Blog & Materi Matematika','blog.php');
 ?>
 <section class="page-hero"><p class="eyebrow">03 / LAMPU — CATATAN & ILMU</p><h1>Belajar, mencatat, <em>berbagi.</em></h1><p>Materi matematika, latihan soal, pembahasan, dan catatan seputar pendidikan serta teknologi.</p></section>
