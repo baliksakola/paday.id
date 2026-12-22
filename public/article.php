@@ -13,7 +13,7 @@ site_header($article['title'] ?? 'Artikel tidak ditemukan','blog.php');
 <div class="article-body"><?php
 echo Content::sanitizeArticleHtml((string)($article['body_html'] ?? ''));
 ?></div>
-<?php if (!empty($article['math_source'])): ?><section class="content-card math-card" style="margin-top:30px"><small>RUMUS MATEMATIKA</small><div class="math-render">\\[<?= e($article['math_source']) ?>\\]</div></section><?php endif; ?>
+<?php if (!empty($article['math_source'])): ?><section class="content-card math-card" style="margin-top:30px"><small>RUMUS MATEMATIKA</small><div class="math-render">\[<?= e($article['math_source']) ?>\]</div></section><?php endif; ?>
 </article><?php endif; ?>
-<?php if ($article && !empty($article['math_source'])): ?><script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><?php endif; ?>
+<?php if ($article && !empty($article['math_source'])): ?><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><?php endif; ?>
 <?php site_footer(); ?>
