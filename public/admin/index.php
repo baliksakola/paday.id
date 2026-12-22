@@ -4,6 +4,7 @@ require_once dirname(__DIR__, 2) . '/app/core/Auth.php';
 require_once dirname(__DIR__, 2) . '/app/core/Csrf.php';
 require_once dirname(__DIR__, 2) . '/app/core/Validator.php';
 require_once dirname(__DIR__, 2) . '/app/core/Upload.php';
+require_once dirname(__DIR__, 2) . '/app/core/Content.php';
 require_once dirname(__DIR__, 2) . '/app/core/View.php';
 Auth::requireLogin();
 $pdo = db();
@@ -11,43 +12,6 @@ if (!$pdo) { http_response_code(503); exit('Database belum terhubung.'); }
 
 function admin_notice(string $message, bool $error=false): void {
     echo '<div class="admin-alert'.($error?' error':'').'" role="status">'.e($message).'</div>';
-}
-function clean_article_html(string $html): string {
-    $allowed = ['p','br','h2','h3','h4','ul','ol','li','strong','b','em','i','blockquote','pre','code','a','hr','sub','sup'];
-    if (!class_exists('DOMDocument')) return nl2br(e(strip_tags($html)));
-    $dom = new DOMDocument('1.0','UTF-8');
-    libxml_use_internal_errors(true);
-    $dom->loadHTML('<?xml encoding="utf-8" ?><div>'.$html.'</div>', LIBXML_HTML_NOIMPLIED|LIBXML_HTML_NODEFDTD);
-    libxml_clear_errors();
-    $root = $dom->getElementsByTagName('div')->item(0);
-    if (!$root) return '';
-    $walk = function(DOMNode $node) use (&$walk,$allowed): void {
-        for ($child=$node->firstChild; $child; ) {
-            $next=$child->nextSibling;
-            if ($child instanceof DOMElement) {
-                $tag=strtolower($child->tagName);
-                if (!in_array($tag,$allowed,true)) {
-                    while ($child->firstChild) $node->insertBefore($child->firstChild,$child);
-                    $node->removeChild($child);
-                } else {
-                    $href = $tag==='a' ? trim($child->getAttribute('href')) : '';
-                    while ($child->attributes->length) $child->removeAttributeNode($child->attributes->item(0));
-                    if ($tag==='a' && filter_var($href,FILTER_VALIDATE_URL) && in_array(strtolower((string)parse_url($href,PHP_URL_SCHEME)),['https','http'],true)) {
-                        $child->setAttribute('href',$href);
-                        $child->setAttribute('rel','nofollow noopener noreferrer');
-                    }
-                    $walk($child);
-                }
-            } elseif (!$child instanceof DOMText) {
-                $node->removeChild($child);
-            }
-            $child=$next;
-        }
-    };
-    $walk($root);
-    $result='';
-    foreach ($root->childNodes as $node) $result .= $dom->saveHTML($node);
-    return $result;
 }
 function admin_redirect(string $section): never {
     header('Location: index.php?section='.rawurlencode($section));
@@ -126,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
                 $slug=trim((string)($_POST['slug']??'')) ?: strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/','-',iconv('UTF-8','ASCII//TRANSLIT',$title) ?: $title),'-'));
                 $status=in_array($_POST['status']??'draft',['draft','published','scheduled','archived'],true)?$_POST['status']:'draft';
                 $category=($_POST['category_id']??'')!==''?(int)$_POST['category_id']:null;
-                $body=clean_article_html((string)($_POST['body_html']??''));
+                $body=Content::sanitizeArticleHtml((string)($_POST['body_html']??''));
                 $cover=Upload::image($_FILES['cover']??[], $adminId);
                 $published=$status==='published'?($_POST['published_at']?:date('Y-m-d H:i:s')):(($_POST['published_at']??'') ?: null);
                 if($id){
