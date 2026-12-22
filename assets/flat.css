@@ -53,3 +53,48 @@
 .flat-bike-stamp{position:absolute;top:15px;left:16px;color:rgba(255,255,255,.55);font:9px 'DM Mono',monospace;letter-spacing:1.5px}
 @media(max-width:900px){.flat-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.flat-bike{gap:20px;padding:30px}}
 @media(max-width:680px){.flat-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.flat-bike{grid-template-columns:1fr;padding:24px 20px;margin-bottom:55px}.flat-bike-visual{min-height:220px}.flat-bike-svg{width:110%}.flat-bike-copy h2{font-size:32px}}
+
+/* PADAY signature layer: teacher's desk meets the open road */
+:root{--ink:#132c2b;--muted:#657775;--navy:#132c2b;--teal:#197c68;--orange:#ed7541;--paper:#f2f0e7;--line:#dfe4d9;--soft:#e4eee5}
+body{background-color:var(--paper);background-image:radial-gradient(rgba(19,44,43,.075) .7px,transparent .7px);background-size:16px 16px}
+.flat-top{background:rgba(242,240,231,.92);border-bottom:1px solid rgba(19,44,43,.15)}
+.flat-brand{letter-spacing:-1.8px}.flat-brand span{color:var(--teal)}
+.flat-links a:hover,.flat-links a.active{color:var(--orange)}
+.flat-hero{padding-top:82px;padding-bottom:72px;gap:64px}
+.flat-kicker{background:#dce9dc;color:#225f50;border:1px solid #c7dac9}
+.flat-hero h1{font-size:clamp(50px,6.5vw,86px);line-height:.98;letter-spacing:-5.5px}
+.flat-hero h1 em{color:var(--teal)}
+.flat-lead{font-size:15px;max-width:490px;color:#536966}
+.flat-identity-line{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:25px;color:#74847d;font:700 9px 'DM Mono',monospace;letter-spacing:1px}
+.flat-identity-line span{padding-bottom:6px;border-bottom:1px solid #bdcbbf}
+.flat-hero-art{min-height:430px;border-radius:8px 70px 8px 70px;background:#d9e5d8;border:1px solid #c4d5c5}
+.flat-hero-art:before{width:360px;height:360px;right:-70px;top:-95px;background:#b9d1c0;border:1px solid rgba(19,44,43,.12)}
+.flat-hero-art:after{width:230px;height:230px;left:-65px;bottom:-95px;background:#f0c4a7}
+.flat-portrait{width:min(72%,300px);border-radius:5px;outline:8px solid rgba(255,255,255,.35);box-shadow:18px 22px 0 rgba(19,44,43,.12)}
+.flat-art-label{left:25px;bottom:24px;border-radius:4px;padding:13px 17px;max-width:75%}
+.flat-art-label b{display:block;font-size:13px}.flat-art-label span{font-size:9px;line-height:1.5}
+.flat-hero-index{position:absolute;z-index:3;top:22px;left:24px;color:#315b4e;font:700 9px 'DM Mono',monospace;letter-spacing:1.7px}
+.flat-hero-wheel{position:absolute;width:310px;height:310px;right:-45px;bottom:-95px;border:2px solid rgba(19,44,43,.24);border-radius:50%;z-index:0}
+.flat-hero-wheel:before,.flat-hero-wheel:after{content:"";position:absolute;inset:18px;border:1px dashed rgba(19,44,43,.22);border-radius:50%}
+.flat-hero-wheel:after{inset:50%;width:10px;height:10px;transform:translate(-50%,-50%);background:var(--orange);border:0}
+.flat-hero-sticker{position:absolute;z-index:3;right:20px;top:22px;padding:10px 12px;background:var(--orange);color:#fff;font:800 12px/1.1 'DM Mono',monospace;letter-spacing:1px;transform:rotate(5deg);box-shadow:4px 4px 0 rgba(19,44,43,.15)}
+.flat-hero-sticker span{display:block;margin-top:8px;font-size:7px;letter-spacing:1px}
+.flat-stats{border-radius:4px;background:#d8dfd4;border-color:#d8dfd4;margin-bottom:78px}
+.flat-stat{background:#e8ebdf;padding:21px 24px}
+.flat-stat b{font:800 28px 'DM Mono',monospace;color:var(--teal)}
+.flat-stat span{font:700 9px 'DM Mono',monospace;letter-spacing:1px;color:#687a70}
+.flat-categories{gap:10px}
+.flat-category{border-radius:5px;min-height:155px;padding:17px;border:1px solid rgba(19,44,43,.1)}
+.flat-category .cat-icon{border-radius:4px;color:var(--teal)}
+.flat-category b{font-size:13px;letter-spacing:-.2px}
+.cat-a{background:#dce9dc}.cat-b{background:#f4e0d6}.cat-c{background:#dfe7e2}.cat-d{background:#eee8d3}.cat-e{background:#e3e8d8}.cat-bike{background:#c9dfd0;border-color:#a9c8b3}
+.flat-bike{border-radius:5px;background:#132c2b;margin-bottom:88px;padding:48px}
+.flat-bike-visual{border-radius:4px}
+.flat-section-head h2{letter-spacing:-2px}
+.flat-card{border-radius:5px}
+.flat-note{border-radius:5px}
+.flat-about{border-radius:5px;background:#1c4940}
+.flat-btn{border-radius:4px}
+.flat-footer{background:#e8ebdf}
+@media(max-width:900px){.flat-hero{gap:30px}.flat-hero h1{font-size:clamp(48px,7vw,70px)}}
+@media(max-width:680px){.flat-hero{padding-top:48px;padding-bottom:42px}.flat-hero h1{font-size:clamp(48px,14vw,68px);letter-spacing:-3.8px}.flat-hero-art{min-height:320px;border-radius:5px 48px 5px 48px}.flat-hero-sticker{right:13px;top:13px}.flat-hero-index{top:17px;left:17px}.flat-hero-wheel{width:230px;height:230px}.flat-identity-line{gap:8px 12px;font-size:8px}.flat-stats{margin-bottom:56px}.flat-stat{padding:14px 10px}.flat-stat b{font-size:20px}.flat-bike{padding:25px 20px}}
