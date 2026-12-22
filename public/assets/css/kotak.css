@@ -1,0 +1,66 @@
+/* PADAY.ID — tema Kotak Warna (halaman publik) */
+:root{--bg:#eef0f6;--panel:#fff;--panel2:#fff;--ink:#171a2b;--muted:#555a70;--line:#d9dce8;--lime:#2b3bd6;--sans:Inter,Arial,sans-serif;--mono:Inter,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+body:before{display:none}
+.site-shell{width:min(1280px,100% - 40px);margin:auto}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Beranda */
+.home-top{padding:32px 0 24px}
+.home-top a{color:var(--ink);text-decoration:none;font-weight:800;font-size:22px}
+.tiles{display:flex;flex-wrap:wrap;gap:20px}
+.tile{flex:1 1 280px;min-height:200px;padding:32px;border-radius:28px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+a.tile{transition:transform .15s}
+a.tile:hover{transform:translateY(-4px)}
+.tile b{font-size:28px}
+.tile span{font-size:15px}
+.tile-hero{flex:2 1 560px;background:#fff}
+.tile-hero h1{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.15}
+.tile-hero p{margin:0;color:var(--muted)}
+.tile-yellow{background:#ffd84d}
+.tile-purple{background:#b9a7ff}
+.tile-green{background:#8fe0c2}
+.tile-coral{background:#ffb3a1}
+.tile-blue{background:#2b3bd6;color:#fff;flex-basis:100%}
+.footer{display:block;border:0;padding:32px 0;height:auto;font-size:13px;color:var(--muted)}
+.footer p{margin:0;font-size:13px;color:var(--muted)}
+
+/* Halaman dalam */
+.page-topbar{border-color:var(--line)}
+.page-topbar .brand{color:var(--ink);font-weight:800}
+.brand-mark{border:0;border-radius:12px;background:#ffd84d;color:var(--ink)}
+.brand-mark span{color:var(--ink)}
+.page-topbar nav a{color:var(--ink);font-size:14px;border-radius:999px;border:0;padding:10px 14px}
+.page-topbar nav a:hover{background:#fff;color:var(--ink)}
+.page-topbar nav a[aria-current=page]{background:var(--lime);color:#fff}
+.page-kicker,.page-kicker span{font-size:12px;color:var(--muted)}
+.page-hero{background:#fff;border:0;border-radius:28px;padding:36px}
+.page-hero h1{margin-top:0}
+.page-hero h1 em{color:var(--lime)}
+.page-hero p,.content-card p,.article-item p,.portal-card p,.timeline-item p,.empty-state{color:var(--muted);font-size:15px}
+.eyebrow,.eyebrow span{color:var(--muted);font-size:12px}
+.content-card,.article-item,.portal-card{border:0;border-radius:24px}
+.content-card small,.muted,.article-date,.breadcrumb{color:var(--muted);font-size:12px}
+.article-category,.portal-card .portal-icon{color:var(--lime)}
+.article-item:hover,.portal-card:hover{background:#fff;outline:3px solid var(--lime)}
+.article-item h2{font-size:20px}
+.portal-card h3,.timeline-item h3{font-size:17px}
+.timeline-item{background:#fff;border-left:6px solid #b9a7ff;border-radius:16px}
+.tag{border:0;border-radius:999px;background:#8fe0c2;color:var(--ink);font-size:13px}
+.article-body{color:var(--ink);font-size:17px}
+.article-body h2,.article-body h3{color:var(--lime)}
+.article-body pre,.article-body code{background:#fff}
+.article-body blockquote{color:var(--muted)}
+.article-cover,.project-cover{border:0;border-radius:18px}
+.project-cover{margin:0 0 16px;width:100%}
+.form-field label{color:var(--ink);font-size:14px}
+.form-field input,.form-field textarea{background:#fff;border:1px solid #777d96;border-radius:12px;font-size:15px}
+.primary-button{border-radius:999px;background:var(--lime);border-color:var(--lime);color:#fff;font-size:14px}
+.notice{background:#d9f5e9;border-color:#3b8f70;color:var(--ink);border-radius:12px;font-size:14px}
+.notice.error{background:#ffe2da;border-color:#a2432c;color:var(--ink)}
+.empty-state{border-color:#9ca1b8;border-radius:24px;background:#fff}
+.brand-mark{display:flex;align-items:center;justify-content:center}
+.footer-code,.footer p{color:var(--muted)}
+.footer-code{font-size:12px}
+.footer-brand{color:var(--ink)}
