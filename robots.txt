@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /admin/
-Disallow: /config/
-Disallow: /app/
-Sitemap: https://paday.id/sitemap.php

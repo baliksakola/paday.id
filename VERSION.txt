@@ -1,4 +1,0 @@
-PADAY.ID CMS v10.0
-PHP Native + MySQL
-Hybrid Visual Studio: live preview, responsive viewport, page templates, undo/redo
-Database migration: none (uses v9 pages table)
