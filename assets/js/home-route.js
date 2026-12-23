@@ -21,7 +21,7 @@
   function place(dir){
     var p=lines[0].getPointAtLength(now),q=lines[0].getPointAtLength(now+dir*4);
     var flip=q.x<p.x-.5?-1:1;
-    rider.style.transform='translate('+(p.x-29)+'px,'+(p.y-48)+'px) scaleX('+flip+')';
+    rider.style.transform='translate('+(p.x-rider.offsetWidth/2)+'px,'+(p.y-rider.offsetWidth*.8)+'px) scaleX('+flip+')';
     rider.style.opacity=1;
   }
   function step(){

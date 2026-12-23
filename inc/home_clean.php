@@ -13,13 +13,13 @@ function hc_portal(array $d): void { extract($d);
   $file=$heroPhoto!==''?$heroPhoto:$photo;
   if($src!==''&&$file!==''&&is_file(__DIR__.'/../'.$file))$src.='?v='.filemtime(__DIR__.'/../'.$file);
   $stops=[
-    ['katalog.php','Produk digital','Template dan administrasi guru',false],
+    ['katalog.php','Produk digital','Template & perangkat guru',false],
     ['layanan.php','Jasa & layanan','Website dan sistem',false],
     ['portfolio.php','Portfolio','Karya yang pernah dibuat',false]
   ];
   if($hasBlog)$stops[]=['blog.php','Blog','Tulisan terbaru',false];
   foreach(array_slice($links,0,4) as $l)$stops[]=[$l['url'],$l['title'],(string)parse_url($l['url'],PHP_URL_HOST),true];
-  if($wa)$stops[]=['https://wa.me/'.$wa,'Hubungi saya','Garis finis: ngobrol lewat WhatsApp',true]; ?>
+  if($wa)$stops[]=['https://wa.me/'.$wa,'Hubungi saya','Finis: chat WhatsApp',true]; ?>
 <section class="hc"><div class="hc-inner">
   <header class="hc-intro">
     <div class="hc-wheel">
