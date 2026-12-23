@@ -98,3 +98,19 @@ body[data-page=home] .theme-btn{display:none}
   .hc-card{padding:.9rem 1.1rem}
   .hc-legal{margin-top:.6rem}
 }
+
+/* Gerak halus: sepeda melaju, kartu muncul bergantian */
+.hc-spin{transform-box:fill-box;transform-origin:center;animation:hc-roll 3s linear infinite}
+.hc-crank{transform-origin:138px 124px;animation:hc-roll 2.4s linear infinite}
+.hc-road-line{stroke:var(--accent);stroke-dasharray:18 14;opacity:.55;animation:hc-road .5s linear infinite}
+.hc-roadbike .hc-frame,.hc-roadbike>path:not(.hc-road-line){animation:hc-bob 1.2s ease-in-out infinite}
+.hc-me{animation:hc-up .6s ease both}
+.hc-card{animation:hc-up .5s ease backwards;animation-delay:calc(var(--n)*.08s + .15s)}
+.hc-card:hover,.hc-card:focus-visible{transform:translateY(-5px);box-shadow:0 14px 30px rgba(255,106,19,.22)}
+.hc-card i{transition:transform .3s}
+.hc-card:hover i{transform:scale(1.2) rotate(-6deg)}
+.hc-card{transition:border-color .2s,transform .25s,box-shadow .25s}
+@keyframes hc-road{to{stroke-dashoffset:32}}
+@keyframes hc-bob{50%{transform:translateY(-1.5px)}}
+@keyframes hc-up{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.hc-spin,.hc-crank,.hc-road-line,.hc-roadbike .hc-frame,.hc-roadbike>path:not(.hc-road-line),.hc-me,.hc-card{animation:none}.hc-card i{transition:none}}

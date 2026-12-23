@@ -38,7 +38,7 @@ function hc_roadbike(): string {
     $d='';
     for($i=0;$i<20;$i++){ $a=deg2rad($i*18); $b=$a+deg2rad($i%2?48:-48);
       $d.=sprintf('M%.1F %.1FL%.1F %.1F',$x+6*cos($a),122+6*sin($a),$x+47*cos($b),122+47*sin($b)); }
-    return '<circle cx="'.$x.'" cy="122" r="53" stroke-width="5"/><circle cx="'.$x.'" cy="122" r="46" stroke-width="1.2"/><path d="'.$d.'" stroke-width=".7"/><circle cx="'.$x.'" cy="122" r="5"/>';
+    return '<g class="hc-spin"><circle cx="'.$x.'" cy="122" r="53" stroke-width="5"/><circle cx="'.$x.'" cy="122" r="46" stroke-width="1.2"/><path d="'.$d.'" stroke-width=".7"/><circle cx="'.$x.'" cy="122" r="5"/></g>';
   };
   return '<svg class="hc-roadbike" viewBox="0 0 300 182" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     .'<g class="hc-tyres">'.$wheel(62).$wheel(238).'</g>'
@@ -46,7 +46,8 @@ function hc_roadbike(): string {
     .'<path d="M118 60L113 45M97 43q16-4 33 1M209 56L207 45H229q17 1 15 16-2 12-17 10" stroke-width="4"/>'
     .'<circle cx="138" cy="124" r="17"/><circle cx="138" cy="124" r="4"/><circle cx="62" cy="122" r="10"/>'
     .'<path d="M62 112L138 107M62 132L138 141" stroke-width="1.6" stroke-dasharray="3 3"/>'
-    .'<path d="M138 124L156 146M148 147h17M138 124L122 103M113 102h17"/></svg>';
+    .'<g class="hc-crank"><path d="M138 124L156 146M148 147h17M138 124L120 102M111 102h17"/></g>'
+    .'<path class="hc-road-line" d="M4 178H296" stroke-width="2.5"/></svg>';
 }
 
 function hc_portal(array $d): void { extract($d);
@@ -71,8 +72,8 @@ function hc_portal(array $d): void { extract($d);
       <div class="hc-hobby"><?=hc_roadbike()?><span>Penyuka sepeda</span></div>
     </header>
     <nav class="hc-cards" aria-label="Halaman">
-      <?php foreach($cards as [$url,$title,$desc,$icon,$external]):?>
-      <a class="hc-card" href="<?=e($url)?>"<?=$external?' target="_blank" rel="noopener"':''?>><i><?=hc_icon($icon)?></i><?=hc_wheel('hc-minwheel')?><span><b><?=e($title)?></b><small><?=e($desc)?></small></span></a>
+      <?php foreach($cards as $n=>[$url,$title,$desc,$icon,$external]):?>
+      <a class="hc-card" style="--n:<?=$n?>" href="<?=e($url)?>"<?=$external?' target="_blank" rel="noopener"':''?>><i><?=hc_icon($icon)?></i><?=hc_wheel('hc-minwheel')?><span><b><?=e($title)?></b><small><?=e($desc)?></small></span></a>
       <?php endforeach;?>
     </nav>
   </div>
