@@ -114,3 +114,12 @@ body[data-page=home] .theme-btn{display:none}
 @keyframes hc-bob{50%{transform:translateY(-1.5px)}}
 @keyframes hc-up{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){.hc-spin,.hc-crank,.hc-road-line,.hc-roadbike .hc-frame,.hc-roadbike>path:not(.hc-road-line),.hc-me,.hc-card{animation:none}.hc-card i{transition:none}}
+
+/* Foto profil kecil bulat: cincin oranye dan ban berjari-jari */
+.hc-me .hc-id{display:flex;align-items:center;gap:1rem;grid-column:1/-1;text-align:left}
+.hc-me .hc-id h1{font-size:clamp(1.25rem,2.1vw,1.55rem);line-height:1.2}
+.hc-me .hc-id .hc-role{margin-top:.35rem;font-size:.78rem}
+.hc-me .hc-photo{flex:none;width:76px;height:76px;margin:0;box-sizing:border-box;border-radius:50%;padding:3px;background:var(--hc-me);border:3px solid var(--accent);box-shadow:0 0 0 3px var(--hc-me),0 0 0 5px rgba(247,245,242,.85);overflow:hidden}
+.hc-me .hc-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%}
+.hc-me .hc-id{margin:.25rem 0 .25rem 4px}
+@media(max-width:760px){.hc-me .hc-photo{width:64px;height:64px}.hc-me .hc-id{gap:.85rem}}

@@ -65,9 +65,13 @@ function hc_portal(array $d): void { extract($d);
 <section class="hc"><div class="hc-inner">
   <div class="hc-board">
     <header class="hc-me">
+      <div class="hc-id">
       <div class="hc-photo"><?php if($src!==''):?><img src="<?=e($src)?>" alt="Foto <?=e($owner)?>" fetchpriority="high" decoding="async"><?php else:?><span class="hc-initial"><?=e(mb_strtoupper(mb_substr($owner,0,1)))?></span><?php endif;?></div>
+      <div>
       <h1><?=e($owner)?></h1>
       <p class="hc-role">Guru Matematika · Pembuat Web</p>
+      </div>
+      </div>
       <p class="hc-lead"><?=e($tagline)?></p>
       <div class="hc-hobby"><?=hc_roadbike()?><span>Penyuka sepeda</span></div>
     </header>
