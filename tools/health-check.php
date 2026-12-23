@@ -15,9 +15,10 @@ $checks = [];
 $add = static function (string $name, bool $ok, string $detail, string $level = 'ERROR') use (&$checks): void {
     $checks[] = ['name' => $name, 'ok' => $ok, 'detail' => $detail, 'level' => $level];
 };
-$env = static function (string $key): string {
-    $value = getenv($key);
-    return $value === false ? '' : trim((string)$value);
+$local = is_file($root . '/config.local.php') ? require $root . '/config.local.php' : [];
+$env = static function (string $key) use ($local): string {
+    // Urutannya sama dengan config.php: environment dulu, lalu config.local.php.
+    return (string)(getenv($key) ?: ($local[$key] ?? ''));
 };
 
 $add('PHP version', PHP_VERSION_ID >= 80000, PHP_VERSION . ' (minimum 8.0)');
@@ -30,7 +31,7 @@ $add('Fileinfo extension', extension_loaded('fileinfo'), extension_loaded('filei
 foreach (['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASS'] as $key) {
     $value = $env($key);
     $required = $key !== 'DB_PASS';
-    $add('Environment ' . $key, $value !== '' || !$required,
+    $add('Konfigurasi ' . $key, $value !== '' || !$required,
         $value !== '' ? 'Configured (value hidden)' : ($required ? 'Not configured' : 'Empty; valid only if database user has no password'),
         $required ? 'ERROR' : 'WARNING');
 }

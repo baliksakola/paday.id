@@ -12,15 +12,17 @@ if (!headers_sent()) {
     header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
   }
 }
-// Konfigurasi database melalui environment variables hosting.
+// Kredensial database: environment variables hosting, atau config.local.php (tidak masuk Git).
+// Salin config.local.example.php menjadi config.local.php lalu isi di server.
 // Jangan simpan kredensial database di repository atau arsip publik.
-$dbHost=getenv('DB_HOST') ?: 'localhost';
-$dbName=getenv('DB_NAME') ?: 'u657323524_paday';
-$dbUser=getenv('DB_USER') ?: 'u657323524_paday';
-$dbPass=getenv('DB_PASS') ?: 'B@l1k$4k0l4';
+$dbLocal=is_file(__DIR__.'/config.local.php') ? require __DIR__.'/config.local.php' : [];
+$dbHost=getenv('DB_HOST') ?: ($dbLocal['DB_HOST'] ?? 'localhost');
+$dbName=getenv('DB_NAME') ?: ($dbLocal['DB_NAME'] ?? '');
+$dbUser=getenv('DB_USER') ?: ($dbLocal['DB_USER'] ?? '');
+$dbPass=getenv('DB_PASS') ?: ($dbLocal['DB_PASS'] ?? '');
 if($dbName==='' || $dbUser===''){
   http_response_code(503);
-  exit('Konfigurasi database belum diatur. Isi DB_HOST, DB_NAME, DB_USER, dan DB_PASS pada environment hosting.');
+  exit('Konfigurasi database belum diatur. Isi config.local.php atau environment hosting.');
 }
 // Harden PHP sessions. A fresh cookie name intentionally invalidates legacy sessions.
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
