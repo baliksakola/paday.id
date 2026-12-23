@@ -62,3 +62,39 @@ body[data-page=home]{--background:#f3f4ef;--surface:#fff;--border:#e0e3da;--text
   .hc-minwheel{right:-28px;bottom:-28px;width:80px;height:80px}
 }
 @media(prefers-reduced-motion:reduce){.hc-bigwheel{animation:none}.hc-minwheel{transition:none}}
+
+/* Tema hitam dan oranye */
+body[data-page=home],:root[data-theme=dark] body[data-page=home]{--background:#0b0b0c;--surface:#17171a;--border:#2a2a2f;--text:#f7f5f2;--text2:#cfcbc6;--muted:#97938e;--accent:#ff6a13;--hc-me:#141416;--hc-pop:#ff6a13;background:#0b0b0c;color:#f7f5f2}
+body[data-page=home] .site-header{background:#0b0b0c;border-color:#222226}
+body[data-page=home] .site-header .brand{color:#f7f5f2}
+body[data-page=home] .theme-btn{display:none}
+.hc-me{border:1px solid var(--border);border-top:6px solid var(--accent);padding:1.5rem 1.75rem}
+.hc-photo{width:84px;margin-bottom:.9rem;border:2px solid var(--accent);background:transparent}
+.hc-hobby{display:block;margin-top:.75rem;padding-top:.5rem;border:0;text-align:center}
+.hc-roadbike{display:block;width:100%;max-width:310px;margin:0 auto;color:#f7f5f2}
+.hc-roadbike .hc-frame,.hc-roadbike>path,.hc-roadbike>circle{stroke:var(--accent)}
+.hc-hobby span{display:block;margin-top:.4rem;color:var(--accent);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase}
+.hc-card:first-child,.hc-card:first-child i,.hc-card:first-child small{color:#0b0b0c}
+.hc-card:first-child .hc-minwheel{color:#0b0b0c;opacity:.3}
+.hc-card .hc-minwheel{opacity:.3}
+.hc-card:hover .hc-minwheel,.hc-card:focus-visible .hc-minwheel{opacity:.65}
+.hc .social a{color:#f7f5f2}
+@media(max-width:760px){
+  .hc-me{padding:1rem}
+  .hc-photo{margin:0;width:68px}
+  .hc-hobby{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.4rem}
+  .hc-roadbike{width:165px;margin:0}
+  .hc-hobby span{margin:0;font-size:.66rem;letter-spacing:.18em}
+}
+.hc-initial{color:var(--accent);font-size:2rem;font-weight:800}
+@media(min-width:761px){
+  .hc{padding-top:1rem}
+  .hc-cards{grid-auto-rows:minmax(96px,1fr)}
+  .hc-me{padding:1.1rem 1.75rem}
+  .hc-photo{width:68px;margin-bottom:.6rem}
+  .hc-roadbike{max-width:215px}
+  .hc-hobby{margin-top:.25rem}
+  .hc-hobby span{margin-top:.1rem}
+  .hc-card{padding:.9rem 1.1rem}
+  .hc-legal{margin-top:.6rem}
+}

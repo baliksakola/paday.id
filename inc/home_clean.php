@@ -32,6 +32,23 @@ function hc_wheel(string $class): string {
     .'<path d="'.$spokes.'" stroke-width=".8"/><circle cx="100" cy="100" r="10" stroke-width="3"/><circle cx="100" cy="100" r="3" fill="currentColor"/></svg>';
 }
 
+/* Sepeda balap utuh: roda berjari-jari, rangka, stang lengkung, gir, dan rantai. */
+function hc_roadbike(): string {
+  $wheel=function(int $x): string {
+    $d='';
+    for($i=0;$i<20;$i++){ $a=deg2rad($i*18); $b=$a+deg2rad($i%2?48:-48);
+      $d.=sprintf('M%.1F %.1FL%.1F %.1F',$x+6*cos($a),122+6*sin($a),$x+47*cos($b),122+47*sin($b)); }
+    return '<circle cx="'.$x.'" cy="122" r="53" stroke-width="5"/><circle cx="'.$x.'" cy="122" r="46" stroke-width="1.2"/><path d="'.$d.'" stroke-width=".7"/><circle cx="'.$x.'" cy="122" r="5"/>';
+  };
+  return '<svg class="hc-roadbike" viewBox="0 0 300 182" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    .'<g class="hc-tyres">'.$wheel(62).$wheel(238).'</g>'
+    .'<g class="hc-frame" stroke-width="5"><path d="M62 122H138L118 60H209L138 124M62 122L120 66M209 56L219 82M219 82Q226 108 238 122"/></g>'
+    .'<path d="M118 60L113 45M97 43q16-4 33 1M209 56L207 45H229q17 1 15 16-2 12-17 10" stroke-width="4"/>'
+    .'<circle cx="138" cy="124" r="17"/><circle cx="138" cy="124" r="4"/><circle cx="62" cy="122" r="10"/>'
+    .'<path d="M62 112L138 107M62 132L138 141" stroke-width="1.6" stroke-dasharray="3 3"/>'
+    .'<path d="M138 124L156 146M148 147h17M138 124L122 103M113 102h17"/></svg>';
+}
+
 function hc_portal(array $d): void { extract($d);
   $src=$heroPhotoUrl!==''?$heroPhotoUrl:($hasPhoto?$photoUrl:'');
   $file=$heroPhoto!==''?$heroPhoto:$photo;
@@ -47,12 +64,11 @@ function hc_portal(array $d): void { extract($d);
 <section class="hc"><div class="hc-inner">
   <div class="hc-board">
     <header class="hc-me">
-      <?=hc_wheel('hc-bigwheel')?>
-      <div class="hc-photo"><?php if($src!==''):?><img src="<?=e($src)?>" alt="Foto <?=e($owner)?>" fetchpriority="high" decoding="async"><?php else:?><?=hc_bike('hc-photo-bike')?><?php endif;?></div>
+      <div class="hc-photo"><?php if($src!==''):?><img src="<?=e($src)?>" alt="Foto <?=e($owner)?>" fetchpriority="high" decoding="async"><?php else:?><span class="hc-initial"><?=e(mb_strtoupper(mb_substr($owner,0,1)))?></span><?php endif;?></div>
       <h1><?=e($owner)?></h1>
       <p class="hc-role">Guru Matematika · Pembuat Web</p>
       <p class="hc-lead"><?=e($tagline)?></p>
-      <p class="hc-hobby"><?=hc_bike('hc-hobby-bike')?><span>Penyuka sepeda</span></p>
+      <div class="hc-hobby"><?=hc_roadbike()?><span>Penyuka sepeda</span></div>
     </header>
     <nav class="hc-cards" aria-label="Halaman">
       <?php foreach($cards as [$url,$title,$desc,$icon,$external]):?>
