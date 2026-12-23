@@ -48,3 +48,17 @@ body[data-page=home]{--background:#f3f4ef;--surface:#fff;--border:#e0e3da;--text
 }
 @media(prefers-reduced-motion:reduce){.hc-card{transition:none}}
 @media(max-width:760px){.hc-cards{grid-auto-rows:minmax(80px,auto)}.hc-card{padding:.6rem .75rem;gap:.25rem}.hc-card small{line-height:1.3}.hc-legal{margin-top:.6rem}}
+
+/* Ciri khas: roda sepeda */
+.hc-me,.hc-card{position:relative;overflow:hidden}
+.hc-me>*:not(.hc-bigwheel),.hc-card>i,.hc-card>span{position:relative;z-index:1}
+.hc-bigwheel{position:absolute;top:-90px;right:-90px;width:290px;height:290px;color:var(--hc-pop);opacity:.5;animation:hc-roll 60s linear infinite;pointer-events:none}
+.hc-minwheel{position:absolute;right:-34px;bottom:-34px;width:104px;height:104px;color:var(--accent);opacity:.12;transition:transform .7s ease,opacity .2s;pointer-events:none}
+.hc-card:first-child .hc-minwheel{color:#17211c;opacity:.2}
+.hc-card:hover .hc-minwheel,.hc-card:focus-visible .hc-minwheel{transform:rotate(120deg);opacity:.32}
+@keyframes hc-roll{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+  .hc-bigwheel{top:-70px;right:-80px;width:200px;height:200px;opacity:.28}
+  .hc-minwheel{right:-28px;bottom:-28px;width:80px;height:80px}
+}
+@media(prefers-reduced-motion:reduce){.hc-bigwheel{animation:none}.hc-minwheel{transition:none}}

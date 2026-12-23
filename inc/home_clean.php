@@ -20,6 +20,18 @@ function hc_icon(string $k): string {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$i[$k].'</svg>';
 }
 
+/* Ciri khas: roda sepeda dengan ban, pelek, jari-jari menyilang, dan poros. */
+function hc_wheel(string $class): string {
+  $spokes='';
+  for($i=0;$i<28;$i++){
+    $a=deg2rad($i*360/28); $b=$a+deg2rad($i%2?52:-52);
+    $spokes.=sprintf('M%.1F %.1FL%.1F %.1F',100+9*cos($a),100+9*sin($a),100+84*cos($b),100+84*sin($b));
+  }
+  return '<svg class="'.$class.'" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">'
+    .'<circle cx="100" cy="100" r="94" stroke-width="7"/><circle cx="100" cy="100" r="84" stroke-width="2"/>'
+    .'<path d="'.$spokes.'" stroke-width=".8"/><circle cx="100" cy="100" r="10" stroke-width="3"/><circle cx="100" cy="100" r="3" fill="currentColor"/></svg>';
+}
+
 function hc_portal(array $d): void { extract($d);
   $src=$heroPhotoUrl!==''?$heroPhotoUrl:($hasPhoto?$photoUrl:'');
   $file=$heroPhoto!==''?$heroPhoto:$photo;
@@ -35,6 +47,7 @@ function hc_portal(array $d): void { extract($d);
 <section class="hc"><div class="hc-inner">
   <div class="hc-board">
     <header class="hc-me">
+      <?=hc_wheel('hc-bigwheel')?>
       <div class="hc-photo"><?php if($src!==''):?><img src="<?=e($src)?>" alt="Foto <?=e($owner)?>" fetchpriority="high" decoding="async"><?php else:?><?=hc_bike('hc-photo-bike')?><?php endif;?></div>
       <h1><?=e($owner)?></h1>
       <p class="hc-role">Guru Matematika · Pembuat Web</p>
@@ -43,7 +56,7 @@ function hc_portal(array $d): void { extract($d);
     </header>
     <nav class="hc-cards" aria-label="Halaman">
       <?php foreach($cards as [$url,$title,$desc,$icon,$external]):?>
-      <a class="hc-card" href="<?=e($url)?>"<?=$external?' target="_blank" rel="noopener"':''?>><i><?=hc_icon($icon)?></i><span><b><?=e($title)?></b><small><?=e($desc)?></small></span></a>
+      <a class="hc-card" href="<?=e($url)?>"<?=$external?' target="_blank" rel="noopener"':''?>><i><?=hc_icon($icon)?></i><?=hc_wheel('hc-minwheel')?><span><b><?=e($title)?></b><small><?=e($desc)?></small></span></a>
       <?php endforeach;?>
     </nav>
   </div>
