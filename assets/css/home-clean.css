@@ -93,3 +93,30 @@ body[data-page=home] .site-header .tools{margin-left:auto}
 .hc-legal{font-size:.7rem;line-height:1.5}
 @media(min-width:861px){.hc{padding-top:1.5rem}.hc-legal{margin-top:1rem}}
 @media(max-width:600px){.hc{padding-top:.85rem;padding-bottom:.5rem}.hc-intro{margin-bottom:.6rem}}
+
+/* Ciri khas sepeda: garis jersey, gir, tanjakan, pesepeda, patok KM */
+.hc{position:relative}
+.hc-jersey{position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(var(--accent) 0 3px,#fff 3px 5px,#f2b705 5px 7px)}
+.hc-wheel{border-color:var(--text)}
+.hc-gear{position:absolute;inset:-21px;border-radius:50%;background:repeating-conic-gradient(var(--text) 0 4deg,transparent 4deg 10deg);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 12px),#000 calc(100% - 11px));mask:radial-gradient(closest-side,transparent calc(100% - 12px),#000 calc(100% - 11px));animation:hc-spin 40s linear infinite}
+.hc-climb{display:block;width:100%;height:54px;margin-top:.75rem}
+.hc-hill{fill:color-mix(in srgb,var(--accent) 12%,transparent)}
+.hc-ridge{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hc-rider{width:60px;color:var(--text)}
+.hc-rider svg{stroke-width:3.5}
+.hc-helmet{fill:#d62828;stroke:#d62828}
+/* Patok kilometer: kepala merah, badan putih */
+.hc-road .hc-dot:not(.is-finish){width:30px;height:38px;align-content:end;justify-items:center;padding-bottom:3px;border:2px solid #222;border-radius:14px 14px 4px 4px;
+  background:linear-gradient(#d62828 0 17px,#fff 17px);color:#111;line-height:1;font-size:.82rem}
+.hc-dot em{font-style:normal;color:#fff;font-size:.56rem;letter-spacing:.04em;margin-bottom:5px}
+@media(prefers-reduced-motion:reduce){.hc-gear{animation:none}}
+@media(min-width:861px){.hc-wheel{width:190px;margin:20px auto 0}}
+@media(max-width:600px){
+  .hc-wheel{width:84px;margin:10px}
+  .hc-gear{inset:-13px;-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+  .hc-climb{display:none}
+  .hc-rider{width:48px}
+}
+.hc-road li .hc-dot:not(.is-finish){width:30px;height:38px}
+@media(min-width:861px){.hc-intro{gap:.8rem}.hc-wheel{width:170px;margin-top:14px}.hc-climb{height:30px;margin-top:.5rem}.hc{padding-top:1.25rem}}

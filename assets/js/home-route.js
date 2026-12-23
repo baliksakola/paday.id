@@ -6,6 +6,10 @@
   var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var stopsAt=[],now=0,goal=0,frame=0,current=0;
 
+  var art=rider.querySelector('svg');
+  function pedal(on){if(art&&art.pauseAnimations){if(on)art.unpauseAnimations();else art.pauseAnimations();}}
+  pedal(false);
+
   function draw(){
     var box=road.getBoundingClientRect(),d='',prev=null,probe=lines[0];
     stopsAt=[];
@@ -21,19 +25,19 @@
   function place(dir){
     var p=lines[0].getPointAtLength(now),q=lines[0].getPointAtLength(now+dir*4);
     var flip=q.x<p.x-.5?-1:1;
-    rider.style.transform='translate('+(p.x-rider.offsetWidth/2)+'px,'+(p.y-rider.offsetWidth*.8)+'px) scaleX('+flip+')';
+    rider.style.transform='translate('+(p.x-rider.offsetWidth/2)+'px,'+(p.y-rider.offsetWidth*1.05)+'px) scaleX('+flip+')';
     rider.style.opacity=1;
   }
   function step(){
     var gap=goal-now,dir=gap<0?-1:1;
     now=Math.abs(gap)<2?goal:now+dir*Math.max(2,Math.abs(gap)*.07);
     place(dir);
-    frame=now===goal?0:requestAnimationFrame(step);
+    if(now===goal){frame=0;pedal(false);}else frame=requestAnimationFrame(step);
   }
   function ride(i){
     current=i;goal=stopsAt[i];
     if(calm){now=goal;place(1);return;}
-    if(!frame)frame=requestAnimationFrame(step);
+    if(!frame&&now!==goal){pedal(true);frame=requestAnimationFrame(step);}
   }
   dots.forEach(function(dot,i){
     var link=dot.parentNode.querySelector('a');
