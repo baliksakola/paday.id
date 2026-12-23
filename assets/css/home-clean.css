@@ -5,8 +5,6 @@ body[data-page=home] .home-scroll-progress{display:none!important}
 body[data-page=home]{padding-bottom:0!important}
 body[data-page=home] .site-header .brand span{overflow:visible;max-width:none;white-space:nowrap}
 body[data-page=home] .site-header .tools{margin-left:auto}
-body[data-page=home]{--background:#f3f4ef;--surface:#fff;--border:#e0e3da;--text:#17211c;--text2:#48544d;--muted:#6d776f;--accent:#1f5c45;--hc-me:#173d2f;--hc-pop:#d5f26b;background:var(--background)}
-:root[data-theme=dark] body[data-page=home]{--background:#0f1512;--surface:#19211d;--border:#2b362f;--text:#eef2ec;--text2:#c3ccc5;--muted:#93a097;--accent:#d5f26b;--hc-me:#1d3b2f}
 .hc{padding:1.5rem 1rem 1rem}
 .hc-inner{max-width:960px;margin:auto}
 .hc-board{display:grid;grid-template-columns:5fr 7fr;gap:.75rem;align-items:stretch}
@@ -64,10 +62,7 @@ body[data-page=home]{--background:#f3f4ef;--surface:#fff;--border:#e0e3da;--text
 @media(prefers-reduced-motion:reduce){.hc-bigwheel{animation:none}.hc-minwheel{transition:none}}
 
 /* Tema hitam dan oranye */
-body[data-page=home],:root[data-theme=dark] body[data-page=home]{--background:#0b0b0c;--surface:#17171a;--border:#2a2a2f;--text:#f7f5f2;--text2:#cfcbc6;--muted:#97938e;--accent:#ff6a13;--hc-me:#141416;--hc-pop:#ff6a13;background:#0b0b0c;color:#f7f5f2}
-body[data-page=home] .site-header{background:#0b0b0c;border-color:#222226}
-body[data-page=home] .site-header .brand{color:#f7f5f2}
-body[data-page=home] .theme-btn{display:none}
+body[data-page=home]{--hc-me:#141416;--hc-pop:#ff6a13}
 .hc-me{border:1px solid var(--border);border-top:6px solid var(--accent);padding:1.5rem 1.75rem}
 .hc-photo{width:84px;margin-bottom:.9rem;border:2px solid var(--accent);background:transparent}
 .hc-hobby{display:block;margin-top:.75rem;padding-top:.5rem;border:0;text-align:center}

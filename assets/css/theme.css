@@ -1,0 +1,18 @@
+/* TEMA SITUS: hitam dan oranye. Satu tempat untuk semua warna halaman publik. */
+:root,:root[data-theme=dark],:root[data-theme=dark] body{
+  --background:#0b0b0c;--surface:#17171a;--elev:#1f1f23;--border:#2a2a2f;--line:#2a2a2f;
+  --text:#f7f5f2;--text2:#cfcbc6;--muted:#a09c97;--accent:#ff6a13;--on:#0b0b0c;--soft:#2b1b10;--lamp:#ffb066;--pt:#f7f5f2;--grid:rgba(255,255,255,.04);
+  --p1:#3a2414;--p2:#2a2a2f;--p3:#4a2b12;--p4:#232326;--p5:#33210f;--p6:#2f2f34;
+  --cms-background:#0b0b0c;--cms-surface:#17171a;--cms-elev:#1f1f23;--cms-border:#2a2a2f;--cms-accent:#ff6a13;--cms-soft:#2b1b10;--cms-lamp:#ffb066;--cms-pt:#f7f5f2;
+  --shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+html,body{background:var(--background);color:var(--text)}
+body .site-header{background:var(--background);border-bottom:1px solid var(--border)}
+body .site-header .brand{color:var(--text)}
+body .site-footer{background:var(--surface);color:var(--text2);border-top:3px solid var(--accent)}
+body .tabbar{background:var(--surface);border-color:var(--border)}
+body .btn:not(.ghost),body .home-header-cta{background:var(--accent);border-color:var(--accent);color:#0b0b0c}
+body .btn.ghost{background:transparent;border-color:var(--border);color:var(--text)}
+body input,body select,body textarea{background:var(--elev);color:var(--text);border-color:var(--border)}
+/* Menu atas sama di semua halaman */
+body .site-header{margin:0;padding-top:0;box-shadow:none;border-radius:0}
+body .site-header .bar{background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
