@@ -1,0 +1,52 @@
+/* Beranda ringkas bertema sepeda */
+body[data-page=home] .hc-hero,body[data-page=home] .hc-section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.hc-hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.hc-kicker{margin:0 0 .75rem;color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.hc-hero h1{margin:0 0 1rem;font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.08;letter-spacing:-.03em}
+.hc-hero h1 em,.hc-contact h2 em{font-style:normal;color:var(--accent)}
+.hc-lead{margin:0 0 1.75rem;max-width:34em;color:var(--text2);line-height:1.65}
+.hc-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.hc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 1.4rem;border:1px solid var(--border);border-radius:999px;color:var(--text);font-weight:700;font-size:.9rem;text-decoration:none}
+.hc-btn:hover{border-color:var(--accent)}
+.hc-btn-main{background:var(--accent);border-color:var(--accent);color:var(--background)}
+/* Foto dibingkai seperti roda sepeda */
+.hc-wheel{position:relative;width:min(100%,340px);aspect-ratio:1;margin:auto;border-radius:50%;border:8px solid var(--text);
+  background:repeating-conic-gradient(color-mix(in srgb,var(--text) 45%,transparent) 0 .7deg,transparent .7deg 18deg)}
+.hc-photo{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:var(--surface);border:4px solid var(--accent);display:grid;place-items:center}
+.hc-photo img{width:100%;height:100%;object-fit:cover}
+.hc-photo-bike{width:62%;color:var(--accent)}
+.hc-route .wrap{display:flex;align-items:flex-end;gap:1rem}
+.hc-route i{flex:1;border-top:2px dashed var(--border)}
+.hc-route-bike{width:64px;flex:none;color:var(--accent);margin-bottom:-2px}
+.hc-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.75rem}
+.hc-head h2,.hc-ride h2,.hc-contact h2{margin:0;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2}
+.hc-more{color:var(--accent);font-weight:700;font-size:.9rem;text-decoration:none}
+.hc-grid{display:grid;gap:1.25rem}
+.hc-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hc-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hc-card{display:flex;flex-direction:column;gap:.6rem;padding:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--site-card-radius,12px);color:var(--text);text-decoration:none}
+a.hc-card:hover{border-color:var(--accent)}
+.hc-card h3{margin:0;font-size:1.05rem}
+.hc-card p{margin:0;color:var(--text2);font-size:.9rem;line-height:1.6}
+.hc-thumb{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.hc-thumb img{width:100%;height:100%;object-fit:cover}
+.hc-thumb-bike{width:45%;color:var(--accent)}
+.hc-price{margin-top:auto;color:var(--muted);font-size:.85rem}
+.hc-ride{display:grid;grid-template-columns:220px 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(1.5rem,4vw,3rem);background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-radius:var(--site-card-radius,12px)}
+.hc-ride-bike{width:100%;color:var(--accent)}
+.hc-ride p{margin:.75rem 0 0;color:var(--text2);line-height:1.65}
+.hc-ride .hc-kicker{margin:0 0 .75rem;color:var(--accent)}
+.hc-contact{text-align:center}
+.hc-contact p{color:var(--text2)}
+.hc-contact .hc-actions{justify-content:center;margin-top:1.5rem}
+@media(max-width:900px){.hc-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.hc-grid-3{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .hc-hero-grid,.hc-ride{grid-template-columns:1fr}
+  .hc-wheel{order:-1;width:min(70%,260px)}
+  .hc-ride-bike{width:150px}
+  .hc-grid-4{gap:.75rem}.hc-grid-4 .hc-card{padding:.75rem}
+}
+/* Header: menu satu baris, nama situs tidak terpotong di ponsel */
+body[data-page=home] .site-header .nav a{white-space:nowrap}
+@media(max-width:1180px){body[data-page=home] .site-header .home-header-cta{display:none}}
+@media(max-width:700px){body[data-page=home] .site-header .brand span{overflow:visible;max-width:none;white-space:nowrap}}

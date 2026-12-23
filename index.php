@@ -1,5 +1,5 @@
 <?php
-require 'config.php'; require 'layout.php'; require 'inc/home_blocks.php';
+require 'config.php'; require 'layout.php'; require 'inc/home_blocks.php'; require 'inc/home_clean.php';
 $s=settings($pdo);
 $homePreview=false;
 if(isset($_GET['home_preview'])&&!empty($_SESSION['admin'])&&!empty($_SESSION['uid'])){
@@ -105,13 +105,11 @@ page_head($s,$brand.' — '.$tagline,$tagline,true,'',['jsonld'=>$ld,'preload_im
 <?php endif;?>
 <?php
 $homeRender=[
-  'hero'=>'blk_hero','promo'=>'blk_home_promo','discover'=>'blk_discover',
-  'smart'=>'blk_smart_products','conversion'=>'blk_conversion_products',
-  'services'=>'blk_services','portal'=>'blk_portal','about'=>'blk_about','kontak'=>'blk_kontak'
+  'hero'=>'hc_hero','promo'=>'blk_home_promo','discover'=>'hc_products',
+  'services'=>'hc_services','portal'=>'hc_works','about'=>'hc_about','kontak'=>'hc_contact'
 ];
 foreach($order as $homeKey){
   if(in_array($homeKey,$hide,true))continue;
-  if($homeKey==='about'&&!$aboutEnabled)continue;
   if($homeKey==='portal'&&!$links)continue;
   if(isset($homeRender[$homeKey])&&function_exists($homeRender[$homeKey]))$homeRender[$homeKey]($D);
 }
