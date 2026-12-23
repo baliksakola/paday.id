@@ -1,6 +1,6 @@
 <?php
 define('ADM',1);
-require 'config.php'; require 'adm/lib.php';
+require 'config.php'; require 'adm/lib.php'; require 'inc/site_look.php';
 // Legacy GET logout links must never destroy a session; logout is POST + CSRF only.
 if(isset($_GET['out'])){header('Location: admin.php',true,303);exit;}
 $_SESSION['t']=$_SESSION['t']??bin2hex(random_bytes(16));
@@ -118,7 +118,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
       if(!empty($_POST['mt_clear'])){$up->execute(['mt_key','']);$up->execute(['mt_on','0']);}
       if(isset($_POST['dl_days']))$up->execute(['dl_days',(string)max(1,min(365,(int)$_POST['dl_days']))]);
       if(isset($_POST['dl_max']))$up->execute(['dl_max',(string)max(1,min(50,(int)$_POST['dl_max']))]);
-      if(isset($_POST['theme'])&&isset(themes()[$_POST['theme']]))$up->execute(['theme',$_POST['theme']]);
+      if(isset($_POST['theme'])&&isset(look_themes()[$_POST['theme']])){$up->execute(['theme',$_POST['theme']]);$up->execute(['theme_chosen','1']);}
       // Pengaturan visual global yang benar-benar diterapkan pada frontend publik.
       $visualLists=[
         'site_mode'=>['light','dark'],

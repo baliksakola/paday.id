@@ -118,3 +118,27 @@ body[data-page=home]{--hc-me:#141416;--hc-pop:#ff6a13}
 .hc-me .hc-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%}
 .hc-me .hc-id{margin:.25rem 0 .25rem 4px}
 @media(max-width:760px){.hc-me .hc-photo{width:64px;height:64px}.hc-me .hc-id{gap:.85rem}}
+
+/* Ikuti pilihan Tampilan di admin: warna, bentuk, lebar, dan tata letak */
+body[data-page=home]{--hc-me:var(--surface);--hc-pop:var(--accent)}
+body[data-page=home] .theme-btn{display:inline-grid}
+.hc-inner{max-width:calc(var(--wrap,1200px) - 240px)}
+.hc-me{border-radius:calc(var(--site-card-radius,12px)*2);color:var(--text)}
+.hc-card{border-radius:calc(var(--site-card-radius,12px)*1.6)}
+.hc-me h1,.hc-roadbike,.hc .social a{color:var(--text)}
+.hc-lead{color:var(--text2)}
+.hc-me .hc-photo{box-shadow:0 0 0 3px var(--hc-me),0 0 0 5px color-mix(in srgb,var(--text) 85%,transparent)}
+.hc-card:first-child,.hc-card:first-child i,.hc-card:first-child small,.hc-card:first-child .hc-minwheel{color:var(--on)}
+.hc-card:hover,.hc-card:focus-visible{box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 22%,transparent)}
+@media(max-width:760px){.hc-me,.hc-card{border-radius:calc(var(--site-card-radius,12px)*1.4)}}
+@media(min-width:761px){
+  body[data-layout=bento] .hc-board{grid-template-columns:1fr}
+  body[data-layout=bento] .hc-me{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;align-items:center}
+  body[data-layout=bento] .hc-me .hc-id{grid-column:1}
+  body[data-layout=bento] .hc-me .hc-lead{grid-column:1}
+  body[data-layout=bento] .hc-me .hc-hobby{grid-column:2;grid-row:1/span 2}
+  body[data-layout=bento] .hc-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body[data-layout=centered] .hc-board{grid-template-columns:1fr;max-width:640px;margin:auto}
+  body[data-layout=centered] .hc-me{text-align:center}
+  body[data-layout=centered] .hc-me .hc-id{justify-content:center}
+}
