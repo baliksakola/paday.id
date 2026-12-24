@@ -3,7 +3,13 @@ html,body{background:var(--background);color:var(--text)}
 body .site-header{margin:0;padding-top:0;box-shadow:none;border-radius:0;background:var(--background);border-bottom:1px solid var(--border)}
 body .site-header .bar{background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
 body .site-header .brand{color:var(--text)}
-body .site-footer{background:var(--surface);color:var(--text2);border-top:3px solid var(--accent)}
+body .site-footer.foot{margin:1.25rem 0 0;padding:.9rem 0;background:transparent;color:var(--text2);border:0;border-top:1px solid var(--border);font-size:.78rem}
+body .site-footer.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem 1.25rem;text-align:center}
+body .site-footer.foot p{margin:0}
+body .site-footer.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1rem}
+body .site-footer.foot a{color:inherit}
+body .site-footer.foot a:hover{color:var(--accent)}
+body .site-footer.foot .social{display:flex;gap:.75rem;margin:0}
 body .tabbar{background:var(--surface);border-color:var(--border)}
 body .btn:not(.ghost),body .home-header-cta{background:var(--accent);border-color:var(--accent);color:var(--on)}
 body .btn.ghost{background:transparent;border-color:var(--border);color:var(--text)}

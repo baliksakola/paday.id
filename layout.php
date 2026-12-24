@@ -104,18 +104,11 @@ function social_links(array $s){
 function page_foot(array $s){ $N=$GLOBALS['NAV']; $home=!empty($GLOBALS['IS_HOME']); ?>
 </main>
 <?php $lg=$GLOBALS['pdo']->query('SELECT slug,title FROM pages ORDER BY sort,slug')->fetchAll();?>
-<?php if($home):?>
-<footer class="site-footer fresh-footer"><div class="wrap">
-  <div class="fresh-footer-grid">
-    <div class="fresh-footer-brand"><a class="fresh-footer-logo" href="/"><span class="fresh-footer-mark"><?=e(strtoupper(substr((string)($s['site_name']??'D'),0,1)))?></span><b><?=e($s['site_name'])?></b><small>● ONLINE</small></a><p><?=e($s['tagline']??'Website, administrasi guru, dan produk digital untuk pendidikan.')?></p><?php $footerWa=preg_replace('/\D/','',$s['whatsapp']??'');if($footerWa):?><a class="fresh-footer-wa" href="https://wa.me/<?=e($footerWa)?>">↗ +<?=e($footerWa)?></a><?php endif;?><?=social_links($s)?></div>
-    <div class="fresh-footer-links"><p class="fresh-footer-label">// <?=e(home_text($s,'home_footer_browse'))?></p><a href="/"><?=e(home_text($s,'home_footer_home'))?></a><a href="katalog.php"><?=e(home_text($s,'home_footer_products'))?></a><a href="portfolio.php">Portfolio</a><a href="layanan.php"><?=e(home_text($s,'home_footer_services'))?></a><?php if((int)$GLOBALS['pdo']->query('SELECT COUNT(*) FROM posts WHERE published=1 AND deleted_at IS NULL')->fetchColumn()>0):?><a href="blog.php"><?=e(home_text($s,'home_footer_blog'))?></a><?php endif;?><?php if((int)$GLOBALS['pdo']->query('SELECT COUNT(*) FROM faqs')->fetchColumn()>0):?><a href="faq.php">FAQ</a><?php endif;?><?php if((int)$GLOBALS['pdo']->query('SELECT COUNT(*) FROM testimonials')->fetchColumn()>0):?><a href="testimoni.php">Testimoni</a><?php endif;?></div>
-    <div class="fresh-footer-links"><p class="fresh-footer-label">// <?=e(home_text($s,'home_footer_info'))?></p><?php foreach($lg as $g):?><a href="halaman.php?s=<?=e($g['slug'])?>"><?=e($g['title'])?></a><?php endforeach;?></div>
-  </div>
-  <div class="fresh-footer-bottom"><span>© <?=date('Y')?> <?=e($s['owner']??$s['site_name'])?>. <?=e(home_text($s,'home_footer_copyright'))?></span><span><?=e(home_text($s,'home_footer_signature'))?> <b>∎</b></span></div>
+<footer class="site-footer foot"><div class="wrap">
+  <p>© <?=date('Y')?> <?=e($s['site_name']??'')?></p>
+  <?php if($lg):?><nav aria-label="Informasi"><?php foreach($lg as $g):?><a href="halaman.php?s=<?=e($g['slug'])?>"><?=e($g['title'])?></a><?php endforeach;?></nav><?php endif;?>
+  <?=social_links($s)?>
 </div></footer>
-<?php else:?>
-<footer class="site-footer"><div class="wrap"><span>© <?=date('Y')?> <?=e($s['site_name'])?> · Semua hak dilindungi</span><?=social_links($s)?><span class="qe" title="Q.E.D.">∎</span><span class="legal"><?php foreach($lg as $g):?><a href="halaman.php?s=<?=e($g['slug'])?>"><?=e($g['title'])?></a><?php endforeach;?></span></div></footer>
-<?php endif;?>
 <?php if($home):?><?php $homeWa=preg_replace('/\D/','',$s['whatsapp']??'');if($homeWa):$homeWaMessage='Halo, saya mengunjungi PADAY.ID dan ingin konsultasi mengenai layanan atau produk digital.';?><a class="home-wa-float" data-home-wa-float href="https://wa.me/<?=e($homeWa)?>?text=<?=e(rawurlencode($homeWaMessage))?>" target="_blank" rel="noopener" aria-label="Konsultasi melalui WhatsApp"><span class="home-wa-icon" aria-hidden="true">✆</span><span><b>Konsultasi</b><small>Chat via WhatsApp</small></span><span class="home-wa-arrow" aria-hidden="true">↗</span></a><?php endif;?><button class="home-back-top" type="button" data-back-top aria-label="Kembali ke atas" title="Kembali ke atas">↑</button><?php endif;?>
 <nav class="tabbar" aria-label="Navigasi cepat"><?php foreach(($N['mobileItems']??$N['items']) as [$id,$lb,$hr,$ic]):?><a href="<?=$hr?>" data-spy="<?=$id?>" class="<?=$id===$N['act']?'is-active':''?>"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?=$ic?></svg><span><?=e($lb)?></span></a><?php endforeach;?></nav>
 <?php if($home):?><script src="assets/js/paday-home-promo-phase27.js?v=<?=@filemtime(__DIR__.'/assets/js/paday-home-promo-phase27.js')?>" defer></script><?php endif;?><script src="assets/js/site.js?v=<?=@filemtime(__DIR__.'/assets/js/site.js')?>" defer></script></body></html>

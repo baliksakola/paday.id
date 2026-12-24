@@ -81,7 +81,5 @@ function hc_portal(array $d): void { extract($d);
       <?php endforeach;?>
     </nav>
   </div>
-  <?=social_links($s)?>
-  <p class="hc-legal">© <?=date('Y')?> <?=e($s['site_name']??'')?><?php foreach($pages as $g):?> · <a href="halaman.php?s=<?=e($g['slug'])?>"><?=e($g['title'])?></a><?php endforeach;?></p>
 </div></section>
 <?php }

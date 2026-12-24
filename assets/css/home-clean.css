@@ -1,5 +1,5 @@
 /* Beranda kartu modern */
-body[data-page=home] .site-header .nav,body[data-page=home] .home-header-cta,body[data-page=home] .site-footer,
+body[data-page=home] .site-header .nav,body[data-page=home] .home-header-cta,
 body[data-page=home] .tabbar,body[data-page=home] .home-wa-float,body[data-page=home] .home-back-top,
 body[data-page=home] .home-scroll-progress{display:none!important}
 body[data-page=home]{padding-bottom:0!important}
@@ -28,8 +28,6 @@ body[data-page=home] .site-header .tools{margin-left:auto}
 .hc-card:first-child i,.hc-card:first-child small{color:#24382d}
 .hc-card:last-child:nth-child(odd){grid-column:1/-1}
 .hc .social{justify-content:center;margin-top:1rem}
-.hc-legal{margin:1rem 0 0;text-align:center;color:var(--muted);font-size:.72rem;line-height:1.6}
-.hc-legal a{color:inherit}
 @media(max-width:760px){
   .hc{padding-top:.75rem}
   .hc-board{grid-template-columns:1fr;gap:.6rem}
@@ -45,7 +43,7 @@ body[data-page=home] .site-header .tools{margin-left:auto}
   .hc-card b{font-size:.88rem}
 }
 @media(prefers-reduced-motion:reduce){.hc-card{transition:none}}
-@media(max-width:760px){.hc-cards{grid-auto-rows:minmax(80px,auto)}.hc-card{padding:.6rem .75rem;gap:.25rem}.hc-card small{line-height:1.3}.hc-legal{margin-top:.6rem}}
+@media(max-width:760px){.hc-cards{grid-auto-rows:minmax(80px,auto)}.hc-card{padding:.6rem .75rem;gap:.25rem}.hc-card small{line-height:1.3}}
 
 /* Ciri khas: roda sepeda */
 .hc-me,.hc-card{position:relative;overflow:hidden}
@@ -91,8 +89,7 @@ body[data-page=home]{--hc-me:#141416;--hc-pop:#ff6a13}
   .hc-hobby{margin-top:.25rem}
   .hc-hobby span{margin-top:.1rem}
   .hc-card{padding:.9rem 1.1rem}
-  .hc-legal{margin-top:.6rem}
-}
+  }
 
 /* Gerak halus: sepeda melaju, kartu muncul bergantian */
 .hc-spin{transform-box:fill-box;transform-origin:center;animation:hc-roll 3s linear infinite}
