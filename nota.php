@@ -1,16 +1,15 @@
 <?php
-require 'config.php';
+require 'config.php'; require 'inc/site_look.php';
 $s=settings($pdo);
 $k=preg_replace('/[^a-f0-9]/','',strtolower($_GET['k']??''));
 $st=$pdo->prepare('SELECT * FROM orders WHERE view_key=?');$st->execute([$k]);$o=$st->fetch();
 if(!$o||!in_array($o['status'],['dibayar','selesai'],true)||(int)$o['price']<=0){header('Location: status.php?k='.$k);exit;}
-$tk=$s['theme']??'retro';
 $bln=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 $ts=(int)($o['paid_at']?:$o['created_at']);$tgl=date('j',$ts).' '.$bln[(int)date('n',$ts)-1].' '.date('Y',$ts);
 ?><!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Nota <?=e($o['code'])?> | <?=e($s['site_name'])?></title>
 <style>
-:root{--ink:#1a2233;--mut:#5b6479;--line:#d9dde4;--acc:<?=e(theme_get($tk)[1][3])?>}
+:root{--ink:#1a2233;--mut:#5b6479;--line:#d9dde4;--acc:<?=e(look_accent(look_settings($s)))?>}
 *{box-sizing:border-box}body{margin:0;background:#eef0f3;color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .bar{max-width:760px;margin:1rem auto 0;padding:0 1rem;display:flex;gap:.6rem;justify-content:flex-end}
 .bar a,.bar button{font:600 14px system-ui;padding:.55rem 1rem;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;text-decoration:none;cursor:pointer}.bar a{background:#fff;color:var(--acc)}

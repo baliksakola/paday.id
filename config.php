@@ -17,10 +17,10 @@ if (!headers_sent()) {
 $dbHost=getenv('DB_HOST') ?: 'localhost';
 $dbName=getenv('DB_NAME') ?: 'u657323524_paday';
 $dbUser=getenv('DB_USER') ?: 'u657323524_paday';
-$dbPass=getenv('DB_PASS') ?: 'B@l1k$4k0l4';
-if($dbName==='' || $dbUser===''){
+$dbPass=getenv('DB_PASS');
+if($dbName==='' || $dbUser==='' || $dbPass===false || $dbPass===''){
   http_response_code(503);
-  exit('Konfigurasi database belum diatur. Isi DB_HOST, DB_NAME, DB_USER, dan DB_PASS pada environment hosting.');
+  exit('Konfigurasi database belum lengkap. Isi DB_HOST, DB_NAME, DB_USER, dan DB_PASS pada environment hosting.');
 }
 // Harden PHP sessions. A fresh cookie name intentionally invalidates legacy sessions.
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
@@ -101,12 +101,12 @@ function e($s){return htmlspecialchars((string)$s,ENT_QUOTES,'UTF-8');}
 function settings($pdo){return $pdo->query('SELECT k,v FROM settings')->fetchAll(PDO::FETCH_KEY_PAIR);}
 function home_copy_defaults(): array {
   return [
-    'home_hero_kicker'=>'DAYANG FRESH • DIGITAL STUDIO / INDONESIA',
-    'home_hero_title'=>'Ide bagus.', 'home_hero_accent'=>'Dibuat jadi nyata.',
-    'home_hero_lead'=>'Saya {owner} — guru matematika yang senang membangun website, merancang produk digital, dan mengeksplorasi ide lewat teknologi.',
-    'home_hero_support'=>'Dari kebutuhan sekolah sampai kebutuhan bisnis, saya bantu ubah proses yang rumit menjadi pengalaman digital yang lebih sederhana.',
+    'home_hero_kicker'=>'PERSONAL SPACE • CREATIVE WORK • CYCLING STORIES',
+    'home_hero_title'=>'Hidup terus bergerak.', 'home_hero_accent'=>'Cerita ikut tumbuh.',
+    'home_hero_lead'=>'Saya {owner} — senang bersepeda, bercerita, membangun website, dan mengubah ide menjadi sesuatu yang bisa digunakan.',
+    'home_hero_support'=>'Paday adalah ruang personal untuk menyimpan cerita perjalanan, berbagi proses kreatif, memamerkan proyek, dan menawarkan produk digital yang berguna.',
     'home_hero_cta_primary'=>'Lihat layanan', 'home_hero_cta_secondary'=>'Lihat karya',
-    'home_hero_meta_left'=>'DESIGN • BUILD • TEACH', 'home_hero_meta_right'=>'CREATED WITH CURIOSITY',
+    'home_hero_meta_left'=>'RIDE • WRITE • CREATE', 'home_hero_meta_right'=>'INDEPENDENT BY NATURE',
     'home_showcase_title'=>'DAYANG_FRESH.STUDIO', 'home_showcase_index'=>'CREATIVE WORKSPACE / 001',
     'home_showcase_caption'=>'THINK / MAKE / REPEAT', 'home_showcase_status'=>'✓ ready to launch',
     'home_showcase_bottom_left'=>'PRESS START TO EXPLORE', 'home_showcase_bottom_right'=>'INDEPENDENT DIGITAL STUDIO',
@@ -116,7 +116,7 @@ function home_copy_defaults(): array {
     'home_showcase_sound_label'=>'04 / SOUND', 'home_showcase_sound_title'=>'Keep the rhythm',
     'home_showcase_terminal_line1'=>'const idea = creativity;', 'home_showcase_terminal_line2'=>'idea.build();',
     'home_hero_float_label1'=>'CREATIVE MODE: ON', 'home_hero_float_label2'=>'EST. DAYANG FRESH',
-    'home_header_cta'=>'Jelajahi Layanan',
+    'home_header_cta'=>'Lihat yang saya kerjakan',
     'home_ribbon_1'=>'WEBSITE & DIGITAL SYSTEM', 'home_ribbon_2'=>'EDUCATION TOOLS',
     'home_ribbon_3'=>'PERSONAL PROJECTS', 'home_ribbon_4'=>'MADE TO BE USEFUL',
     'home_services_kicker'=>'APA YANG SAYA KERJAKAN', 'home_services_title'=>'Dari ide sampai siap digunakan',
@@ -136,7 +136,7 @@ function home_copy_defaults(): array {
     'home_steps_kicker'=>'CARA PESAN', 'home_steps_title'=>'Tiga langkah, sekali kayuh sampai', 'home_steps_subtitle'=>'Tanpa antre, tanpa ribet — alurnya sederhana dan jelas.',
     'home_testimonials_kicker'=>'TESTIMONI', 'home_testimonials_title'=>'Kata mereka yang sudah memakai', 'home_testimonials_subtitle'=>'Pengalaman pengguna setelah menggunakan produk dan layanan.',
     'home_blog_kicker'=>'ARTIKEL', 'home_blog_title'=>'Informasi dan artikel terbaru', 'home_blog_view_all'=>'Lihat semua',
-    'home_about_kicker'=>'BEHIND THE WORK / TENTANG SAYA', 'home_about_title'=>'Guru di kelas. Pembuat solusi di dunia digital.',
+    'home_about_kicker'=>'BEHIND THE WORK / TENTANG SAYA', 'home_about_title'=>'Di jalan saya menemukan cerita. Di layar saya mewujudkan ide.',
     'home_fact1_label'=>'01 / EDUCATION', 'home_fact1_title'=>'Guru Matematika', 'home_fact1_desc'=>'Menyederhanakan konsep, menyusun pembelajaran, dan menemukan pola dalam pemecahan masalah.',
     'home_fact2_label'=>'02 / WEB & TECH', 'home_fact2_title'=>'Web development', 'home_fact2_desc'=>'Senang merancang website, mencoba teknologi, dan mengubah kebutuhan menjadi solusi digital.',
     'home_fact3_label'=>'03 / CYCLING', 'home_fact3_title'=>'Bersepeda', 'home_fact3_desc'=>'Menikmati perjalanan, mengeksplorasi rute, dan menjaga ritme di luar layar.',

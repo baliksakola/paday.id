@@ -199,3 +199,12 @@ Lapisan CSS responsif tambahan merapikan tampilan frontend pada tablet dan ponse
 
 ## Phase 47 — Light Mode Contact Layout Fix
 See `PHASE-47-LIGHT-MODE-CONTACT-LAYOUT-FIX.md`. This phase corrects heading contrast, line wrapping, and line-height in the homepage contact panel in light mode only. No database changes.
+
+## Phase 48 — Paday Personal Creative Studio Brand Refresh
+- Homepage positioning now combines a personal cycling/storytelling space with creative digital services, selected projects, digital products, and journal entries.
+- New responsive editorial homepage styling is isolated to the homepage; inner pages and admin stylesheets remain in place.
+- Existing CMS-managed hero, service, portfolio, product, blog, about, and contact text settings continue to feed the homepage where applicable.
+- Project cards read from the existing `links` records, product cards from `products`/`product_images`, and journal cards from published `posts`.
+- `.env` is excluded from the release archive. `.env.example` and `.gitignore` are provided.
+- The hardcoded database password fallback was removed. Hosting must supply `DB_PASS` as an environment variable. Rotate any credentials previously committed or shared.
+- Static validation: all PHP files passed `php -l`; project JavaScript files passed `node --check` where Node.js was available. Live database, payment, email, and hosting tests remain pending.

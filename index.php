@@ -1,5 +1,5 @@
 <?php
-require 'config.php'; require 'layout.php'; require 'inc/home_blocks.php';
+require 'config.php'; require 'layout.php'; require 'inc/home_blocks.php'; require 'inc/home_clean.php';
 $s=settings($pdo);
 $homePreview=false;
 if(isset($_GET['home_preview'])&&!empty($_SESSION['admin'])&&!empty($_SESSION['uid'])){
@@ -62,38 +62,9 @@ $tagline=trim((string)($s['tagline']??'Website, sistem digital, dan produk prakt
 $ld=['@context'=>'https://schema.org','@type'=>'Person','name'=>$owner,'url'=>site_base().'/','description'=>$tagline];
 if($hasPhoto)$ld['image']=$photoUrl;
 if($wa)$ld['contactPoint']=['@type'=>'ContactPoint','contactType'=>'business inquiries','telephone'=>'+'.$wa];
-$known=['hero','promo','discover','smart','conversion','services','portal','about','kontak'];
-$rawOrder=trim((string)($s['home_order']??''));
-$order=$rawOrder!==''?array_values(array_unique(array_filter(array_map('trim',explode(',',$rawOrder)),fn($x)=>in_array($x,$known,true)))):[];
-if(!$order||!array_intersect($order,['hero','promo','discover','smart','conversion']))$order=$known;
-foreach($known as $key)if(!in_array($key,$order,true))$order[]=$key;
-$order=array_values(array_filter($order,fn($key)=>$key!=='kontak'));$order[]='kontak';
-$hide=array_map('trim',explode(',',(string)($s['home_hide']??'')));
-$aboutEnabled=!in_array('about',$hide,true)&&trim((string)($s['about']??''))!=='';
-$homeProductLimit=max(4,min(16,(int)($s['home_products_count']??8)));
-$homeShelfLimit=max(2,min(8,(int)($s['home_shelf_count']??4)));
-// Data katalog ringkas untuk pencarian langsung di beranda.
-$homeProducts=$pdo->query("SELECT p.*,c.name AS category_name FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.visible=1 ORDER BY p.featured DESC,p.sort,p.id LIMIT ".$homeProductLimit)->fetchAll();
-// Koleksi dinamis untuk discovery: produk terbaru dan produk dengan pesanan lunas terbanyak.
-$homeNewestProducts=$pdo->query("SELECT p.*,c.name AS category_name FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.visible=1 ORDER BY p.id DESC LIMIT ".$homeShelfLimit)->fetchAll();
-$homePopularProducts=$pdo->query("SELECT p.*,c.name AS category_name,COALESCE(s.sold_count,0) AS sold_count FROM products p LEFT JOIN categories c ON c.id=p.category_id LEFT JOIN (SELECT product_id,COUNT(*) AS sold_count FROM orders WHERE product_id IS NOT NULL AND status IN ('dibayar','selesai') GROUP BY product_id) s ON s.product_id=p.id WHERE p.visible=1 AND COALESCE(s.sold_count,0)>0 ORDER BY sold_count DESC,p.featured DESC,p.sort,p.id DESC LIMIT ".$homeShelfLimit)->fetchAll();
-// Koleksi konversi: produk unggulan yang memiliki badge/diskon/gratis dan produk gratis.
-$homeOfferProducts=$pdo->query("SELECT p.*,c.name AS category_name FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.visible=1 AND p.featured=1 AND p.price>0 AND (p.old_price>p.price OR TRIM(p.badge)<>'') ORDER BY p.sort,p.id DESC LIMIT ".$homeShelfLimit)->fetchAll();
-$homeFreeProducts=$pdo->query("SELECT p.*,c.name AS category_name FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.visible=1 AND p.price=0 ORDER BY p.featured DESC,p.sort,p.id DESC LIMIT ".$homeShelfLimit)->fetchAll();
-$homeProductImages=[];$homeProductCategories=[];$seenHomeCategories=[];
-foreach($homeProducts as $hp){
-  $cid=(int)($hp['category_id']??0);
-  if(!isset($seenHomeCategories[$cid])){$seenHomeCategories[$cid]=true;$homeProductCategories[]=['id'=>$cid,'name'=>trim((string)($hp['category_name']??''))!==''?$hp['category_name']:'Lainnya'];}
-}
-$allHomeRows=array_merge($homeProducts,$homeNewestProducts,$homePopularProducts,$homeOfferProducts,$homeFreeProducts);
-if($allHomeRows){
-  $homeProductIds=array_fill_keys(array_map(fn($x)=>(int)$x['id'],$allHomeRows),true);
-  foreach($pdo->query('SELECT product_id,file FROM product_images ORDER BY sort,id') as $hpi){
-    $pid=(int)$hpi['product_id'];$file=(string)$hpi['file'];
-    if(isset($homeProductIds[$pid])&&!isset($homeProductImages[$pid])&&is_file(__DIR__.'/'.$file))$homeProductImages[$pid]=$file;
-  }
-}
-$D=compact('s','links','wa','photo','hasPhoto','owner','homeProducts','homeProductImages','homeProductCategories','homeNewestProducts','homePopularProducts','homeOfferProducts','homeFreeProducts','photoUrl','heroPhoto','heroPhotoUrl');
+$hasBlog=(int)$pdo->query('SELECT COUNT(*) FROM posts WHERE published=1 AND deleted_at IS NULL')->fetchColumn()>0;
+$pages=$pdo->query('SELECT slug,title FROM pages ORDER BY sort,slug')->fetchAll();
+$D=compact('s','links','wa','photo','hasPhoto','owner','tagline','photoUrl','heroPhoto','heroPhotoUrl','hasBlog','pages');
 page_head($s,$brand.' — '.$tagline,$tagline,true,'',['jsonld'=>$ld,'preload_image'=>$heroPreloadUrl]);
 ?>
 <?php if($homePreview):?>
@@ -103,17 +74,5 @@ page_head($s,$brand.' — '.$tagline,$tagline,true,'',['jsonld'=>$ld,'preload_im
 </style>
 <div class="phase32-preview-bar"><strong>PRATINJAU DRAFT</strong><span>Hanya terlihat oleh sesi admin ini. Pengunjung masih melihat versi publik.</span><a href="<?=e(site_base())?>/admin.php?p=home">Kembali ke editor</a></div>
 <?php endif;?>
-<?php
-$homeRender=[
-  'hero'=>'blk_hero','promo'=>'blk_home_promo','discover'=>'blk_discover',
-  'smart'=>'blk_smart_products','conversion'=>'blk_conversion_products',
-  'services'=>'blk_services','portal'=>'blk_portal','about'=>'blk_about','kontak'=>'blk_kontak'
-];
-foreach($order as $homeKey){
-  if(in_array($homeKey,$hide,true))continue;
-  if($homeKey==='about'&&!$aboutEnabled)continue;
-  if($homeKey==='portal'&&!$links)continue;
-  if(isset($homeRender[$homeKey])&&function_exists($homeRender[$homeKey]))$homeRender[$homeKey]($D);
-}
-?>
+<?php hc_portal($D); ?>
 <?php page_foot($s);
