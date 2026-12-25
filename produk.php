@@ -29,6 +29,7 @@ $seoDesc=trim((string)($p['meta_description']??''))?:mb_substr(trim(preg_replace
 page_head($s,$seoTitle,$seoDesc,false,'katalog',['image'=>$imgs[0]??null,'jsonld'=>$ld,'type'=>'product']);
 ?>
 <section class="sec product-detail-section"><div class="wrap">
+  <div class="product-page-kicker"><span>PADAY DIGITAL GOODS</span><span aria-hidden="true">✳</span><span>TOOLS FOR IDEAS IN MOTION</span></div>
   <nav class="product-breadcrumb" aria-label="Breadcrumb">
     <a href="/">Beranda</a><span aria-hidden="true">/</span><a href="katalog.php">Produk digital</a>
     <?php if($p['cslug']):?><span aria-hidden="true">/</span><a href="kategori.php?s=<?=e($p['cslug'])?>"><?=e($p['cname'])?></a><?php endif;?>
@@ -59,7 +60,7 @@ page_head($s,$seoTitle,$seoDesc,false,'katalog',['image'=>$imgs[0]??null,'jsonld
         </div>
         <p class="product-trust-note"><span aria-hidden="true">✓</span> Informasi dan pemesanan langsung melalui PADAY.ID.</p>
       </div>
-      <button class="product-share" type="button" id="product-share" data-title="<?=e($p['name'])?>" data-url="<?=e($sb.'/produk.php?id='.(int)$p['id'])?>">Bagikan produk <span aria-hidden="true">↗</span></button>
+      <div class="product-utility-row"><span class="product-reference">REF. PD-<?=str_pad((string)(int)$p['id'],4,'0',STR_PAD_LEFT)?></span><button class="product-share" type="button" id="product-share" data-title="<?=e($p['name'])?>" data-url="<?=e($sb.'/produk.php?id='.(int)$p['id'])?>">Bagikan produk <span aria-hidden="true">↗</span></button></div>
       <span class="product-share-status" id="product-share-status" role="status" aria-live="polite"></span>
     </div>
   </div>
@@ -85,6 +86,16 @@ page_head($s,$seoTitle,$seoDesc,false,'katalog',['image'=>$imgs[0]??null,'jsonld
 <script>
 (function(){
   var share=document.getElementById('product-share'),status=document.getElementById('product-share-status');
+  var galleryButtons=[].slice.call(document.querySelectorAll('[data-thumb]'));
+  document.addEventListener('keydown',function(event){
+    if(!galleryButtons.length||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
+    var active=galleryButtons.findIndex(function(button){return button.getAttribute('aria-current')==='true'});
+    if(active<0)active=0;
+    var next=(active+(event.key==='ArrowRight'?1:-1)+galleryButtons.length)%galleryButtons.length;
+    if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+    event.preventDefault();galleryButtons[next].click();galleryButtons[next].focus();
+  });
   if(!share)return;
   share.addEventListener('click',async function(){
     var url=share.getAttribute('data-url'),title=share.getAttribute('data-title')||document.title;

@@ -55,6 +55,8 @@ function hc_portal(array $d): void {
   extract($d);
   $src=$heroPhotoUrl!==''?$heroPhotoUrl:($hasPhoto?$photoUrl:'');
   $file=$heroPhoto!==''?$heroPhoto:$photo;
+  // Owner-provided cycling portrait is the visual fallback when no CMS hero photo is configured.
+  if($src==='')$src='assets/img/cycling/ride-portrait-tunnel.webp';
   if($src!==''&&$file!==''&&is_file(__DIR__.'/../'.$file))$src.='?v='.filemtime(__DIR__.'/../'.$file);
   $services=[
     [home_text($s,'home_service1_label') ?: '01 / DIGITAL EXPERIENCE',home_text($s,'home_service1_title'),home_text($s,'home_service1_desc'),'layanan.php'],
@@ -106,6 +108,21 @@ function hc_portal(array $d): void {
         <div><p class="pd-kicker"><?=e(home_text($s,'home_about_kicker'))?></p><h2><?=nl2br(e(home_text($s,'home_about_title')))?></h2></div>
         <div class="pd-story-copy"><p><?=e($about!==''?$about:'Saya suka membuat sesuatu yang berguna, belajar hal baru, dan menikmati perjalanan dengan sepeda. Paday adalah ruang personal untuk berbagi cerita, proses kreatif, proyek digital, serta hal-hal menarik yang saya temui di sepanjang jalan.')?></p><a class="pd-underlink" href="blog.php">Baca catatan & cerita <span>↗</span></a></div>
         <div class="pd-ride-note"><span class="pd-ride-number">02</span><div><b>TAKE THE LONG WAY</b><p>Pelan-pelan, tetap bergerak. Dari jalanan sampai ruang digital, setiap perjalanan selalu punya cerita.</p></div><?=hc_roadbike()?></div>
+      </div>
+    </section>
+
+    <section class="pd-cycling pd-section" id="gowes" aria-labelledby="pd-cycling-title">
+      <div class="pd-wrap">
+        <div class="pd-cycling-heading">
+          <div><p class="pd-kicker">FIELD NOTES / ON TWO WHEELS</p><h2 id="pd-cycling-title">Tidak semua perjalanan<br><em>harus buru-buru sampai.</em></h2></div>
+          <p>Sepeda membawa saya melihat jalan dengan cara berbeda. Ada jeda untuk memperhatikan sekitar, bertemu hal baru, dan pulang dengan cerita yang layak disimpan.</p>
+        </div>
+        <div class="pd-cycling-gallery">
+          <figure class="pd-cycling-feature"><img src="assets/img/cycling/ride-hillside.webp" alt="Pemilik Paday beristirahat bersama sepeda di perjalanan dengan latar perbukitan" loading="lazy" decoding="async"><figcaption><span>01 / THE RIDE</span><b>Berhenti sebentar, menikmati perjalanan.</b></figcaption></figure>
+          <figure class="pd-cycling-detail"><img src="assets/img/cycling/bike-detail-hillside.webp" alt="Detail sepeda hitam di tengah perjalanan" loading="lazy" decoding="async"><figcaption><span>02 / THE MACHINE</span><b>Teman perjalanan, satu kayuhan demi kayuhan.</b></figcaption></figure>
+          <figure class="pd-cycling-wide"><img src="assets/img/cycling/bike-blue-gate.webp" alt="Sepeda hitam bersandar di depan pintu biru" loading="lazy" decoding="async"><figcaption><span>03 / EVERYDAY CYCLING</span><b>Setiap tempat bisa menjadi bagian dari cerita.</b></figcaption></figure>
+        </div>
+        <p class="pd-cycling-footnote">RIDE / NOTICE / REMEMBER — CATATAN PERJALANAN PADAY</p>
       </div>
     </section>
 
